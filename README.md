@@ -2,7 +2,7 @@
 
 持续跟踪开源 Agent Memory / Context Engine 的技术路线、工程现状与社区变化。
 
-> 当前基线：2026-11-30 · [最新周报](reports/2026-11-30.md) · 数据来自项目仓库、Release、论文和可复现评测；厂商自报结果会单独标记，不把 GitHub Stars 等同于技术质量。本表 Stars 为 2026-09-07 GitHub 项目页快照。
+> 当前基线：2026-12-07 · [最新周报](reports/2026-12-07.md) · 数据来自项目仓库、Release、论文和可复现评测；厂商自报结果会单独标记，不把 GitHub Stars 等同于技术质量。本表 Stars 为 2026-09-07 GitHub 项目页快照。
 
 ## 结论先行
 
@@ -22,13 +22,13 @@ Agent Memory 已经从“聊天记录向量检索”分化成五条路线：
 
 | 排名 | 项目 | 当前快照 | 核心技术价值 | 主要限制 |
 |---:|---|---|---|---|
-| 1 | [OpenViking](https://github.com/volcengine/OpenViking) | 35,852 ★ · v0.5.6 · AGPL-3.0 | 文件系统式 Context DB，统一 Memory、Knowledge、Skills；分层加载、递归检索和可观测轨迹 | 较新；服务端 AGPL 对商业集成有约束 |
+| 1 | [OpenViking](https://github.com/volcengine/OpenViking) | 35,852 ★ · v0.5.7 · AGPL-3.0 | 文件系统式 Context DB，统一 Memory、Knowledge、Skills；分层加载、递归检索和可观测轨迹 | 较新；服务端 AGPL 对商业集成有约束 |
 | 2 | [MemOS](https://github.com/MemTensor/MemOS) | 11,214 ★ · v2.0.36 / local plugin v2.0.20 · Apache-2.0 | 同时抽象文本、激活和参数记忆；MemCube、调度、版本、技能复用 | 架构范围大，部署和概念复杂度较高 |
 | 3 | [Graphiti](https://github.com/getzep/graphiti) | 30,651 ★ · core v0.32.1 / MCP v1.1.5 · Apache-2.0 | 双时态知识图谱，适合动态事实、冲突更新和历史状态查询 | 不是完整 Memory OS；通常依赖图数据库和 LLM 抽取 |
 | 4 | [Letta](https://github.com/letta-ai/letta) | 24,638 ★ · 0.16.8 · Apache-2.0 | MemGPT 的工程化延续，Agent 自主管理核心、召回与归档记忆 | 是完整 Agent Runtime，只接记忆时偏重 |
-| 5 | [Hindsight](https://github.com/vectorize-io/hindsight) | 23,019 ★ · v1.3.0 · MIT | 多策略召回与 mental model；公开多套长期记忆 benchmark | 项目和结论主要来自同一团队，需独立复验成本/效果 |
+| 5 | [Hindsight](https://github.com/hindsightai/hindsight) | 23,019 ★ · v1.3.1 · MIT | 多策略召回与 mental model；公开多套长期记忆 benchmark | 项目和结论主要来自同一团队，需独立复验成本/效果 |
 | 6 | [Mem0](https://github.com/mem0ai/mem0) | 64,815 ★ · Apache-2.0 | 事实抽取、多作用域、多信号检索，生态与接入成熟度领先 | 托管平台和 OSS 能力并非完全同一条边界 |
-| 7 | [Cognee](https://github.com/topoteretes/cognee) | 30,543 ★ · v1.6.11 · Apache-2.0 | Graph + Vector ECL 管线；remember/recall/improve/forget 生命周期完整 | 灵活但复杂；独立同口径评测仍不足 |
+| 7 | [Cognee](https://github.com/topoteretes/cognee) | 30,543 ★ · v1.6.12 · Apache-2.0 | Graph + Vector ECL 管线；remember/recall/improve/forget 生命周期完整 | 灵活但复杂；独立同口径评测仍不足 |
 | 8 | [ReMe](https://github.com/agentscope-ai/ReMe) | 3,421 ★ · v0.4.2.3 · Apache-2.0 | 文件与向量双形态；Personal、Procedural、Tool Memory；评测代码较完整 | 生态较小且接口快速演进 |
 | 9 | [Supermemory](https://github.com/supermemoryai/supermemory) | 29,248 ★ · Local 0.0.9 · MIT | 通用 Context Engine，MCP、TypeScript 和 Coding Agent 体验突出 | 云端、OSS、自托管能力边界需要逐项确认 |
 | 10 | [Memori](https://github.com/MemoriLabs/Memori) | 16,467 ★ · v3.3.6 | 从对话和 Agent 执行中形成实体、事件、事实、关系、规则与技能 | 服务/平台导向明显，独立评测证据较少 |
@@ -90,7 +90,7 @@ Agent Memory 已经从“聊天记录向量检索”分化成五条路线：
 
 ### 4. Letta
 
-**定位。** Letta 是 MemGPT 路线的持续工程化：Agent 拥有始终在上下文中的 Memory Blocks、可检索的外部记忆和消息历史，并通过工具主动修改记忆。[Memory schema](https://github.com/letta-ai/letta/blob/main/letta/schemas/memory.py)
+**定位。** Letta 是 MemGPT 路线的持续工程化：Agent 拥有始终在上下文中的 Memory Blocks、可检索的外部记忆和消息历史，并通过工具主动修改记忆。[Memory 文档](https://github.com/letta-ai/letta-docs-md/blob/main/configuration/memory/index.md)
 
 **技术亮点。** 新的 MemFS 把长期记忆投影为 Git-backed Markdown 文件系统；系统目录进入提示词，其他文件按需发现；Git 提供版本、差异和冲突处理，后台 memory subagent 可并行整理记忆。[MemFS 说明](https://github.com/letta-ai/letta-docs-md/blob/main/concepts/memfs/index.md)
 
@@ -102,9 +102,9 @@ Agent Memory 已经从“聊天记录向量检索”分化成五条路线：
 
 ### 5. Hindsight
 
-**定位。** Hindsight 强调 Agent 不仅能 recall，还能从历史形成可复用 mental model，并以多种检索策略支持事实、时间和多跳问题。[项目说明](https://github.com/vectorize-io/hindsight)
+**定位。** Hindsight 强调 Agent 不仅能 recall，还能从历史形成可复用 mental model，并以多种检索策略支持事实、时间和多跳问题。[项目说明](https://github.com/hindsightai/hindsight)
 
-**技术亮点。** 团队公开了 Agent Memory Benchmark，覆盖 LoCoMo、LongMemEval、LifeBench、PersonaMem、BEAM，并区分 single-query 与 agentic retrieval，记录准确率、延迟和 token 成本。[评测说明](https://github.com/vectorize-io/hindsight/blob/main/hindsight-docs/blog/2026-03-23-agent-memory-benchmark.mdx)
+**技术亮点。** 团队公开了 Agent Memory Benchmark，覆盖 LoCoMo、LongMemEval、LifeBench、PersonaMem、BEAM，并区分 single-query 与 agentic retrieval，记录准确率、延迟和 token 成本。[评测说明](https://github.com/hindsightai/hindsight/blob/main/hindsight-docs/blog/2026-03-23-agent-memory-benchmark.mdx)
 
 **优点。** 对评测尺度、超长历史、多跳召回和成本权衡关注充分；自托管路径相对集中；更新速度快。
 

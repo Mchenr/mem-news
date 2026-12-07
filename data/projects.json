@@ -28,9 +28,9 @@
     },
     {
       "name": "Hindsight",
-      "repo": "vectorize-io/hindsight",
+      "repo": "hindsightai/hindsight",
       "category": "learning-memory",
-      "homepage": "https://hindsight.vectorize.io/"
+      "homepage": "https://hindsight.ai/"
     },
     {
       "name": "Mem0",
