@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1740 1080" width="1740" height="1080" lang="zh-CN"><title>Agent Memory 技术路线全景图</title><style>text{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}a{cursor:pointer}a:hover text,a:focus text{text-decoration:underline}a:hover circle,a:focus circle{stroke-width:7}</style><rect width="1740" height="1080" fill="#f8fafc"/>
+<text x="44" y="48" fill="#436179" font-size="17" font-weight="700" text-anchor="start">MEM-NEWS     /     2026.08.28   —   12.28</text>
+<text x="42" y="105" fill="#11243c" font-size="42" font-weight="750" text-anchor="start">Agent Memory  技术路线全景图</text>
+<text x="1690" y="55" fill="#244764" font-size="20" font-weight="600" text-anchor="end">15 期周报     /     10 个项目     /     5 条路线</text>
+<text x="1690" y="100" fill="#445971" font-size="18" font-weight="500" text-anchor="end">◆  关键转折       ○  基线或尚未正式发布       ┄→  趋势推断</text>
+<path d="M44 174H1694" stroke="#cbd6e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-28.md" target="_blank"><title>2026-08-28 周报</title>
+<circle cx="235" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="235" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">08.28</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-31.md" target="_blank"><title>2026-08-31 周报</title>
+<circle cx="315" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="315" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">08.31</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-07.md" target="_blank"><title>2026-09-07 周报</title>
+<circle cx="412" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="412" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">09.07</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-14.md" target="_blank"><title>2026-09-14 周报</title>
+<circle cx="493" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="493" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">09.14</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-21.md" target="_blank"><title>2026-09-21 周报</title>
+<circle cx="559" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="559" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">09.21</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-28.md" target="_blank"><title>2026-09-28 周报</title>
+<circle cx="632" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="632" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">09.28</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-10-12.md" target="_blank"><title>2026-10-12 周报</title>
+<circle cx="762" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="762" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">10.12</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-10-19.md" target="_blank"><title>2026-10-19 周报</title>
+<circle cx="853" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="853" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">10.19</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-09.md" target="_blank"><title>2026-11-09 周报</title>
+<circle cx="925" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="925" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">11.09</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-16.md" target="_blank"><title>2026-11-16 周报</title>
+<circle cx="1000" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="1000" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">11.16</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-23.md" target="_blank"><title>2026-11-23 周报</title>
+<circle cx="1050" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="1050" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">11.23</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-30.md" target="_blank"><title>2026-11-30 周报</title>
+<circle cx="1120" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="1120" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">11.30</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-07.md" target="_blank"><title>2026-12-07 周报</title>
+<circle cx="1210" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="1210" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">12.07</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-16.md" target="_blank"><title>2026-12-16 周报</title>
+<circle cx="1290" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="1290" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">12.16</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-28.md" target="_blank"><title>2026-12-28 周报</title>
+<circle cx="1390" cy="174" r="5" fill="#57748e" stroke="none" stroke-width="0"/>
+<text x="1390" y="156" fill="#3d5670" font-size="15" font-weight="600" text-anchor="middle">12.28</text>
+</a>
+<text x="44" y="156" fill="#172941" font-size="17" font-weight="500" text-anchor="start">周报日期</text>
+<text x="1500" y="156" fill="#42617c" font-size="18" font-weight="650" text-anchor="start">未来趋势  /  研判</text>
+<rect x="1482" y="192" width="240" height="835" rx="22" fill="#eaf0f6"/>
+<text x="36" y="277" fill="#096bba" font-size="23" font-weight="700" text-anchor="start">上下文数据库</text>
+<text x="36" y="306" fill="#4c6074" font-size="16" font-weight="500" text-anchor="start">资源 → 上下文服务</text>
+<path d="M190 280 H235" stroke="#096bba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M235 280 H328 C364 280 364 280 400 280 H493" stroke="#096bba" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M493 280 H591 C627 280 627 258 663 258 H762" stroke="#096bba" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M762 258 H905 C941 258 941 296 977 296 H1120" stroke="#096bba" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1120 296 H1219 C1255 296 1255 296 1291 296 H1390" stroke="#096bba" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1390 296 C1426 296 1440 280 1496 280" stroke="#096bba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 8"/>
+<path d="M1487 274 l9 6 -9 6" stroke="#096bba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1511" y="276" fill="#096bba" font-size="22" font-weight="700" text-anchor="start">多模态记忆</text>
+<text x="1511" y="304" fill="#314c65" font-size="16" font-weight="500" text-anchor="start">图片与文本共用访问规则</text>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-28.md#1-openviking" target="_blank"><title>08-28 · OpenViking · 追踪抽取操作</title><rect x="155" y="217" width="160" height="47" fill="transparent"/>
+<circle cx="235" cy="280" r="10" fill="#096bba" stroke="white" stroke-width="2"/>
+<circle cx="235" cy="280" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="235" y="236" fill="#096bba" font-size="16" font-weight="700" text-anchor="middle">OpenViking  08.28</text>
+<text x="235" y="259" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">追踪抽取操作 · 合并</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-14.md#1-openviking" target="_blank"><title>09-14 · OpenViking · 资源级访问控制</title><rect x="413" y="292" width="160" height="47" fill="transparent"/>
+<circle cx="493" cy="280" r="10" fill="#096bba" stroke="white" stroke-width="2"/>
+<circle cx="493" cy="280" r="6" fill="#096bba" stroke="none" stroke-width="0"/>
+<text x="493" y="311" fill="#096bba" font-size="16" font-weight="700" text-anchor="middle">OpenViking  09.14</text>
+<text x="493" y="334" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">资源级访问控制</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-10-12.md#1-openviking" target="_blank"><title>10-12 · OpenViking · 模型网关接入记忆</title><rect x="682" y="195" width="160" height="47" fill="transparent"/>
+<path d="M762 244l14 14 -14 14 -14 -14Z" fill="#096bba" stroke="white" stroke-width="3"/>
+<text x="762" y="214" fill="#096bba" font-size="16" font-weight="700" text-anchor="middle">OpenViking  10.12</text>
+<text x="762" y="237" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">模型网关接入记忆</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-30.md#1-openviking" target="_blank"><title>11-30 · OpenViking · 多节点存储</title><rect x="1040" y="308" width="160" height="47" fill="transparent"/>
+<circle cx="1120" cy="296" r="10" fill="#096bba" stroke="white" stroke-width="2"/>
+<circle cx="1120" cy="296" r="6" fill="#096bba" stroke="none" stroke-width="0"/>
+<text x="1120" y="327" fill="#096bba" font-size="16" font-weight="700" text-anchor="middle">OpenViking  11.30</text>
+<text x="1120" y="350" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">多节点存储</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-28.md#1-openviking" target="_blank"><title>12-28 · OpenViking · 保存会话图片</title><rect x="1310" y="233" width="160" height="47" fill="transparent"/>
+<circle cx="1390" cy="296" r="10" fill="#096bba" stroke="white" stroke-width="2"/>
+<circle cx="1390" cy="296" r="6" fill="#096bba" stroke="none" stroke-width="0"/>
+<text x="1390" y="252" fill="#096bba" font-size="16" font-weight="700" text-anchor="middle">OpenViking  12.28</text>
+<text x="1390" y="275" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">保存会话图片</text>
+</a>
+<text x="36" y="443" fill="#007968" font-size="23" font-weight="700" text-anchor="start">有状态运行时</text>
+<text x="36" y="472" fill="#4c6074" font-size="16" font-weight="500" text-anchor="start">会话 → 跨任务状态</text>
+<path d="M190 446 H235" stroke="#007968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M235 446 H239 C275 446 275 446 311 446 H315" stroke="#007968" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M315 446 H621 C657 446 657 446 693 446 H1000" stroke="#007968" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1000 446 H1024 C1060 446 1060 424 1096 424 H1120" stroke="#007968" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1120 424 H1219 C1255 424 1255 424 1291 424 H1390" stroke="#007968" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1390 424 C1426 424 1440 446 1496 446" stroke="#007968" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 8"/>
+<path d="M1487 440 l9 6 -9 6" stroke="#007968" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1511" y="442" fill="#007968" font-size="22" font-weight="700" text-anchor="start">项目记忆</text>
+<text x="1511" y="470" fill="#314c65" font-size="16" font-weight="500" text-anchor="start">让纠正记录跨任务生效</text>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-28.md#4-letta" target="_blank"><title>08-28 · Letta · 有状态 Agent</title><rect x="155" y="383" width="160" height="47" fill="transparent"/>
+<circle cx="235" cy="446" r="10" fill="#007968" stroke="white" stroke-width="2"/>
+<circle cx="235" cy="446" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="235" y="402" fill="#007968" font-size="16" font-weight="700" text-anchor="middle">Letta  08.28</text>
+<text x="235" y="425" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">有状态 Agent · 基线</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-31.md#2-memos" target="_blank"><title>08-31 · MemOS · 自动生成步骤摘要</title><rect x="235" y="458" width="160" height="47" fill="transparent"/>
+<circle cx="315" cy="446" r="10" fill="#007968" stroke="white" stroke-width="2"/>
+<circle cx="315" cy="446" r="6" fill="#007968" stroke="none" stroke-width="0"/>
+<text x="315" y="477" fill="#007968" font-size="16" font-weight="700" text-anchor="middle">MemOS  08.31</text>
+<text x="315" y="500" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">自动生成步骤摘要</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-16.md#2-memos" target="_blank"><title>11-16 · MemOS · 恢复自动记忆钩子</title><rect x="920" y="383" width="160" height="47" fill="transparent"/>
+<path d="M1000 432l14 14 -14 14 -14 -14Z" fill="#007968" stroke="white" stroke-width="3"/>
+<text x="1000" y="402" fill="#007968" font-size="16" font-weight="700" text-anchor="middle">MemOS  11.16</text>
+<text x="1000" y="425" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">恢复自动记忆钩子</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-30.md#2-memos" target="_blank"><title>11-30 · MemOS · 按项目捕获与召回</title><rect x="1040" y="436" width="160" height="47" fill="transparent"/>
+<circle cx="1120" cy="424" r="10" fill="#007968" stroke="white" stroke-width="2"/>
+<circle cx="1120" cy="424" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="1120" y="455" fill="#007968" font-size="16" font-weight="700" text-anchor="middle">MemOS  11.30</text>
+<text x="1120" y="478" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">按项目捕获与召回 · 分支</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-28.md#2-memos" target="_blank"><title>12-28 · MemOS · 跨任务消息可检索</title><rect x="1300" y="361" width="160" height="47" fill="transparent"/>
+<circle cx="1390" cy="424" r="10" fill="#007968" stroke="white" stroke-width="2"/>
+<circle cx="1390" cy="424" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="1380" y="380" fill="#007968" font-size="16" font-weight="700" text-anchor="middle">MemOS  12.28</text>
+<text x="1380" y="403" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">跨任务消息可检索 · 分支</text>
+</a>
+<text x="36" y="609" fill="#8240b6" font-size="23" font-weight="700" text-anchor="start">时序知识图谱</text>
+<text x="36" y="638" fill="#4c6074" font-size="16" font-weight="500" text-anchor="start">事实 → 分组隔离</text>
+<path d="M190 612 H412" stroke="#8240b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M412 612 H486 C522 612 522 618 558 618 H632" stroke="#8240b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M632 618 H706 C742 618 742 618 778 618 H853" stroke="#8240b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M853 618 H950 C986 618 986 594 1022 594 H1120" stroke="#8240b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1120 594 H1219 C1255 594 1255 594 1291 594 H1390" stroke="#8240b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1390 594 C1426 594 1440 612 1496 612" stroke="#8240b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 8"/>
+<path d="M1487 606 l9 6 -9 6" stroke="#8240b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1511" y="608" fill="#8240b6" font-size="22" font-weight="700" text-anchor="start">显式隔离</text>
+<text x="1511" y="636" fill="#314c65" font-size="16" font-weight="500" text-anchor="start">在读写前校验租户归属</text>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-07.md#3-graphiti" target="_blank"><title>09-07 · Graphiti · 指定读写数据库</title><rect x="332" y="549" width="160" height="47" fill="transparent"/>
+<circle cx="412" cy="612" r="10" fill="#8240b6" stroke="white" stroke-width="2"/>
+<circle cx="412" cy="612" r="6" fill="#8240b6" stroke="none" stroke-width="0"/>
+<text x="412" y="568" fill="#8240b6" font-size="16" font-weight="700" text-anchor="middle">Graphiti  09.07</text>
+<text x="412" y="591" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">指定读写数据库</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-28.md#3-graphiti" target="_blank"><title>09-28 · Graphiti · 按组选择连接</title><rect x="552" y="630" width="160" height="47" fill="transparent"/>
+<circle cx="632" cy="618" r="10" fill="#8240b6" stroke="white" stroke-width="2"/>
+<circle cx="632" cy="618" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="632" y="649" fill="#8240b6" font-size="16" font-weight="700" text-anchor="middle">Graphiti  09.28</text>
+<text x="632" y="672" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">按组选择连接 · 合并</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-10-19.md#3-graphiti" target="_blank"><title>10-19 · Graphiti · 合并实体与关系抽取</title><rect x="773" y="555" width="160" height="47" fill="transparent"/>
+<circle cx="853" cy="618" r="10" fill="#8240b6" stroke="white" stroke-width="2"/>
+<circle cx="853" cy="618" r="6" fill="#8240b6" stroke="none" stroke-width="0"/>
+<text x="853" y="574" fill="#8240b6" font-size="16" font-weight="700" text-anchor="middle">Graphiti  10.19</text>
+<text x="853" y="597" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">合并实体与关系抽取</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-30.md#3-graphiti" target="_blank"><title>11-30 · Graphiti · 组间隔离 UUID 操作</title><rect x="1040" y="606" width="160" height="47" fill="transparent"/>
+<path d="M1120 580l14 14 -14 14 -14 -14Z" fill="#8240b6" stroke="white" stroke-width="3"/>
+<text x="1120" y="625" fill="#8240b6" font-size="16" font-weight="700" text-anchor="middle">Graphiti  11.30</text>
+<text x="1120" y="648" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">组间隔离 UUID 操作</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-28.md#3-graphiti" target="_blank"><title>12-28 · Graphiti · MCP 逐次指定组</title><rect x="1310" y="531" width="160" height="47" fill="transparent"/>
+<circle cx="1390" cy="594" r="10" fill="#8240b6" stroke="white" stroke-width="2"/>
+<circle cx="1390" cy="594" r="6" fill="#8240b6" stroke="none" stroke-width="0"/>
+<text x="1390" y="550" fill="#8240b6" font-size="16" font-weight="700" text-anchor="middle">Graphiti  12.28</text>
+<text x="1390" y="573" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">MCP 逐次指定组</text>
+</a>
+<text x="36" y="775" fill="#b64b12" font-size="23" font-weight="700" text-anchor="start">抽取与检索</text>
+<text x="36" y="804" fill="#4c6074" font-size="16" font-weight="500" text-anchor="start">对话 → 用户画像</text>
+<path d="M190 778 H235" stroke="#b64b12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M235 778 H239 C275 778 275 778 311 778 H315" stroke="#b64b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M315 778 H437 C473 778 473 768 509 768 H632" stroke="#b64b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M632 768 H706 C742 768 742 768 778 768 H853" stroke="#b64b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M853 768 H995 C1031 768 1031 784 1067 784 H1210" stroke="#b64b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1210 784 H1264 C1300 784 1300 784 1336 784 H1390" stroke="#b64b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1390 784 C1426 784 1440 778 1496 778" stroke="#b64b12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 8"/>
+<path d="M1487 772 l9 6 -9 6" stroke="#b64b12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1511" y="774" fill="#b64b12" font-size="22" font-weight="700" text-anchor="start">跨端画像</text>
+<text x="1511" y="802" fill="#314c65" font-size="16" font-weight="500" text-anchor="start">由应用限定可见范围</text>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-28.md#10-memori" target="_blank"><title>08-28 · Memori · 结构化状态</title><rect x="155" y="715" width="160" height="47" fill="transparent"/>
+<circle cx="235" cy="778" r="10" fill="#b64b12" stroke="white" stroke-width="2"/>
+<circle cx="235" cy="778" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="235" y="734" fill="#b64b12" font-size="16" font-weight="700" text-anchor="middle">Memori  08.28</text>
+<text x="235" y="757" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">结构化状态 · 基线</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-31.md#6-mem0" target="_blank"><title>08-31 · Mem0 · 接入 AWS Strands</title><rect x="235" y="790" width="160" height="47" fill="transparent"/>
+<circle cx="315" cy="778" r="10" fill="#b64b12" stroke="white" stroke-width="2"/>
+<circle cx="315" cy="778" r="6" fill="#b64b12" stroke="none" stroke-width="0"/>
+<text x="315" y="809" fill="#b64b12" font-size="16" font-weight="700" text-anchor="middle">Mem0  08.31</text>
+<text x="315" y="832" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">接入 AWS Strands</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-28.md#6-mem0" target="_blank"><title>09-28 · Mem0 · 托管端生成用户画像</title><rect x="552" y="705" width="160" height="47" fill="transparent"/>
+<path d="M632 754l14 14 -14 14 -14 -14Z" fill="#b64b12" stroke="white" stroke-width="3"/>
+<text x="632" y="724" fill="#b64b12" font-size="16" font-weight="700" text-anchor="middle">Mem0  09.28</text>
+<text x="632" y="747" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">托管端生成用户画像</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-10-19.md#9-supermemory" target="_blank"><title>10-19 · Supermemory · 本地访问也需密钥</title><rect x="773" y="780" width="160" height="47" fill="transparent"/>
+<circle cx="853" cy="768" r="10" fill="#b64b12" stroke="white" stroke-width="2"/>
+<circle cx="853" cy="768" r="6" fill="#b64b12" stroke="none" stroke-width="0"/>
+<text x="853" y="799" fill="#b64b12" font-size="16" font-weight="700" text-anchor="middle">Supermemory  10.19</text>
+<text x="853" y="822" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">本地访问也需密钥</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-07.md#9-supermemory" target="_blank"><title>12-07 · Supermemory · 集成包迁移至 v5</title><rect x="1130" y="721" width="160" height="47" fill="transparent"/>
+<circle cx="1210" cy="784" r="10" fill="#b64b12" stroke="white" stroke-width="2"/>
+<circle cx="1210" cy="784" r="6" fill="#b64b12" stroke="none" stroke-width="0"/>
+<text x="1210" y="740" fill="#b64b12" font-size="16" font-weight="700" text-anchor="middle">Supermemory  12.07</text>
+<text x="1210" y="763" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">集成包迁移至 v5</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-28.md#9-supermemory" target="_blank"><title>12-28 · Supermemory · 上传保留助手回复</title><rect x="1310" y="796" width="160" height="47" fill="transparent"/>
+<circle cx="1390" cy="784" r="10" fill="#b64b12" stroke="white" stroke-width="2"/>
+<circle cx="1390" cy="784" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="1390" y="815" fill="#b64b12" font-size="16" font-weight="700" text-anchor="middle">Supermemory  12.28</text>
+<text x="1390" y="838" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">上传保留助手回复 · 合并</text>
+</a>
+<text x="36" y="941" fill="#b52b5c" font-size="23" font-weight="700" text-anchor="start">经验学习</text>
+<text x="36" y="970" fill="#4c6074" font-size="16" font-weight="500" text-anchor="start">召回 → 策略提炼</text>
+<path d="M190 944 H235" stroke="#b52b5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M235 944 H361 C397 944 397 926 433 926 H559" stroke="#b52b5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M559 926 H768 C804 926 804 926 840 926 H1050" stroke="#b52b5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1050 926 H1094 C1130 926 1130 954 1166 954 H1210" stroke="#b52b5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1210 954 H1214 C1250 954 1250 954 1286 954 H1290" stroke="#b52b5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1290 954 H1304 C1340 954 1340 932 1376 932 H1390" stroke="#b52b5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1390 932 C1426 932 1440 944 1496 944" stroke="#b52b5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 8"/>
+<path d="M1487 938 l9 6 -9 6" stroke="#b52b5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1511" y="940" fill="#b52b5c" font-size="22" font-weight="700" text-anchor="start">可验证的经验</text>
+<text x="1511" y="968" fill="#314c65" font-size="16" font-weight="500" text-anchor="start">用任务反馈筛选经验</text>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-08-28.md#5-hindsight" target="_blank"><title>08-28 · Hindsight · 按库控制全文检索</title><rect x="155" y="881" width="160" height="47" fill="transparent"/>
+<circle cx="235" cy="944" r="10" fill="#b52b5c" stroke="white" stroke-width="2"/>
+<circle cx="235" cy="944" r="6" fill="white" stroke="none" stroke-width="0"/>
+<text x="235" y="900" fill="#b52b5c" font-size="16" font-weight="700" text-anchor="middle">Hindsight  08.28</text>
+<text x="235" y="923" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">按库控制全文检索 · 合并</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-09-21.md#5-hindsight" target="_blank"><title>09-21 · Hindsight · Agent 管理知识库</title><rect x="479" y="938" width="160" height="47" fill="transparent"/>
+<circle cx="559" cy="926" r="10" fill="#b52b5c" stroke="white" stroke-width="2"/>
+<circle cx="559" cy="926" r="6" fill="#b52b5c" stroke="none" stroke-width="0"/>
+<text x="559" y="957" fill="#b52b5c" font-size="16" font-weight="700" text-anchor="middle">Hindsight  09.21</text>
+<text x="559" y="980" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">Agent 管理知识库</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-23.md#8-reme" target="_blank"><title>11-23 · ReMe · 复现候选评测</title><rect x="970" y="863" width="160" height="47" fill="transparent"/>
+<circle cx="1050" cy="926" r="10" fill="#b52b5c" stroke="white" stroke-width="2"/>
+<circle cx="1050" cy="926" r="6" fill="#b52b5c" stroke="none" stroke-width="0"/>
+<text x="1050" y="882" fill="#b52b5c" font-size="16" font-weight="700" text-anchor="middle">ReMe  11.23</text>
+<text x="1050" y="905" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">复现候选评测</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-07.md#5-hindsight" target="_blank"><title>12-07 · Hindsight · 按代码分支召回</title><rect x="1112" y="966" width="160" height="47" fill="transparent"/>
+<circle cx="1210" cy="954" r="10" fill="#b52b5c" stroke="white" stroke-width="2"/>
+<circle cx="1210" cy="954" r="6" fill="#b52b5c" stroke="none" stroke-width="0"/>
+<text x="1192" y="985" fill="#b52b5c" font-size="16" font-weight="700" text-anchor="middle">Hindsight  12.07</text>
+<text x="1192" y="1008" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">按代码分支召回</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-16.md#7-cognee" target="_blank"><title>12-16 · Cognee · 筛选经验质量</title><rect x="1195" y="891" width="160" height="47" fill="transparent"/>
+<path d="M1290 940l14 14 -14 14 -14 -14Z" fill="#b52b5c" stroke="white" stroke-width="3"/>
+<text x="1275" y="910" fill="#b52b5c" font-size="16" font-weight="700" text-anchor="middle">Cognee  12.16</text>
+<text x="1275" y="933" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">筛选经验质量</text>
+</a>
+<a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-12-28.md#7-cognee" target="_blank"><title>12-28 · Cognee · 按任务选择蒸馏策略</title><rect x="1310" y="944" width="160" height="47" fill="transparent"/>
+<circle cx="1390" cy="932" r="10" fill="#b52b5c" stroke="white" stroke-width="2"/>
+<circle cx="1390" cy="932" r="6" fill="#b52b5c" stroke="none" stroke-width="0"/>
+<text x="1390" y="963" fill="#b52b5c" font-size="16" font-weight="700" text-anchor="middle">Cognee  12.28</text>
+<text x="1390" y="986" fill="#142d45" font-size="17" font-weight="550" text-anchor="middle">按任务选择蒸馏策略</text>
+</a>
+<text x="42" y="1055" fill="#4b6479" font-size="16" font-weight="500" text-anchor="start">节点按周报日期排列，间距按事件密度调整。项目之间的连线表示同一技术方向的演进。</text>
+<text x="1690" y="1055" fill="#4b6479" font-size="16" font-weight="500" text-anchor="end">基线 = 首期观察    /    合并 = 发布待核实    /    分支 = 开发中</text>
+</svg>
