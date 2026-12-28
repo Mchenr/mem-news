@@ -4,6 +4,22 @@
 
 > 当前基线：2026-12-28 · [最新周报](reports/2026-12-28.md) · 数据来自项目仓库、Release、论文和可复现评测；厂商自报结果会单独标记，不把 GitHub Stars 等同于技术质量。本表 Stars 为 2026-09-07 GitHub 项目页快照。
 
+## Agent Memory 技术路线全景图
+
+**12 月的两条主线**是记忆如何隔离、经验如何复用。Graphiti 把分组责任交给每次工具调用，Hindsight 允许按用户选择记忆库。OpenViking 从多条轨迹提炼经验，Cognee 允许按任务选择蒸馏策略。
+
+沿行从左向右看演进，点击节点查看当期周报。日期为周报日期，末列是研究计划。未标注状态的版本均已发布，每行选取代表项目的关键节点。
+
+| 技术路线与代表项目 | [12 月 7 日](reports/2026-12-07.md) | [12 月 16 日](reports/2026-12-16.md) | [12 月 28 日](reports/2026-12-28.md) | 下一步验证 |
+|---|---|---|---|---|
+| **上下文数据库**<br>OpenViking | [多条执行轨迹提炼经验](reports/2026-12-07.md#1-openviking) | [条件写入防止并发覆盖](reports/2026-12-16.md#1-openviking) | [会话图片持久化，旧接口下线](reports/2026-12-28.md#1-openviking) | 回放旧请求，测升级后的数据库连接峰值 |
+| **有状态运行时**<br>MemOS · Letta | [任务失败后延迟重试](reports/2026-12-07.md#2-memos)（开发分支） | [保留用户纠正记录](reports/2026-12-16.md#2-memos)（开发分支） | [同一轮跨任务时消息仍可检索](reports/2026-12-28.md#2-memos)（开发分支） | 跟踪 MemOS 主线合入，验证重试后能否找回纠正记录 |
+| **时序知识图谱**<br>Graphiti | [移除隐式分组](reports/2026-12-07.md#3-graphiti)（开发分支） | [Core 1.0 RC 强制传组](reports/2026-12-16.md#3-graphiti)（预发布） | [MCP 2.0 每次调用显式选组](reports/2026-12-28.md#3-graphiti) | 交替读写两个组，检查漏传组参数时能否拒绝请求 |
+| **记忆抽取与检索**<br>Mem0 · Memori · Supermemory¹ | [Supermemory 集成包迁往 v5 命名空间](reports/2026-12-07.md#9-supermemory) | [退出组织后要求重新登录](reports/2026-12-16.md#9-supermemory)（已合并） | [上传历史保留助手回复](reports/2026-12-28.md#9-supermemory)（已合并） | 核对 SDK 实际上传内容与服务端组织隔离 |
+| **经验学习与图处理**<br>Hindsight · Cognee · ReMe | [Hindsight 按仓库、分支限定召回](reports/2026-12-07.md#5-hindsight) | [Cognee 为提炼出的经验设置质量门槛](reports/2026-12-16.md#7-cognee) | [Cognee 按任务选择蒸馏策略](reports/2026-12-28.md#7-cognee) | 固定召回预算，比较不同策略的经验复用率与误召回率 |
+
+¹ Supermemory 同时覆盖上下文管理，这里按集成层的数据读写归类。表中“已合并”表示尚未核实对应版本发布。
+
 ## 结论先行
 
 Agent Memory 已经从“聊天记录向量检索”分化成五条路线：

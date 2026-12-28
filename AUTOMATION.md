@@ -15,7 +15,7 @@ The Codex weekly task attached to this repository must:
    - Omit routine bug fixes, documentation edits, UI polish and release-process changes from project prose unless they materially change behavior, compatibility, security, deployment or licensing.
    - If a project has no key functional or breaking change, keep its section to one bounded sentence.
 6. Search GitHub for Agent Memory projects created during the last 120 days. Prioritize unusual star velocity, sustained commit activity, original architecture, papers or reproducible benchmarks. Exclude generic agent frameworks, vector databases and curated lists unless they reveal a concrete memory project.
-7. Update `README.md` only when the durable baseline, ranking, architecture, selection guidance or project metadata materially changes. Do not rewrite it merely to mention weekly news.
+7. Maintain the README roadmap when a material milestone changes a route. Keep three dated columns linked to report sections, preserve release status, and end each route with a research question. Update the rest of the baseline only when ranking, architecture, selection guidance or project metadata materially changes.
 8. Validate Markdown links and run `python3 -m py_compile scripts/collect.py` plus the repository validation workflow before committing.
 9. Commit and push the report and any justified README changes to `main`. If collection, validation or push fails, preserve the evidence and report the failure instead of fabricating a successful update.
 
