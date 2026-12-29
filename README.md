@@ -6,15 +6,17 @@
 
 ## Agent Memory 技术路线全景图
 
-[![从 2026 年 8 月 28 日首期到 12 月 28 日，五条路线的演进、转折与趋势](roadmap.svg)](roadmap.svg)
+[![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](roadmap.svg)
 
-[下载交互图](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.svg)后用浏览器打开，点击项目节点直达当期周报小节，点击日期阅读整期。GitHub 内嵌预览仅展示静态图。
+[下载交互版 SVG](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.svg) · [下载 Excalidraw 源图](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.excalidraw)
 
-**四个月里，记忆的使用范围逐渐扩大，访问边界也更明确。** MemOS 在开发分支尝试让消息跨任务可查，Graphiti 已要求调用方逐次指定分组。沿着另一条路线，经验学习从限定召回范围走到筛选经验、按任务选择蒸馏策略。虚线后的判断来自历期观察，仍需后续验证。
+GitHub 内嵌图仅供预览。下载 SVG 后用浏览器打开，点击日期阅读整期，点击项目名或节点查看当期小节。新兴项目链接到当期雷达。
 
-## 结论先行
+**读图时沿着同一个问题看。** 例如，记忆检索从选择全文或向量召回，发展到按任务限定仓库、分支和数据集。记忆形成与学习则从自动生成步骤摘要，发展到从多条执行轨迹提炼经验。菱形标出关键转折，虚线指向趋势研判。更新与遗忘的跨期证据较少，暂列为早期方向。
 
-Agent Memory 已经从“聊天记录向量检索”分化成五条路线：
+## 项目架构与选型
+
+上图按技术问题追踪同一项目在不同方向上的变化。选型时，还可以按项目的主要架构比较以下五类设计。
 
 1. **Context Database**：将记忆、知识、技能和执行轨迹作为统一上下文管理，例如 OpenViking。
 2. **Memory OS / Stateful Runtime**：让 Agent 主动编辑、分页和演化自己的记忆，例如 MemOS、Letta。
