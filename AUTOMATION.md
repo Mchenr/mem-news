@@ -15,9 +15,13 @@ The Codex weekly task attached to this repository must:
    - Omit routine bug fixes, documentation edits, UI polish and release-process changes from project prose unless they materially change behavior, compatibility, security, deployment or licensing.
    - If a project has no key functional or breaking change, keep its section to one bounded sentence.
 6. Search GitHub for Agent Memory projects created during the last 120 days. Prioritize unusual star velocity, sustained commit activity, original architecture, papers or reproducible benchmarks. Exclude generic agent frameworks, vector databases and curated lists unless they reveal a concrete memory project.
-7. Maintain `roadmap.excalidraw` as the editable source and export `roadmap.svg` for README. Keep the original issue, all date links and the seven tracks covering capture, learning, retrieval, usage control, isolation, reliability and forgetting. Preserve the existing visual style. Select material changes by capability, link each node to its project heading or radar section, distinguish release status, and mark inferred trends with dashed arrows. Verify links in both files and inspect the rendered labels. Update the rest of the baseline only for material changes.
+7. Update the roadmap with every issue. Edit `roadmap.excalidraw` in the existing LSE style and export an interactive `roadmap.svg`.
+   - Keep a linked timeline from the first issue through the latest. Update the README report link and roadmap caption. If no material milestone emerged, extend the timeline and issue metadata only.
+   - Group changes by the technical problem each solves. The current seven tracks are a starting point. Add, split, merge, rename or retire tracks when evidence across issues or a clear technical turning point warrants it. Explain changes in that week's report with links to the evidence. Label tentative signals as early observations.
+   - Preserve historical milestones, their status at the time and their links when reorganizing tracks. Link each project node to the relevant report heading or radar section. Distinguish releases, unverified publication after merge, prereleases, development and proposals. Use diamonds for turning points and dashed arrows for forecasts.
+   - Verify dates and node destinations in both files against the reports. Inspect the rendered labels for overlap and test click-through navigation. Update other README baseline content only for material changes.
 8. Validate Markdown links and run `python3 -m py_compile scripts/collect.py` plus the repository validation workflow before committing.
-9. Commit and push the report and any justified README changes to `main`. If collection, validation or push fails, preserve the evidence and report the failure instead of fabricating a successful update.
+9. Commit the report, Excalidraw source, SVG and README together. Push to `main`, verify the remote commit and summarize roadmap changes in the run result. If collection, validation or push fails, preserve the evidence and report the failure.
 
 Evidence rules:
 
