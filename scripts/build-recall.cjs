@@ -35,17 +35,25 @@ function figure(_,file,alt){
 }
 const [lead,...chapters]=body('README.md').split(/^## /m)
 const intro=md(lead)
+const modes=['固定加载','框架自动检索','模型按需检索']
 const labels={
+ '分类依据与边界':'分类依据与边界',
  '召回方案全景':'方案全景','何时需要再次检索':'何时再查','ReFind 的两次检索':'执行日志',
  '六种集成放在一起看':'项目对照','社区工作如何演进':'技术演进','实验能回答什么':'实验结果','还有哪些问题没有答案':'开放问题'
 }
-const chapterNav=chapters.map(s=>{
+const chapterNav=chapters.map((s,i)=>{
  const title=s.split('\n')[0]
- return '<a href="#'+slug(title)+'">'+(labels[title]||title)+'</a>'
+ if(i<modes.length && title!==modes[i])throw Error('Unexpected mode '+title)
+ const group=i===0?'记忆接入方式':i===3?'方案与实例':i===7?'对照与判断':''
+ const caption=group?'<div class="toc-group">'+group+'</div>':''
+ const number=i<3?'<span>0'+(i+1)+'</span>':''
+ return caption+'<a href="#'+slug(title)+'">'+number+(labels[title]||title)+'</a>'
 }).join('')
 const topic=chapters.map(s=>{
  const [heading,...lines]=s.split('\n')
- return '<div class="chapter" id="'+slug(heading)+'"><h2>'+heading+'</h2>'+md(lines.join('\n')).replace(/<p><img src="([^"]+.svg)" alt="([^"]+)"><\/p>/g,figure)+'</div>'
+ const n=modes.indexOf(heading)
+ const prefix=n<0?'':'<span class="index">0'+(n+1)+'</span>'
+ return '<div class="chapter'+(n<0?'':' mode')+'" id="'+slug(heading)+'"><h2>'+prefix+heading+'</h2>'+md(lines.join('\n')).replace(/<p><img src="([^"]+.svg)" alt="([^"]+)"><\/p>/g,figure)+'</div>'
 }).join('')
 const buttons=[], projects=[]
 for(const s of body('implementations.md').split(/^## /m).slice(1)){
@@ -63,7 +71,7 @@ for(const s of body('implementations.md').split(/^## /m).slice(1)){
 const implementations=projects.join('')
 const [guide,...studies]=body('evaluation.md').split(/^## /m)
 const nav=[...guide.matchAll(/^- \[(.+?)\]\(evaluation.md#(.+?)\) · (.+?)　(.+)$/gm)]
-nav.unshift([null,'如何选择基准','如何选择基准','4 个 benchmark','对照范围与证据边界'])
+nav.unshift([null,'如何选择基准','如何选择基准','5 个 benchmark','对照范围与证据边界'])
 if(nav.length!==studies.length)throw Error('Incomplete evaluation index')
 const evaluation='<div class="studies"><aside aria-label="按问题切换实验">'+nav.map(([,name,id,label,question],i)=>'<a href="#test-'+id+'" title="'+question+'"><b>0'+i+'　'+name+'</b><span>'+label+'</span></a>').join('')+'</aside><div class="paper">'+studies.map((study,i)=>{
  const [id,...lines]=study.split('\n')

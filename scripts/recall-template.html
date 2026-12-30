@@ -48,25 +48,50 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 #topic article,.reading,.project{max-width:100%}
 #topic article{max-width:980px}
 #topic h1,.reading h1{margin-bottom:12px}
-.lead p{font-size:18px;line-height:1.75;text-wrap:balance}
-.lead ul+p{font-size:15px;line-height:1.75;text-wrap:pretty;color:#42556d}
-.lead h3{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:20px 0 12px;font-size:18px;line-height:1.55}
-.lead h3 em{font-style:normal;font-size:13px;letter-spacing:.04em;color:var(--green);white-space:nowrap}
-.lead ul{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0;list-style:none;margin:0 0 20px}
-.lead li{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-radius:12px;padding:15px 18px 13px;line-height:1.65;margin:0;font-size:15px;background:var(--bg);color:#34465e;--bg:#e7f1fe;--fg:#224f96}
-.lead li:nth-child(2){--bg:#f0ecfa;--fg:#69439b}
-.lead li:nth-child(3){--bg:#e6f4ec;--fg:#0c6851}
-.lead li strong{color:var(--fg);display:block;font-size:18px;margin-bottom:6px}
-.lead li a{display:block;color:var(--fg);font-size:14px;margin-top:auto;padding-top:10px;font-weight:600}
-.lead li a:after{content:'　→'}.lead li a:before{content:'';position:absolute;inset:0}
-.lead li:hover{box-shadow:0 0 0 1px var(--fg)}
-.toc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 28px;padding:11px 0;border-block:1px solid #deded7;font-size:14px;margin-bottom:24px}
-.toc a{color:#334d70}.toc a:hover{color:#214fa4}
-.chapter{padding:0 0 25px;margin-bottom:24px;border-bottom:1px solid #dddfd9}
-.chapter h2{margin:0 0 14px}.chapter:last-child{border:0;padding-bottom:0}
+#topic{max-width:1190px}
+#topic .lead{max-width:1060px}
+.lead p{font-size:17px;text-wrap:pretty;line-height:1.8;margin-bottom:8px}
+.lead a{white-space:nowrap;font-weight:600;border-bottom:1px solid #b7c7de}
+.read-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4%;margin-top:25px;padding-top:24px;border-top:1px solid #d7dce0;align-items:start}
+#topic .read-layout article{min-width:0;width:100%}
+.toc{position:sticky;top:90px;max-height:calc(100dvh - 106px);overflow:auto;padding-right:14px;border-right:1px solid #e1e2de}
+.toc .toc-group{font-size:13px;color:#08735d;font-weight:650;letter-spacing:.06em;margin:20px 0 6px;padding-left:10px}
+.toc .toc-group:first-child{margin-top:3px}
+.toc a{display:block;padding:6px 9px;font-size:15px;color:#3e5167;border-radius:7px}
+.toc a span{margin-right:9px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.toc a:hover{background:#f1f4fa;text-decoration:none}
+.toc a[aria-current=location]{font-weight:650;color:#194b92;background:#e7effc}
+.chapter{padding:0 0 21px;margin-bottom:32px;border-bottom:1px solid #dddfd9}
+.chapter h2{display:flex;align-items:center;gap:12px;margin:0 0 14px}.chapter:last-child{border:0;padding-bottom:0}
+.mode{--fg:#225395;--bg:#e7f0ff;--line:#5983c4}
+.mode:nth-child(2){--fg:#67429a;--bg:#f1ecfc;--line:#9a81c6}
+.mode:nth-child(3){--fg:#0d6b54;--bg:#e2f4ed;--line:#4d9b82}
+.mode h2{font-size:27px;color:var(--fg)}
+.index{display:inline-grid;place-items:center;color:var(--fg);background:var(--bg);border-radius:10px;width:46px;height:42px;font:700 19px ui-monospace,monospace}
+.mode h3{font-size:18px;margin:19px 0 9px}
+.mode p{line-height:1.85;margin-bottom:14px}
+.mode blockquote{margin:17px 0 14px;background:var(--bg);border-left-color:var(--line);color:#263e54}
+.mode blockquote p{font-size:15px;margin:0}
+.mode>p:last-child{font-size:15px}
+.mode a{color:var(--fg)}
+.mobile-index{display:none}
+@media(min-width:801px) and (max-width:1110px){
+ .read-layout{grid-template-columns:156px minmax(0,1fr);gap:3%}
+ .toc{padding-right:8px}.toc a{font-size:14px;padding:6px 7px}
+}
+@media(max-width:800px){
+ .lead p{font-size:16px}.read-layout{display:block;padding:0;margin-top:18px}
+ .mobile-index{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 0;color:var(--blue);font-weight:600;background:none;border:0;border-radius:0}
+ .mobile-index:after{content:"展开 ＋";font-weight:400}.mobile-index[aria-expanded=true]:after{content:"收起 −"}
+ .mobile-index[aria-expanded=false]+.toc{display:none}
+ .toc{position:static;border:0;max-height:none;display:flex;gap:4px 7px;flex-wrap:wrap;padding:0 0 10px}
+ .toc .toc-group{width:100%;margin:8px 0 0;padding:0}.toc a{font-size:14px;padding:4px 5px}.toc a span{display:none}
+ #topic .read-layout article{padding-top:19px;border-top:1px solid #d7dce0}
+ .mode h2{font-size:23px}.index{width:39px;height:35px;font-size:18px}.mode h3{font-size:17px}
+}
 .chapter .art{border:1px solid #e4dfcf;border-radius:13px;margin:16px 0 9px;background:#fffbf2}
 .art+p{font-size:14px;padding-bottom:8px}
-#topic .flow{min-width:785px}.chapter table{min-width:835px}.chapter td:first-child{min-width:138px}.chapter th{white-space:nowrap}
+#topic .flow{min-width:660px}.chapter table{min-width:835px}.chapter td:first-child{min-width:138px}.chapter th{white-space:nowrap}
 #projects .reading p{font-size:15px;color:#526276}
 #projects .project:not([hidden]){display:grid;grid-template-columns:213px minmax(0,1fr);gap:4%;border-top:1px solid #dcdedb;margin-top:7px;padding-top:22px}
 .worknav{display:block;align-self:start;position:sticky;top:93px}.worknav a{display:block;margin-bottom:5px;white-space:normal;border-color:transparent;background:none;color:#475770;padding:9px 12px}
@@ -76,8 +101,8 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 .study:first-child td:not(:first-child),.study:first-child th:not(:first-child){text-align:left;white-space:normal}.study:first-child td:first-child{min-width:160px}
 .study:first-child table{min-width:620px}
 #test aside a{display:block}
-@media(max-width:1050px){.brand small{display:none}#test .studies{grid-template-columns:202px minmax(0,1fr);gap:3%}#test aside a{padding:10px}.lead li{padding:14px}.lead li strong{font-size:17px}#overview:not(.full){min-width:880px}}
-@media(max-width:800px){.lead h3{font-size:17px;text-wrap:balance}.lead ul{display:block}.lead li{margin:8px 0;display:block;padding:11px 15px}.lead li a{display:block;padding-top:5px}.lead li strong{margin-bottom:3px}.lead p{font-size:16px}.toc{gap:6px 16px;text-align:center}.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
+@media(max-width:1050px){.brand small{display:none}#test .studies{grid-template-columns:202px minmax(0,1fr);gap:3%}#test aside a{padding:10px}#overview:not(.full){min-width:880px}}
+@media(max-width:800px){.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
 @media(max-width:770px){
 #test .study:first-child table,.chapter table{display:block;min-width:0;margin-bottom:5px}
 .study:first-child thead,.chapter thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
@@ -101,14 +126,14 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 <div class="key"><span><b>路线名</b>　读专题</span><span><b>两条召回路线的项目文字</b>　读具体工作</span><span><b>● ◆</b>　读当期周报</span><span>◆ 关键转折　┄→ 趋势推断</span></div>
 </div>
 <div class="teaser"><div><div class="kicker">技术专题　/　社区工作与实验</div><h2>Agent 如何取用记忆？</h2>
-<p>先比较固定加载、自动检索和按需检索，再看项目怎样选库、筛选证据，以及一次任务里何时值得补查。</p>
+<p>先比较固定加载、框架自动检索和模型按需检索，再看项目怎样选库、筛选证据，以及一次任务里何时值得补查。</p>
 <a class="primary" href="#topic">阅读召回专题　→</a></div>
 <aside><a href="#同一消息重试">并发重试怎样共享一次检索？<b>↗</b></a><a href="#按预算扩展段落">文档命中后该给模型读多长？<b>↗</b></a><a href="#test">哪些评测能看出任务做对了？<b>↗</b></a></aside></div>
 </section>
-<section id="topic"><div class="kicker">技术专题　/　6 个项目　·　4 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead">@@intro@@</div>
-<div class="toc" aria-label="专题目录">@@chapterNav@@</div><article>@@topic@@</article></section>
+<section id="topic"><div class="kicker">技术专题　/　6 个项目　·　5 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead">@@intro@@</div>
+<div class="read-layout"><button class="mobile-index" aria-controls="outline" aria-expanded="false">专题目录</button><aside class="toc" id="outline" aria-label="专题目录">@@chapterNav@@</aside><article>@@topic@@</article></div></section>
 <section id="projects"><div class="reading"><div class="kicker">项目实现　/　源码、发行与接入文档</div><h1>项目如何把记忆交给模型？</h1><p>选择一个项目，再查看具体工作。也可以<a href="#六种集成放在一起看">横向比较六种集成 →</a></p><div class="pills">@@buttons@@</div></div>@@implementations@@</section>
-<section id="test"><div class="kicker">社区评测　/　4 个 benchmark　·　5 组实验</div><h1>记忆召回<mark>有效吗？</mark></h1>
+<section id="test"><div class="kicker">社区评测　/　5 个 benchmark　·　6 组实验</div><h1>记忆召回<mark>有效吗？</mark></h1>
 <p>先选基准，或直接打开一组实验。结果来自论文或项目方，本站未复跑。</p>@@evaluation@@</section>
 <footer class="row"><span>mem-news　/　Agent 记忆召回策略　·　2026.12.30</span><a href="https://github.com/Mchenr/mem-news" target="_blank" rel="noopener">GitHub ↗</a></footer>
 </main>
@@ -134,6 +159,22 @@ function expand(){
 }
 one('#expand').onclick=()=>{expanded=!expanded;expand()}
 expand()
+const indexButton=one('.mobile-index')
+indexButton.onclick=()=>indexButton.setAttribute('aria-expanded',indexButton.getAttribute('aria-expanded')!=='true')
+const chapters=all('#topic .chapter'), chapterLinks=all('.toc a')
+let picked=-1
+function markChapter(){
+ if(one('#topic').hidden)return
+ const boundary=one('header').getBoundingClientRect().bottom+50
+ let active=0
+ for(const [i,el] of chapters.entries())if(el.getBoundingClientRect().top<=boundary)active=i
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=chapters.length-1
+ if(active===picked)return
+ picked=active
+ chapterLinks.forEach((link,i)=>link.setAttribute('aria-current',i===active?'location':'false'))
+}
+window.addEventListener('scroll',markChapter,{passive:true})
+window.addEventListener('resize',markChapter)
 function navigate(){
  const id=decodeURIComponent(location.hash.slice(1)||'topic')
  const section=document.getElementById(id)
@@ -148,8 +189,10 @@ function navigate(){
    el.classList.toggle('active',target===project.id||target===work.id)
  })
  all('nav a').forEach((el,i)=>el.setAttribute('aria-current',['map','topic','projects','test'][i]===view))
+ indexButton.setAttribute('aria-expanded','false')
  if(section?.matches('.chapter'))section.scrollIntoView()
  else window.scrollTo(0,0)
+ markChapter()
  const study=section?.matches('.study')?section:one('.study')
  all('.study').forEach(el=>el.hidden=el!==study)
  all('.studies aside a').forEach(el=>el.setAttribute('aria-current',decodeURIComponent(el.hash)==='#'+study.id))
