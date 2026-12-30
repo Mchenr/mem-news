@@ -48,8 +48,10 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 #topic article,.reading,.project{max-width:100%}
 #topic article{max-width:980px}
 #topic h1,.reading h1{margin-bottom:12px}
-.lead p{font-size:18px;line-height:1.75}
-.lead ul{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0;list-style:none;margin:21px 0 20px}
+.lead p{font-size:18px;line-height:1.75;text-wrap:balance}
+.lead h3{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:20px 0 12px;font-size:18px;line-height:1.55}
+.lead h3 em{font-style:normal;font-size:13px;letter-spacing:.04em;color:var(--green);white-space:nowrap}
+.lead ul{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0;list-style:none;margin:0 0 20px}
 .lead li{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-radius:12px;padding:15px 18px 13px;line-height:1.65;margin:0;font-size:15px;background:var(--bg);color:#34465e;--bg:#e7f1fe;--fg:#224f96}
 .lead li:nth-child(2){--bg:#f0ecfa;--fg:#69439b}
 .lead li:nth-child(3){--bg:#e6f4ec;--fg:#0c6851}
@@ -74,7 +76,7 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 .study:first-child table{min-width:620px}
 #test aside a{display:block}
 @media(max-width:1050px){.brand small{display:none}#test .studies{grid-template-columns:202px minmax(0,1fr);gap:3%}#test aside a{padding:10px}.lead li{padding:14px}.lead li strong{font-size:17px}#overview:not(.full){min-width:880px}}
-@media(max-width:800px){.lead ul{display:block}.lead li{margin:8px 0;display:block;padding:11px 15px}.lead a{display:inline-block;margin-left:6px;padding:0}.lead li strong{margin-bottom:3px}.lead p{font-size:16px}.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
+@media(max-width:800px){.lead h3{font-size:17px;text-wrap:balance}.lead ul{display:block}.lead li{margin:8px 0;display:block;padding:11px 15px}.lead a{display:block;padding-top:5px}.lead li strong{margin-bottom:3px}.lead p{font-size:16px}.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
 @media(max-width:770px){
 #test .study:first-child table,.chapter table{display:block;min-width:0;margin-bottom:5px}
 .study:first-child thead,.chapter thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
@@ -182,11 +184,12 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <a class="primary" href="#topic">阅读召回专题　→</a></div>
 <aside><a href="#同一消息重试">并发重试怎样共享一次检索？<b>↗</b></a><a href="#按预算扩展段落">文档命中后该给模型读多长？<b>↗</b></a><a href="#test">哪些评测能看出任务做对了？<b>↗</b></a></aside></div>
 </section>
-<section id="topic"><div class="kicker">技术专题　/　6 个项目　·　4 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead"><p><strong>什么时候值得再查一次？</strong> 先看新线索是否改变了查询，再看模型还能不能读到先前的证据。</p>
+<section id="topic"><div class="kicker">技术专题　/　6 个项目　·　4 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead"><p>用户未必会在每次请求里重复自己的偏好或先前的决定。Agent 从历史对话中找回这些信息时，要决定<strong>何时查、查什么、把哪些结果交给模型</strong>。</p>
+<h3>多次调用模型，就要多次查记忆吗？ <em>三个社区实例</em></h3>
 <ul>
-<li><strong>同一消息重试，复用结果</strong> OpenViking 的 OpenClaw 插件让并发重试等待同一次召回完成。<a href="#%E5%90%8C%E4%B8%80%E6%B6%88%E6%81%AF%E9%87%8D%E8%AF%95">查看缓存键</a></li>
-<li><strong>有了时间线索，缩小范围</strong> ReFind 先找出相关对话，再限定月份，排除已经看过的会话。<a href="#refind-%E7%9A%84%E4%B8%A4%E6%AC%A1%E6%A3%80%E7%B4%A2">读论文执行日志</a></li>
-<li><strong>压缩后，恢复上下文</strong> Hindsight 在下一条提示到来时，重新加载会话记忆和固定知识页。<a href="#%E5%8E%8B%E7%BC%A9%E5%90%8E%E6%81%A2%E5%A4%8D">查看触发条件</a></li>
+<li><strong>同一条消息被重复处理</strong> OpenViking 的 OpenClaw 插件让并发重试共享同一次检索。<a href="#%E5%90%8C%E4%B8%80%E6%B6%88%E6%81%AF%E9%87%8D%E8%AF%95">查看复用机制</a></li>
+<li><strong>找到的记录与目标月份不符</strong> ReFind 限定月份，跳过已读会话，再查找符合时间条件的证据。<a href="#refind-%E7%9A%84%E4%B8%A4%E6%AC%A1%E6%A3%80%E7%B4%A2">查看补查日志</a></li>
+<li><strong>上下文压缩后丢失了背景信息</strong> Hindsight 在下一条提示到来时，重新加载会话记忆和固定知识页。<a href="#%E5%8E%8B%E7%BC%A9%E5%90%8E%E6%81%A2%E5%A4%8D">查看恢复机制</a></li>
 </ul>
 </div>
 <div class="toc" aria-label="专题目录"><a href="#refind-的两次检索">执行日志</a><a href="#召回方案全景">方案全景</a><a href="#六种集成放在一起看">项目对照</a><a href="#社区工作如何演进">演进</a><a href="#实验能回答什么">实验结果</a><a href="#还有哪些问题没有答案">开放问题</a></div><article><div class="chapter" id="refind-的两次检索"><h2>ReFind 的两次检索</h2><p><strong>第一次就找到了和朋友去博物馆的记录，为什么还要查？</strong> LongMemEval-S 的提问日期是 2023 年 3 月 11 日。最像问题的那段对话发生在前一年 10 月，答题却需要核实 1 月的经历。</p>

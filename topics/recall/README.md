@@ -2,11 +2,13 @@
 
 [技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
-**什么时候值得再查一次？** 先看新线索是否改变了查询，再看模型还能不能读到先前的证据。
+用户未必会在每次请求里重复自己的偏好或先前的决定。Agent 从历史对话中找回这些信息时，要决定**何时查、查什么、把哪些结果交给模型**。
 
-- **同一消息重试，复用结果** OpenViking 的 OpenClaw 插件让并发重试等待同一次召回完成。[查看缓存键](implementations.md#同一消息重试)
-- **有了时间线索，缩小范围** ReFind 先找出相关对话，再限定月份，排除已经看过的会话。[读论文执行日志](#refind-的两次检索)
-- **压缩后，恢复上下文** Hindsight 在下一条提示到来时，重新加载会话记忆和固定知识页。[查看触发条件](implementations.md#压缩后恢复)
+### 多次调用模型，就要多次查记忆吗？ *三个社区实例*
+
+- **同一条消息被重复处理** OpenViking 的 OpenClaw 插件让并发重试共享同一次检索。[查看复用机制](implementations.md#同一消息重试)
+- **找到的记录与目标月份不符** ReFind 限定月份，跳过已读会话，再查找符合时间条件的证据。[查看补查日志](#refind-的两次检索)
+- **上下文压缩后丢失了背景信息** Hindsight 在下一条提示到来时，重新加载会话记忆和固定知识页。[查看恢复机制](implementations.md#压缩后恢复)
 
 ## ReFind 的两次检索
 
