@@ -6,7 +6,7 @@
 
 ## Agent Memory 技术路线全景图
 
-**技术专题 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载离线阅读版（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)
+**技术专题 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载离线阅读版（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
 同一条消息重试、获得新线索、上下文被压缩，应该复用、补查还是重新加载？从 [ReFind 的公开执行日志](topics/recall/README.md#refind-的两次检索) 看一次补查，横向对照 [六种项目集成](topics/recall/README.md#六种集成放在一起看)，再看 [四个基准上的五组实验](topics/recall/evaluation.md)。
 

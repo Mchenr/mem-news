@@ -1,6 +1,6 @@
 # Agent 记忆召回策略
 
-[技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)
+[技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
 **什么时候值得再查一次？** 先看新线索是否改变了查询，再看模型还能不能读到先前的证据。
 
