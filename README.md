@@ -6,11 +6,15 @@
 
 ## Agent Memory 技术路线全景图
 
-[![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](roadmap.svg)
+**专题试读 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载交互样例（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)
+
+下载后用浏览器打开，可切换策略与注入预算。用户只提了一次请求，Agent 却调用了四次模型。每次都需要查记忆吗？沿着一次周报导出任务，查看 [六个项目的实现](topics/recall/implementations.md) 和 [四种触发策略的回放](topics/recall/evaluation.md)。
+
+[![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](topics/recall/README.md)
 
 [下载交互版 SVG](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.svg) · [下载 Excalidraw 源图](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.excalidraw)
 
-GitHub 内嵌图仅供预览。下载 SVG 后用浏览器打开，点击日期阅读整期，点击项目名或节点查看当期小节。新兴项目链接到当期雷达。
+点击上图进入召回专题。下载 SVG 后用浏览器打开，点击「记忆检索」或「记忆使用与控制」进入专题，点这两条路线的项目文字读实现，点图形节点回看当期周报。其他路线的项目文字仍指向周报，日期链接到整期。
 
 **读图时沿着同一个问题看。** 例如，记忆检索从选择全文或向量召回，发展到按任务限定仓库、分支和数据集。记忆形成与学习则从自动生成步骤摘要，发展到从多条执行轨迹提炼经验。菱形标出关键转折，虚线指向趋势研判。更新与遗忘的跨期证据较少，暂列为早期方向。
 

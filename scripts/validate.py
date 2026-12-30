@@ -51,7 +51,8 @@ def main() -> int:
     if f"reports/{latest.name}" not in readme:
         fail(f"README latest-report link does not point to {latest.name}")
 
-    for markdown in [readme_path, *reports]:
+    topics = sorted((ROOT / "topics").rglob("*.md"))
+    for markdown in [readme_path, *reports, *topics]:
         content = markdown.read_text(encoding="utf-8")
         if "TODO" in content or "TBD" in content:
             fail(f"unfinished marker in {markdown.relative_to(ROOT)}")
