@@ -1,8 +1,8 @@
 # Agent 记忆召回策略
 
-[返回技术全景图](../../README.md#agent-memory-技术路线全景图) · [六种项目实现](implementations.md) · [评测与回放](evaluation.md)
+[返回技术全景图](../../README.md#agent-memory-技术路线全景图) · [六种项目实现](implementations.md) · [社区评测](evaluation.md)
 
-[下载交互样例](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)后用浏览器打开，可逐步查看每次查询的候选与最终注入内容。样例取自 2026 年 12 月的全景图。
+[下载交互样例](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)后用浏览器打开，可从全景图进入六个项目的实现，再按问题查看四个 benchmark 上的五组实验。
 
 **一条用户请求里，Agent 调用了四次模型。记忆库要查几次？**
 
@@ -10,7 +10,7 @@
 
 ![周报导出的四次模型调用和两次检索](turn.svg)
 
-[下载可编辑的 Excalidraw 图](turn.excalidraw) · [查看四种策略的逐步回放](evaluation.md#固定轨迹回放)
+[下载可编辑的 Excalidraw 图](turn.excalidraw) · [看社区如何比较单次检索与主动补查](evaluation.md#主动补查)
 
 ## 为什么全景图里有两条相关路线
 
@@ -34,7 +34,7 @@
 4. **放入上下文。** 在下一次决策前加入“同项目曾通过嵌入字体解决 F07”，保留首轮的“双栏模板”。旧经验提供候选办法，当前文件和工具结果决定是否适用。
 5. **验证行动。** 检查产物的版式和字体。只看模型能否复述历史经验，无法判断导出任务是否成功。
 
-上图采用简化的两次检索设计。实际系统还要处理权限变更、超时和写入延迟。下方回放只验证触发与证据传递。
+上图采用简化的两次检索设计。实际系统还要处理权限变更、超时和写入延迟。图中案例用于解释机制，真实效果见下方社区评测。
 
 ## 集成时先选哪种策略
 
@@ -45,4 +45,10 @@
 
 遇到效果下降时，沿着“是否触发 → 正确证据是否进入候选 → 决策前是否可见 → 最终动作是否正确”逐步定位。每一步都保留独立指标。
 
-[对照六种实现](implementations.md) · [动手验证召回策略](evaluation.md)
+## 社区怎样验证这些选择
+
+- **何时查，何时提醒？** [ReFind 在 LongMemEval 上限制检索次数](evaluation.md#主动补查)，[τ²-Bench 对比每步提醒与按需提醒](evaluation.md#注入时机)。前者改变能否继续查，后者改变模型何时看到提醒。
+- **该把什么放进上下文？** [LongMemEval 分开测证据和答案](evaluation.md#证据检索)，[LoCoMo 与 LongMemEval 固定 512 个历史 token 比重排](evaluation.md#重排预算)。
+- **记忆能帮 Agent 把事办成吗？** [DolphinBench 检查实际工具调用](evaluation.md#任务执行)，同时列出任务成功率、费用和延迟。
+
+[对照六种实现](implementations.md) · [查看全部社区评测](evaluation.md)

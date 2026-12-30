@@ -8,7 +8,7 @@
 
 **专题试读 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载交互样例（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)
 
-下载后用浏览器打开，可切换策略与注入预算。用户只提了一次请求，Agent 却调用了四次模型。每次都需要查记忆吗？沿着一次周报导出任务，查看 [六个项目的实现](topics/recall/implementations.md) 和 [四种触发策略的回放](topics/recall/evaluation.md)。
+Agent 什么时候该再查一次记忆？找到更多证据，任务就能做得更好吗？从 [六个项目的实现](topics/recall/implementations.md) 进入 [社区评测](topics/recall/evaluation.md)，对照 LongMemEval、LoCoMo、τ²-Bench 和 DolphinBench 的实验方法、实际效果与成本。
 
 [![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](topics/recall/README.md)
 
