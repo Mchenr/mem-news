@@ -230,20 +230,20 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <p><strong>固定提供背景，任务就会做得更好吗？</strong> CTXbench 在 12 个仓库的 138 道编程任务上比较了四组 Agent 与模型配置。开发者提供上下文文件后，任务解决率相对无文件组的差异未达到统计显著，四组的平均推理费用都上升了。<a href="#test-%E5%9B%BA%E5%AE%9A%E4%B8%8A%E4%B8%8B%E6%96%87">查看实验条件与费用</a></p>
 </blockquote>
 <p><a href="#%E5%B8%B8%E9%A9%BB%E5%9D%97%E4%B8%8E%E5%BD%92%E6%A1%A3">Letta 的记忆块与归档</a> · <a href="#%E7%B4%A2%E5%BC%95%E4%B8%8E%E4%B8%BB%E9%A2%98%E6%96%87%E4%BB%B6">Claude Code 的索引与主题文件</a></p>
-</div><div class="chapter mode" id="框架自动检索"><h2><span class="index">02</span>框架自动检索</h2><p><strong>用户刚刚说的话，往往已经足够发起一次搜索。</strong> 框架可以在模型推理前查找相关记忆，把结果和当前问题一起交给模型。</p>
-<h3>自动检索在什么时候触发？</h3>
+</div><div class="chapter mode" id="框架自动检索"><h2><span class="index">02</span>框架自动检索</h2><p><strong>一条用户消息可能引发多次模型调用。</strong> 模型先决定用哪个工具，拿到工具结果后再决定下一步。每次推理前都要查记忆吗？</p>
+<h3>同一条消息会触发几次检索？</h3>
 <h4>OpenViking · 每条新用户消息查一次</h4>
-<p>网关在会话开始时先提供用户画像和目录，随后每收到一条新的用户消息就检索一次。Agent 调用工具后继续推理，仍在处理同一条用户消息。</p>
-<h4>Google ADK · 每次模型请求前检查</h4>
-<p>预加载工具在每次构建模型请求时运行。提取到用户文本后，它就用这段文本搜索。在同一轮里，模型拿到工具结果后再次推理，预加载工具可能又用原来的问题查一遍。</p>
-<h4>Hindsight · 每隔几轮查一次</h4>
-<p>编码插件允许用 <code>autoInjectEveryTurns</code> 设置检索间隔。每隔 N 轮，插件就用最新提示搜索一次。间隔越长，新需求越可能要等到后续轮次才能得到相关记忆。</p>
+<p>网关用新收到的用户消息检索记忆。工具返回后，Agent 继续处理同一条消息，网关沿用已有结果，等用户发来下一条消息再查。</p>
+<h4>Google ADK · 每次构建模型请求时查一次</h4>
+<p>启用 <code>PreloadMemoryTool</code> 后，ADK 每次构建模型请求都用本轮用户原话检索。工具返回后再次请求模型，仍用同一段原话查，查询里不包含工具结果。用户消息没有文本时就跳过。</p>
+<h4>Hindsight · 可设为每隔 N 条用户消息查一次</h4>
+<p>编码插件的 <code>recall</code> 模式按用户消息计数。官方测试将间隔设为 2，插件用第 1 条消息搜索，跳过第 2 条，再用第 3 条消息单独搜索。中间调用模型的次数不影响计数。</p>
 <hr>
-<p><strong>取舍</strong> 自动检索能覆盖模型没有主动查找的情况，也会给不依赖历史的请求增加工作。判断触发规则是否合适，应同时看每条用户消息实际发出多少次查询，以及相关证据有没有及时进入上下文。</p>
+<p><strong>取舍</strong> 只用用户原话时，建议每条消息查一次，同轮复用。工具带来新线索时，用新线索补查。拉长间隔能少查几次，但可能漏掉中间几轮需要的记忆。</p>
 <blockquote>
-<p><strong>检索频率和提醒频率可以分开。</strong> τ²-Bench 的一项研究让记忆助手每步都处理记忆，再比较每步提醒和按需提醒。它测的是何时把信息交给执行模型，无法据此估算少查几次的收益。<a href="#test-%E6%B3%A8%E5%85%A5%E6%97%B6%E6%9C%BA">查看注入时机对照</a></p>
+<p><strong>执行模型每一步都需要提示吗？</strong> 在 τ²-Bench 实验中，记忆助手每步都更新记录，可以将先前失败的操作等信息写成短提示，附在执行模型的下一次输入里。按 278 个任务计算，每步都附上提示的通过率为 61.5%，按需附上为 61.2%。<a href="#test-%E6%B3%A8%E5%85%A5%E6%97%B6%E6%9C%BA">查看实验对照</a></p>
 </blockquote>
-<p><a href="#%E7%BD%91%E5%85%B3%E6%8C%89%E6%96%B0%E6%B6%88%E6%81%AF%E6%A3%80%E7%B4%A2">OpenViking 的网关检索</a> · <a href="#%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E6%90%9C%E7%B4%A2">Google ADK 的预加载工具</a> · <a href="https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090" target="_blank" rel="noopener">Hindsight 的检索间隔</a></p>
+<p><a href="#%E7%BD%91%E5%85%B3%E6%8C%89%E6%96%B0%E6%B6%88%E6%81%AF%E6%A3%80%E7%B4%A2">OpenViking 的网关检索</a> · <a href="#%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E6%90%9C%E7%B4%A2">Google ADK 的预加载工具</a> · <a href="#%E6%8C%89%E7%94%A8%E6%88%B7%E6%B6%88%E6%81%AF%E9%97%B4%E9%9A%94%E6%A3%80%E7%B4%A2">Hindsight 的间隔测试</a></p>
 </div><div class="chapter mode" id="模型按需检索"><h2><span class="index">03</span>模型按需检索</h2><p><strong>有些信息缺口到任务中途才会出现。</strong> 模型先读当前上下文，发现缺少某条历史信息时，再生成查询、调用记忆工具。它可以读完结果后继续追查，也可以在证据充分时停止。</p>
 <h3>谁来写查询，谁来决定继续查？</h3>
 <h4>Letta · 从常驻信息查到历史归档</h4>
@@ -298,8 +298,8 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </thead>
 <tbody><tr>
 <td><a href="#%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E6%90%9C%E7%B4%A2">Google ADK · 预加载</a></td>
-<td>构建模型请求时</td>
-<td>当前用户消息文本</td>
+<td>每次构建模型请求时</td>
+<td>本轮用户原话，无文本则跳过</td>
 <td>临时加入历史对话</td>
 <td>同一轮可能重复查询</td>
 </tr>
@@ -332,11 +332,11 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <td>身份和配置可突破估算预算</td>
 </tr>
 <tr>
-<td><a href="#%E5%8E%8B%E7%BC%A9%E5%90%8E%E6%81%A2%E5%A4%8D">Hindsight · Coding Agents</a></td>
-<td>启动、压缩后、可选每 N 轮</td>
-<td>固定页面或最新提示，标签可限制仓库</td>
-<td>恢复页面或注入检索结果</td>
-<td>写入标签和读取过滤要分别配置</td>
+<td><a href="#%E6%8C%89%E7%94%A8%E6%88%B7%E6%B6%88%E6%81%AF%E9%97%B4%E9%9A%94%E6%A3%80%E7%B4%A2">Hindsight · recall</a></td>
+<td>首条用户消息，之后可每隔 N 条再查</td>
+<td>触发当次的用户消息</td>
+<td>将检索结果交给模型</td>
+<td>中间跳过的消息不会合并进查询</td>
 </tr>
 <tr>
 <td><a href="#%E6%8C%89%E9%97%AE%E9%A2%98%E9%80%89%E6%8B%A9%E6%95%B0%E6%8D%AE%E9%9B%86">Cognee · Search</a></td>
@@ -370,7 +370,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <ul>
 <li><strong>继续搜索是否有用？</strong> ReFind 用 GPT-5-mini 在 LongMemEval-M 的 15 道固定题上对比，单次检索平均答对 68.9%，完整策略为 89.3%。完整策略还允许改写和筛选证据，无法单独估计多查一次的收益。<a href="#test-%E4%B8%BB%E5%8A%A8%E8%A1%A5%E6%9F%A5">条件与消融</a></li>
 <li><strong>召回更多就更好吗？</strong> LongMemEval-M 原论文用原文加事实建索引，GPT-4o 读取整段会话。返回 5 段增至 10 段，Recall@K 从 73.2% 升至 86.2%，问答准确率从 71.4% 降至 70.0%。<a href="#test-%E8%AF%81%E6%8D%AE%E6%A3%80%E7%B4%A2">索引与返回量</a></li>
-<li><strong>提醒越频繁越好吗？</strong> τ²-Bench 用 Sonnet 4.5 执行、Opus 4.6 维护记忆，在 278 个任务上每步提醒通过率为 61.5%，按需提醒为 61.2%。按领域等权后顺序反过来。<a href="#test-%E6%B3%A8%E5%85%A5%E6%97%B6%E6%9C%BA">按领域看差异</a></li>
+<li><strong>每一步都要给执行模型补充提示吗？</strong> τ²-Bench 用 Sonnet 4.5 执行任务、Opus 4.6 逐步维护记忆。按 278 个任务计算，每步都附上提示的通过率为 61.5%，按需附上提示的通过率为 61.2%。三个领域等权时，后者高 0.8 个百分点。<a href="#test-%E6%B3%A8%E5%85%A5%E6%97%B6%E6%9C%BA">按领域看差异</a></li>
 </ul>
 <p><a href="#test-%E9%87%8D%E6%8E%92%E9%A2%84%E7%AE%97">固定 512 个 token 怎样重排</a> · <a href="#test-%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C">看工具是否实际执行正确</a> · <a href="#test">五种基准的适用边界</a></p>
 </div><div class="chapter" id="还有哪些问题没有答案"><h2>还有哪些问题没有答案</h2><p><strong>值得继续跟踪的是补查的边际收益。</strong> 现有材料能解释复用、补查和恢复各在解决什么问题。对同一宿主、模型、历史和 token 上限，只改变触发时机，能同时给出任务成功率、漏查率、额外调用和延迟的对照仍然缺失。</p>
@@ -438,7 +438,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </blockquote>
 <p><a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/index.ts#L438-L486" target="_blank" rel="noopener">自动分支</a> · <a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/recall.ts#L99-L157" target="_blank" rel="noopener">排序与预算</a> · <a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/recall.ts#L224-L289" target="_blank" rel="noopener">查询与合并</a></p>
 <p><strong>相关证据</strong>　<a href="#test-%E9%87%8D%E6%8E%92%E9%A2%84%E7%AE%97">512 token 研究</a> 比较了其他重排算法。<a href="#test-%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C">DolphinBench</a> 测的是 Hermes 集成。两者均没有测这三个 OpenClaw 模式的优劣。</p>
-</div></article><article class="project" id="hindsight"><div class="pills worknav"><a href="#按预算扩展段落">按预算扩展段落</a><a href="#压缩后恢复">压缩后恢复</a><a href="#仓库与分支过滤">仓库与分支过滤</a><a href="#按会话动态选库">按会话动态选库</a><a href="#子任务选择加入">子任务选择加入</a><a href="#关闭全文检索">关闭全文检索</a><a href="#纯向量配置">纯向量配置</a><a href="#通过工具管理知识页">通过工具管理知识页</a></div><div class="work" id="按预算扩展段落"><h2>按预算扩展段落</h2><p><strong>Knowledge Banks · v1.2.2 · PR #6537</strong>　固定条数无法保证返回文本的长度。这个文档检索接口移除了 <code>top_k</code> 和 <code>neighbors</code>，把“花多少工作找候选”和“交付多少内容”分开。该能力发布时受功能开关控制。</p>
+</div></article><article class="project" id="hindsight"><div class="pills worknav"><a href="#按预算扩展段落">按预算扩展段落</a><a href="#按用户消息间隔检索">按用户消息间隔检索</a><a href="#压缩后恢复">压缩后恢复</a><a href="#仓库与分支过滤">仓库与分支过滤</a><a href="#按会话动态选库">按会话动态选库</a><a href="#子任务选择加入">子任务选择加入</a><a href="#关闭全文检索">关闭全文检索</a><a href="#纯向量配置">纯向量配置</a><a href="#通过工具管理知识页">通过工具管理知识页</a></div><div class="work" id="按预算扩展段落"><h2>按预算扩展段落</h2><p><strong>Knowledge Banks · v1.2.2 · PR #6537</strong>　固定条数无法保证返回文本的长度。这个文档检索接口移除了 <code>top_k</code> 和 <code>neighbors</code>，把“花多少工作找候选”和“交付多少内容”分开。该能力发布时受功能开关控制。</p>
 <ol>
 <li><strong>候选规模。</strong> <code>budget</code> 的 low、mid、high 分别对 50、200、500 个候选做排序。它控制参与排序的规模。</li>
 <li><strong>交付规模。</strong> <code>max_tokens</code> 默认 4096。还有预算时，从命中的文本段落向相邻段落扩展，将补全的窗口放进返回项的 <code>text</code>。</li>
@@ -449,11 +449,15 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </blockquote>
 <p>以上参数属于 Knowledge Banks 文档搜索。常规事实记忆的召回参数需单独核对。公开 PR 说明实现，未给出这次改动独立带来的任务成功率增益。</p>
 <p><a href="https://github.com/hindsightai/hindsight/pull/6537" target="_blank" rel="noopener">实现与参数 #6537</a> · <a href="https://github.com/hindsightai/hindsight/releases/tag/v1.2.2" target="_blank" rel="noopener">v1.2.2</a> · <a href="https://github.com/Mchenr/mem-news/blob/main/reports/2026-11-23.md#5-hindsight" target="_blank" rel="noopener">11 月 23 日周报</a></p>
+</div><div class="work" id="按用户消息间隔检索"><h2>按用户消息间隔检索</h2><p><strong>Coding Agents 0.9.0 · <code>autoInject: &quot;recall&quot;</code></strong>　每次用户提交消息，插件把会话计数加一。第一条消息先查一次。<code>autoInjectEveryTurns</code> 默认为 0，关闭周期性重查。设为正整数 N 后，插件从上次检索所在的用户轮次起，再过 N 轮重新检索。</p>
+<p><strong>间隔为 2 时，三条消息只查两次。</strong> Hindsight 的 Claude Code 插件测试依次提交 <code>first topic</code>、<code>second topic</code> 和 <code>third topic</code>。测试检查了两次调用，最后一次传给 <code>recallObservations</code> 的查询是 <code>third topic</code>。第 2 条消息没有触发检索，也没有并入第 3 条的查询。</p>
+<p><strong>查询取自当次提交的用户文本。</strong> 插件按长度预算截取过长的文本。一次提交之后，Agent 自己调用工具、读取结果和继续推理都不会增加用户轮次。这个间隔也适用于 <code>pages</code> 搜索，<code>reflect</code> 模式会忽略它。</p>
+<p><a href="https://github.com/hindsightai/hindsight/blob/e09735ad0d1a6aff59386169d662b0d3b70db95b/hindsight-integrations/coding-agents/src/core/hook.ts#L251-L276" target="_blank" rel="noopener">触发条件</a> · <a href="https://github.com/hindsightai/hindsight/blob/e09735ad0d1a6aff59386169d662b0d3b70db95b/hindsight-integrations/coding-agents/src/core/hook.ts#L132-L189" target="_blank" rel="noopener">查询构造</a> · <a href="https://github.com/hindsightai/hindsight/blob/e09735ad0d1a6aff59386169d662b0d3b70db95b/hindsight-integrations/coding-agents/src/core/hook.test.ts#L65-L102" target="_blank" rel="noopener">官方测试</a> · <a href="#%E6%A1%86%E6%9E%B6%E8%87%AA%E5%8A%A8%E6%A3%80%E7%B4%A2">对照其他触发方式</a></p>
 </div><div class="work" id="压缩后恢复"><h2>压缩后恢复</h2><p><strong>Coding Agents 0.9.0</strong>　项目方描述了一个具体失效过程。会话变长后宿主用摘要替换旧上下文，插件原先放入的记忆和页面列表也随之消失。后半段任务失去了一开始能看到的背景。</p>
 <ul>
 <li>压缩被视作新的会话开始，下一条提示到达时再次提供记忆和页面。</li>
 <li><code>sessionContext</code> 可固定放入指定页面或心智模型全文，避免稳定规则完全依赖当前问题的措辞。</li>
-<li><code>autoInjectEveryTurns</code> 可按轮次用最新提示重查。它处理长期会话里的新需要，与压缩后的恢复有不同触发条件。</li>
+<li><a href="#%E6%8C%89%E7%94%A8%E6%88%B7%E6%B6%88%E6%81%AF%E9%97%B4%E9%9A%94%E6%A3%80%E7%B4%A2">按用户消息间隔检索</a> 由用户提交消息的次数触发，查询使用当次用户输入。即使没有压缩也能触发。</li>
 </ul>
 <p>官方说明确认恢复入口，未给出跨宿主统一的恢复命中率。相关系统级任务分数也不能单独归给这次修复。</p>
 <p><a href="https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090" target="_blank" rel="noopener">官方故障说明与配置</a> · <a href="#test-%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C">相关系统评测</a></p>
@@ -490,10 +494,10 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </div></article><article class="project" id="deep-agents"><div class="pills worknav"><a href="#启动文件与技能">启动文件与技能</a></div><div class="work" id="启动文件与技能"><h2>启动文件与技能</h2><p><strong>文件式上下文 · 补充对照</strong>　<code>memory=</code> 指定启动时加载的记忆文件。<code>skills=</code> 提供流程性知识，先让模型看到技能描述，匹配任务后再读详细正文。后端负责文件存放与访问范围。</p>
 <p>这里的选择发生在“是否打开完整文件”。描述缺乏可识别的任务信息时，模型可能根本不去读取。它与按向量相似度挑选历史对话、独立记忆模型决定何时提醒分别属于不同机制。</p>
 <p><a href="https://docs.langchain.com/oss/python/deepagents/memory" target="_blank" rel="noopener">官方记忆说明</a> · <a href="https://docs.langchain.com/oss/python/deepagents/skills" target="_blank" rel="noopener">技能发现与加载</a> · <a href="#%E5%B8%B8%E9%A9%BB%E5%9D%97%E4%B8%8E%E5%BD%92%E6%A1%A3">对比 Letta</a></p>
-</div></article><article class="project" id="google-adk"><div class="pills worknav"><a href="#每次模型请求前搜索">每次模型请求前搜索</a><a href="#模型指定查询">模型指定查询</a></div><div class="work" id="每次模型请求前搜索"><h2>每次模型请求前搜索</h2><p><strong>Python · <code>PreloadMemoryTool</code></strong>　注册这个工具后，框架处理每次模型请求时都会运行它。它从 <code>tool_context.user_content</code> 提取用户文本，文本为空就跳过。搜索用的是这段用户文本，工具刚刚返回的结果不会自动拼进查询。</p>
-<p>调用 <code>search_memory</code> 后，工具提取命中记录里的文本、作者和时间，将可用内容放在 <code>PAST_CONVERSATIONS</code> 标签内，作为一条临时用户消息插入本次模型请求。搜索失败、没有命中或提取不到正文时，原请求继续执行。</p>
-<p>同一轮里再次调用模型，可能再次提交相同查询。底层服务是否能复用结果，取决于它自己的实现。</p>
-<p><a href="https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/preload_memory_tool.py#L36-L97" target="_blank" rel="noopener">预加载源码 · 触发和注入</a> · <a href="#%E7%BD%91%E5%85%B3%E6%8C%89%E6%96%B0%E6%B6%88%E6%81%AF%E6%A3%80%E7%B4%A2">对比按新消息触发</a> · <a href="#%E4%BD%95%E6%97%B6%E9%9C%80%E8%A6%81%E5%86%8D%E6%AC%A1%E6%A3%80%E7%B4%A2">何时需要再次检索</a></p>
+</div></article><article class="project" id="google-adk"><div class="pills worknav"><a href="#每次模型请求前搜索">每次模型请求前搜索</a><a href="#模型指定查询">模型指定查询</a></div><div class="work" id="每次模型请求前搜索"><h2>每次模型请求前搜索</h2><p><strong>Python · <code>PreloadMemoryTool</code></strong>　启用这个工具后，每次 ADK 为该 Agent 组装新的模型请求，只要本轮用户消息中有文本，就调用一次 <code>search_memory</code>。计数单位是框架构建的请求，底层网络重试和记忆服务的缓存命中另计。</p>
+<p><strong>用什么查？</strong> ADK 从 <code>tool_context.user_content</code> 读取发起本轮对话的用户消息，把其中的文本片段用空格连起来。没有可用文本就跳过。调用工具后，框架为下一步推理重新组装请求，仍从同一条用户消息提取查询。工具输出可以进入模型上下文，但不会自动成为检索词。</p>
+<p><strong>结果怎么用？</strong> 工具把命中记录中的文本、作者和时间放在 <code>PAST_CONVERSATIONS</code> 标签内，作为临时用户消息插入本次模型请求。搜索失败、没有命中或提取不到正文时，原请求继续执行。</p>
+<p><a href="https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/flows/llm_flows/base_llm_flow.py#L288-L344" target="_blank" rel="noopener">逐步构建请求</a> · <a href="https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/utils/content_utils.py#L107-L126" target="_blank" rel="noopener">提取用户文本</a> · <a href="https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/preload_memory_tool.py#L36-L97" target="_blank" rel="noopener">预加载源码</a> · <a href="#%E7%BD%91%E5%85%B3%E6%8C%89%E6%96%B0%E6%B6%88%E6%81%AF%E6%A3%80%E7%B4%A2">对比按新消息触发</a> · <a href="#%E4%BD%95%E6%97%B6%E9%9C%80%E8%A6%81%E5%86%8D%E6%AC%A1%E6%A3%80%E7%B4%A2">何时需要再次检索</a></p>
 </div><div class="work" id="模型指定查询"><h2>模型指定查询</h2><p><strong>Python · <code>LoadMemoryTool</code></strong>　框架向模型提供一个带有必填参数 <code>query</code> 的工具。模型决定调用时写出查询，工具把它传给 <code>search_memory</code>，再把命中的记忆作为工具结果返回。</p>
 <p>两种工具可以访问同一记忆服务。区别在于查询文本的来源。预加载沿用用户消息，模型调用工具时可以加入中途发现的人名、日期等条件。</p>
 <p><a href="https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/load_memory_tool.py#L38-L104" target="_blank" rel="noopener">工具声明与执行</a> · <a href="#%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E6%90%9C%E7%B4%A2">对比预加载</a> · <a href="#refind-%E7%9A%84%E4%B8%A4%E6%AC%A1%E6%A3%80%E7%B4%A2">ReFind 如何补充日期条件</a></p>
@@ -503,7 +507,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <p><a href="https://help.getzep.com/retrieving-context" target="_blank" rel="noopener">Zep 检索文档</a> · <a href="#%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E6%90%9C%E7%B4%A2">对比当前用户消息</a> · <a href="#%E5%8F%AC%E5%9B%9E%E6%96%B9%E6%A1%88%E5%85%A8%E6%99%AF">返回方案全景</a></p>
 </div></article></section>
 <section id="test"><div class="kicker">社区评测　/　5 个 benchmark　·　6 组实验</div><h1>记忆召回<mark>有效吗？</mark></h1>
-<p>先选基准，或直接打开一组实验。各组列出论文或项目方报告的测试条件、结果和局限。</p><div class="studies"><aside aria-label="按问题切换实验"><a href="#test-如何选择基准" title="对照范围与证据边界"><b>00　如何选择基准</b><span>5 个 benchmark</span></a><a href="#test-固定上下文" title="启动时加入项目说明能改善任务结果吗？"><b>01　固定上下文</b><span>CTXbench</span></a><a href="#test-主动补查" title="允许追查后，长历史问答改善了多少？"><b>02　主动补查</b><span>LongMemEval</span></a><a href="#test-注入时机" title="每步提醒和按需提醒，哪种更容易办成事？"><b>03　注入时机</b><span>τ²-Bench</span></a><a href="#test-证据检索" title="搜到更多相关对话，回答就更准吗？"><b>04　证据检索</b><span>LongMemEval</span></a><a href="#test-重排预算" title="上下文只剩 512 个 token，该选哪些对话？"><b>05　重排预算</b><span>LoCoMo × LongMemEval</span></a><a href="#test-任务执行" title="换记忆系统后，Agent 做对了多少任务，多花了多少钱？"><b>06　任务执行</b><span>DolphinBench</span></a></aside><div class="paper"><article class="study" id="test-如何选择基准"><h2>如何选择基准</h2><p><strong>诊断检索先看证据位置，判断记忆有没有帮上忙再看任务结果。</strong> 选择基准时还要看它有没有提供干净的对照组。同一个 Benchmark 换了历史长度、读取模型或评分方式，分数也不能直接比较。</p>
+<p>先选基准，或直接打开一组实验。各组列出论文或项目方报告的测试条件、结果和局限。</p><div class="studies"><aside aria-label="按问题切换实验"><a href="#test-如何选择基准" title="对照范围与证据边界"><b>00　如何选择基准</b><span>5 个 benchmark</span></a><a href="#test-固定上下文" title="启动时加入项目说明能改善任务结果吗？"><b>01　固定上下文</b><span>CTXbench</span></a><a href="#test-主动补查" title="允许追查后，长历史问答改善了多少？"><b>02　主动补查</b><span>LongMemEval</span></a><a href="#test-注入时机" title="执行模型每一步都需要记忆提示吗？"><b>03　注入时机</b><span>τ²-Bench</span></a><a href="#test-证据检索" title="搜到更多相关对话，回答就更准吗？"><b>04　证据检索</b><span>LongMemEval</span></a><a href="#test-重排预算" title="上下文只剩 512 个 token，该选哪些对话？"><b>05　重排预算</b><span>LoCoMo × LongMemEval</span></a><a href="#test-任务执行" title="换记忆系统后，Agent 做对了多少任务，多花了多少钱？"><b>06　任务执行</b><span>DolphinBench</span></a></aside><div class="paper"><article class="study" id="test-如何选择基准"><h2>如何选择基准</h2><p><strong>诊断检索先看证据位置，判断记忆有没有帮上忙再看任务结果。</strong> 选择基准时还要看它有没有提供干净的对照组。同一个 Benchmark 换了历史长度、读取模型或评分方式，分数也不能直接比较。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -529,7 +533,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </tr>
 <tr>
 <td><a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">τ²-Bench</a> · 模拟用户和动态服务环境</td>
-<td>同一任务内改变提醒方式，按环境判定是否办成</td>
+<td>比较每步给执行模型补充提示与按需补充，按环境判定任务是否完成</td>
 <td>跨月记忆是否写对、检索成本是否下降</td>
 </tr>
 <tr>
@@ -618,9 +622,11 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </blockquote>
 <p>M 组只有 15 题，差值来自不同次数的运行均值，未做配对检验。单次组还禁用了证据筛选和改写，无法把收益全归给多查几次。论文报告完整方法平均每题检索约 2.5–2.6 次。</p>
 <p><a href="https://arxiv.org/html/2608.12888v1" target="_blank" rel="noopener">ReFind 论文 · 表 3、4 和计算开销</a> · <a href="https://github.com/xiaowu0162/LongMemEval" target="_blank" rel="noopener">数据与评分代码</a> · <a href="#refind-%E7%9A%84%E4%B8%A4%E6%AC%A1%E6%A3%80%E7%B4%A2">同一研究的单题原始轨迹</a></p>
-</article><article class="study" id="test-注入时机"><h2>每一步都提醒，还是只在需要时提醒？</h2>
-<p><strong>直接对照 · τ²-Bench 任务内提醒</strong>　让 Claude Sonnet 4.5 与模拟用户对话并操作工具。论文所用基础集含航空 50、零售 114、电信 114 个任务，每个配置共 278 个任务，每题只跑一次，由环境评测器判定成功，报告 pass@1。</p>
-<p><strong>怎么比</strong>　Claude Opus 4.6 在每步维护任务记忆。对比把整份记忆交给执行模型、强制每步生成提醒、允许记忆模型保持沉默。领域平均给三个领域相同权重，任务平均给每道题相同权重。</p>
+</article><article class="study" id="test-注入时机"><h2>执行模型每一步都需要记忆提示吗？</h2>
+<p><strong>τ²-Bench · 任务内记忆</strong>　Claude Sonnet 4.5 负责与模拟用户对话、调用工具。Claude Opus 4.6 担任记忆助手，每一步都读取任务描述、最近 8 条消息和已有记忆，更新用户要求、工具结果及未完成的事项。</p>
+<p><strong>记忆提示发给谁？</strong> 记忆助手可以把一条可能影响下一步决策的记录写成短提示，例如之前哪种操作已经失败。系统把提示临时加入执行模型的下一次输入，用户看不到这条内部提示。</p>
+<p><strong>实验改了什么？</strong> “每步提示”要求助手每步都写一条。“按需提示”允许助手判断没有必要时跳过。两组都每步更新记忆。另两组分别移除记忆助手、直接把全部记忆交给执行模型。</p>
+<p><strong>如何计分？</strong> 航空 50 题、零售 114 题、电信 114 题，每个配置共 278 题。每题运行一次，由环境判定任务是否完成，报告 pass@1。领域平均给三个领域相同权重，任务平均给每道题相同权重。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -649,7 +655,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <td align="right">58.6%</td>
 </tr>
 <tr>
-<td>每步提醒</td>
+<td>每步提示</td>
 <td align="right">72.0%</td>
 <td align="right">58.8%</td>
 <td align="right">59.6%</td>
@@ -657,7 +663,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <td align="right"><strong>61.5%</strong></td>
 </tr>
 <tr>
-<td>按需提醒</td>
+<td>按需提示</td>
 <td align="right">78.0%</td>
 <td align="right">57.0%</td>
 <td align="right">57.9%</td>
@@ -666,9 +672,9 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </tr>
 </tbody></table></div>
 <blockquote>
-<p><strong>按需提醒的优势集中在航空。</strong> 相比每步提醒，按需提醒在航空高 6.0 个百分点，在样本更多的零售和电信略低。按领域平均高 0.8 个百分点，按任务平均低 0.3 个百分点。</p>
+<p><strong>按需提示的优势集中在航空。</strong> 相比每步提示，按需提示在航空高 6.0 个百分点，在样本更多的零售和电信略低。按领域平均高 0.8 个百分点，按任务平均低 0.3 个百分点。</p>
 </blockquote>
-<p>两种策略都逐步处理记忆。实验检验何时把提醒交给执行模型，无法说明按需提醒能省多少检索，也未确立普遍胜者。这里统一采用论文表 2 的消融数据，表 1 主实验的任务平均另报 61.8%。</p>
+<p>两组改变的是执行模型收到提示的次数。研究没有对比每条用户消息查一次和每次模型请求查一次的成本。表中各组均取自论文表 2 的消融实验，表 1 主实验另报 61.8%。</p>
 <p><a href="https://arxiv.org/html/2607.08716v1" target="_blank" rel="noopener">Remember When It Matters · 表 2</a> · <a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">τ-Bench 评测框架</a></p>
 </article><article class="study" id="test-证据检索"><h2>用原话还是抽取的事实建索引？</h2>
 <p><strong>机制研究 · LongMemEval-M 索引消融</strong>　原论文 M 版有 500 道题，每题历史约 500 段会话、150 万 token，规模与上面的 ReFind 子集不同。题型包括跨会话推理、时间推理、信息更新和拒答。数据标注了答案所在的会话和相关发言，可以独立检查前 K 项覆盖了多少标注证据（Recall@K），再用 GPT-4o 评判最终回答。</p>

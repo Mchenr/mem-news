@@ -88,13 +88,23 @@
 
 [实现与参数 #6537](https://github.com/hindsightai/hindsight/pull/6537) · [v1.2.2](https://github.com/hindsightai/hindsight/releases/tag/v1.2.2) · [11 月 23 日周报](../../reports/2026-11-23.md#5-hindsight)
 
+### 按用户消息间隔检索
+
+**Coding Agents 0.9.0 · `autoInject: "recall"`**　每次用户提交消息，插件把会话计数加一。第一条消息先查一次。`autoInjectEveryTurns` 默认为 0，关闭周期性重查。设为正整数 N 后，插件从上次检索所在的用户轮次起，再过 N 轮重新检索。
+
+**间隔为 2 时，三条消息只查两次。** Hindsight 的 Claude Code 插件测试依次提交 `first topic`、`second topic` 和 `third topic`。测试检查了两次调用，最后一次传给 `recallObservations` 的查询是 `third topic`。第 2 条消息没有触发检索，也没有并入第 3 条的查询。
+
+**查询取自当次提交的用户文本。** 插件按长度预算截取过长的文本。一次提交之后，Agent 自己调用工具、读取结果和继续推理都不会增加用户轮次。这个间隔也适用于 `pages` 搜索，`reflect` 模式会忽略它。
+
+[触发条件](https://github.com/hindsightai/hindsight/blob/e09735ad0d1a6aff59386169d662b0d3b70db95b/hindsight-integrations/coding-agents/src/core/hook.ts#L251-L276) · [查询构造](https://github.com/hindsightai/hindsight/blob/e09735ad0d1a6aff59386169d662b0d3b70db95b/hindsight-integrations/coding-agents/src/core/hook.ts#L132-L189) · [官方测试](https://github.com/hindsightai/hindsight/blob/e09735ad0d1a6aff59386169d662b0d3b70db95b/hindsight-integrations/coding-agents/src/core/hook.test.ts#L65-L102) · [对照其他触发方式](README.md#框架自动检索)
+
 ### 压缩后恢复
 
 **Coding Agents 0.9.0**　项目方描述了一个具体失效过程。会话变长后宿主用摘要替换旧上下文，插件原先放入的记忆和页面列表也随之消失。后半段任务失去了一开始能看到的背景。
 
 - 压缩被视作新的会话开始，下一条提示到达时再次提供记忆和页面。
 - `sessionContext` 可固定放入指定页面或心智模型全文，避免稳定规则完全依赖当前问题的措辞。
-- `autoInjectEveryTurns` 可按轮次用最新提示重查。它处理长期会话里的新需要，与压缩后的恢复有不同触发条件。
+- [按用户消息间隔检索](implementations.md#按用户消息间隔检索) 由用户提交消息的次数触发，查询使用当次用户输入。即使没有压缩也能触发。
 
 官方说明确认恢复入口，未给出跨宿主统一的恢复命中率。相关系统级任务分数也不能单独归给这次修复。
 
@@ -200,13 +210,13 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 
 ### 每次模型请求前搜索
 
-**Python · `PreloadMemoryTool`**　注册这个工具后，框架处理每次模型请求时都会运行它。它从 `tool_context.user_content` 提取用户文本，文本为空就跳过。搜索用的是这段用户文本，工具刚刚返回的结果不会自动拼进查询。
+**Python · `PreloadMemoryTool`**　启用这个工具后，每次 ADK 为该 Agent 组装新的模型请求，只要本轮用户消息中有文本，就调用一次 `search_memory`。计数单位是框架构建的请求，底层网络重试和记忆服务的缓存命中另计。
 
-调用 `search_memory` 后，工具提取命中记录里的文本、作者和时间，将可用内容放在 `PAST_CONVERSATIONS` 标签内，作为一条临时用户消息插入本次模型请求。搜索失败、没有命中或提取不到正文时，原请求继续执行。
+**用什么查？** ADK 从 `tool_context.user_content` 读取发起本轮对话的用户消息，把其中的文本片段用空格连起来。没有可用文本就跳过。调用工具后，框架为下一步推理重新组装请求，仍从同一条用户消息提取查询。工具输出可以进入模型上下文，但不会自动成为检索词。
 
-同一轮里再次调用模型，可能再次提交相同查询。底层服务是否能复用结果，取决于它自己的实现。
+**结果怎么用？** 工具把命中记录中的文本、作者和时间放在 `PAST_CONVERSATIONS` 标签内，作为临时用户消息插入本次模型请求。搜索失败、没有命中或提取不到正文时，原请求继续执行。
 
-[预加载源码 · 触发和注入](https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/preload_memory_tool.py#L36-L97) · [对比按新消息触发](implementations.md#网关按新消息检索) · [何时需要再次检索](README.md#何时需要再次检索)
+[逐步构建请求](https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/flows/llm_flows/base_llm_flow.py#L288-L344) · [提取用户文本](https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/utils/content_utils.py#L107-L126) · [预加载源码](https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/preload_memory_tool.py#L36-L97) · [对比按新消息触发](implementations.md#网关按新消息检索) · [何时需要再次检索](README.md#何时需要再次检索)
 
 ### 模型指定查询
 
