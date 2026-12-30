@@ -92,7 +92,12 @@
 
 **Coding Agents 0.9.0 · `autoInject: "recall"`**　每次用户提交消息，插件把会话计数加一。第一条消息先查一次。`autoInjectEveryTurns` 默认为 0，关闭周期性重查。设为正整数 N 后，插件从上次检索所在的用户轮次起，再过 N 轮重新检索。
 
-**间隔为 2 时，三条消息只查两次。** Hindsight 的 Claude Code 插件测试依次提交 `first topic`、`second topic` 和 `third topic`。测试检查了两次调用，最后一次传给 `recallObservations` 的查询是 `third topic`。第 2 条消息没有触发检索，也没有并入第 3 条的查询。
+**三条消息触发几次检索？** Hindsight 用模拟客户端记录 Claude Code 插件调用 `recallObservations` 的次数。
+
+- **默认设置**　同一会话依次提交 `a`、`b`、`c`，只调用一次检索接口。
+- **间隔设为 2**　依次提交 `first topic`、`second topic`、`third topic`，共调用两次。测试还核对了第二次查询的参数，内容只有 `third topic`。
+
+这两项单元测试验证了触发次数和查询内容。要判断跳过中间一轮是否影响任务完成率，还需用相同任务比较两种设置。
 
 **查询取自当次提交的用户文本。** 插件按长度预算截取过长的文本。一次提交之后，Agent 自己调用工具、读取结果和继续推理都不会增加用户轮次。这个间隔也适用于 `pages` 搜索，`reflect` 模式会忽略它。
 
