@@ -6,9 +6,9 @@
 
 ## Agent Memory 技术路线全景图
 
-**专题试读 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载交互样例（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)
+**技术专题 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载离线阅读版（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/main/topics/recall/preview.html)
 
-Agent 什么时候该再查一次记忆？找到更多证据，任务就能做得更好吗？从 [六个项目的实现](topics/recall/implementations.md) 进入 [社区评测](topics/recall/evaluation.md)，对照 LongMemEval、LoCoMo、τ²-Bench 和 DolphinBench 的实验方法、实际效果与成本。
+同一条消息重试、获得新线索、上下文被压缩，应该复用、补查还是重新加载？从 [ReFind 的公开执行日志](topics/recall/README.md#refind-的两次检索) 看一次补查，横向对照 [六种项目集成](topics/recall/README.md#六种集成放在一起看)，再看 [四个基准上的五组实验](topics/recall/evaluation.md)。
 
 [![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](topics/recall/README.md)
 

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Agent 记忆召回策略 · mem-news</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;background:#fffcf6;color:#23344b;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--blue:#214fa4;--green:#08735d;--ink:#23344b;--line:#deded7}
+header{background:#fffefaee;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header>div,main{max-width:1380px;margin:auto;padding:0 4%}header>div,.row,nav,.brand,.pills,.key{display:flex;align-items:center;gap:16px}
+header>div,.row{justify-content:space-between}nav{gap:30px}nav a{font-size:15px;color:#536478;line-height:68px;position:relative}nav a[aria-current=true]{color:var(--blue);font-weight:bold}nav a[aria-current=true]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue)}
+a{text-decoration:none;color:var(--blue)}a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{font:bold 23px Georgia,serif;color:var(--ink);gap:11px}.brand i{height:23px;width:28px;border:2px solid #23344b;border-radius:5px;background:#ddebff;transform:rotate(-9deg);box-shadow:3px 3px 0 #ffda72}
+.brand small{font:13px system-ui;color:#617080;border-left:1px solid #ccc;padding-left:12px}
+main{padding-top:36px;padding-bottom:60px}h1,h2,h3,p{margin:0 0 16px}h1{letter-spacing:-.04em;font-size:clamp(31px,3vw,46px);line-height:1.3}h2{font-size:25px;line-height:1.45;margin-top:34px}h3{margin-top:28px}
+.kicker{font-size:13px;color:#08735d;font-weight:650;letter-spacing:.08em;margin-bottom:9px}
+mark{background:linear-gradient(transparent 78%,#ffdc7b 0%);color:inherit}
+button,.primary,.pills a{border:1px solid #c1ccd7;font:inherit;font-size:14px;border-radius:9px;cursor:pointer;background:#fff;color:var(--ink);padding:7px 15px;white-space:nowrap}
+button:hover,.pills a:hover{background:#edf4ff}.primary,.pills .active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{border:1px solid #ced7df;border-radius:16px;background:#fffefb;overflow:hidden;margin:18px 0 27px}
+.panel .row{padding:12px 20px;border-bottom:1px solid #e6e8e7;font-size:14px;color:#536478}
+.scroll{overflow:auto}svg{display:block;width:100%;height:auto}#overview{min-width:1150px}#overview.full{min-width:1420px}.flow{min-width:720px}
+#map .key{font-size:14px;gap:26px;padding:9px 18px 13px;color:#526276;flex-wrap:wrap}.key b{color:#08735d}
+.teaser{padding:28px 32px;border-radius:16px;background:#e9f1ff;display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:32px}.teaser h2{margin:0 0 10px}.teaser p{margin:0 0 19px;color:#3c506d}.teaser aside{border-left:1px solid #bdcde5;padding-left:28px}.teaser aside a{display:flex;padding:9px 0;color:var(--ink);justify-content:space-between;border-bottom:1px solid #c9d6ea}.teaser aside a:last-child{border:0}.teaser .primary{display:inline-block}
+article,.reading{max-width:930px;margin:0 auto}.reading{padding-bottom:14px}
+article p,article li{line-height:1.95}article p a,article li a{font-size:.94em;border-bottom:1px solid #bdcde5}
+li{margin:9px 0}ul,ol{padding-left:1.55em}code{font: .9em ui-monospace,monospace;background:#eef1f5;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+table{width:100%;font-size:15px;border-collapse:collapse;background:#fffefa;margin:0 0 17px;min-width:640px}td,th{text-align:left;padding:12px 14px;border-bottom:1px solid #e4e6e9;vertical-align:top}th{background:#eef3fa;color:#315073}td:first-child{min-width:105px}
+.pills{flex-wrap:wrap;gap:8px}.project{margin:0 auto}.project h2{margin-top:4px;color:var(--blue)}
+.project p:nth-of-type(1),#topic article>p:first-child{font-size:21px}
+footer{padding:23px 0 0;border-top:1px solid #dcdedb;margin:32px auto 0;color:#657589;font-size:13px}
+.studies{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4%;align-items:start}
+#test{max-width:1160px;margin:auto}#test>p{color:#526276;margin-bottom:25px}
+.studies aside{display:grid;gap:9px;position:sticky;top:92px}
+.studies aside a{background:#fffefa;border:1px solid #dadfe3;color:var(--ink);padding:11px 16px;border-radius:12px}
+.studies aside a:hover{border-color:#7c9bc5;text-decoration:none}
+.studies aside a[aria-current=true]{background:#e8f1ff;color:#164891;border-color:#96b4df}
+.studies aside span{display:block;font-size:13px;color:#526276}
+.study h2{margin:5px 0 15px}.study p{line-height:1.8}.study p:last-child{font-size:15px;margin-bottom:0}
+.study table{font-variant-numeric:tabular-nums;min-width:0}.study td,.study th{padding:10px 12px}
+.study td:not(:first-child),.study th:not(:first-child){text-align:right;white-space:nowrap}
+blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;margin:4px 0 16px;color:#164f40}
+.study blockquote p:last-child{font-size:16px}
+[hidden]{display:none!important}
+@media(max-width:770px){header>div{display:block;padding-top:11px}.brand{font-size:20px}.brand i{height:18px;width:22px}nav{gap:0;justify-content:space-between}nav a{font-size:14px;line-height:46px}main{padding-top:24px}html{scroll-padding-top:112px}.teaser{display:block;padding:21px}.teaser aside{padding:8px 0 0;margin-top:16px;border:0}#map .key{gap:6px 15px}.panel .row{padding:10px;gap:9px}.row{align-items:flex-start}button{padding:6px 8px}h2{font-size:21px}.studies{display:block}.studies aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:20px}
+.studies aside a{padding:7px 9px;font-size:14px;line-height:1.5}.studies aside span{font-size:11px}.studies aside a:last-child{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.study td,.study th{padding:7px 5px;font-size:13px}.study td:first-child{min-width:84px}.study th:not(:first-child){white-space:normal;text-wrap:balance}.study th{font-size:12px}.study p,.study blockquote p:last-child{font-size:15px}.study blockquote{padding:10px 12px}
+}
+#topic,#projects{max-width:1120px;margin:auto}
+#topic article,.reading,.project{max-width:100%}
+#topic article{max-width:980px}
+#topic h1,.reading h1{margin-bottom:12px}
+.lead p{font-size:18px;line-height:1.75}
+.lead ul{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0;list-style:none;margin:21px 0 20px}
+.lead li{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-radius:12px;padding:15px 18px 13px;line-height:1.65;margin:0;font-size:15px;background:var(--bg);color:#34465e;--bg:#e7f1fe;--fg:#224f96}
+.lead li:nth-child(2){--bg:#f0ecfa;--fg:#69439b}
+.lead li:nth-child(3){--bg:#e6f4ec;--fg:#0c6851}
+.lead li strong{color:var(--fg);display:block;font-size:18px;margin-bottom:6px}
+.lead a{display:block;color:var(--fg);font-size:14px;margin-top:auto;padding-top:10px;font-weight:600}
+.lead a:after{content:'　→'}.lead a:before{content:'';position:absolute;inset:0}
+.lead li:hover{box-shadow:0 0 0 1px var(--fg)}
+.toc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 28px;padding:11px 0;border-block:1px solid #deded7;font-size:14px;margin-bottom:24px}
+.toc a{color:#334d70}.toc a:hover{color:#214fa4}
+.chapter{padding:0 0 25px;margin-bottom:24px;border-bottom:1px solid #dddfd9}
+.chapter h2{margin:0 0 14px}.chapter:last-child{border:0;padding-bottom:0}
+.chapter .art{border:1px solid #e4dfcf;border-radius:13px;margin:16px 0 9px;background:#fffbf2}
+.art+p{font-size:14px;padding-bottom:8px}
+#topic .flow{min-width:785px}.chapter table{min-width:835px}.chapter td:first-child{min-width:138px}.chapter th{white-space:nowrap}
+#projects .reading p{font-size:15px;color:#526276}
+#projects .project:not([hidden]){display:grid;grid-template-columns:213px minmax(0,1fr);gap:4%;border-top:1px solid #dcdedb;margin-top:7px;padding-top:22px}
+.worknav{display:block;align-self:start;position:sticky;top:93px}.worknav a{display:block;margin-bottom:5px;white-space:normal;border-color:transparent;background:none;color:#475770;padding:9px 12px}
+.worknav a.active{background:#e7f1ff;color:#174c98;font-weight:bold}.work h2{color:var(--ink)}
+.work p:first-of-type{font-size:17px}
+.work p a,.chapter a{overflow-wrap:anywhere}
+.study:first-child td:not(:first-child),.study:first-child th:not(:first-child){text-align:left;white-space:normal}.study:first-child td:first-child{min-width:160px}
+.study:first-child table{min-width:620px}
+#test aside a{display:block}
+@media(max-width:1050px){.brand small{display:none}#test .studies{grid-template-columns:202px minmax(0,1fr);gap:3%}#test aside a{padding:10px}.lead li{padding:14px}.lead li strong{font-size:17px}#overview:not(.full){min-width:880px}}
+@media(max-width:800px){.lead ul{display:block}.lead li{margin:8px 0;display:block;padding:11px 15px}.lead a{display:inline-block;margin-left:6px;padding:0}.lead li strong{margin-bottom:3px}.lead p{font-size:16px}.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
+@media(max-width:770px){
+#test .study:first-child table,.chapter table{display:block;min-width:0;margin-bottom:5px}
+.study:first-child thead,.chapter thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.study:first-child tbody,.chapter tbody{display:block}
+.study:first-child tr,.chapter tr{display:block;background:white;border:1px solid #deded7;margin-bottom:13px;border-radius:9px;overflow:hidden}
+.study:first-child td,.chapter td{display:block;border:0;padding:5px 12px 8px;line-height:1.65;font-size:14px}
+.study:first-child td:first-child,.chapter td:first-child{background:#eef3fa;padding:9px 12px;margin-bottom:3px;font-weight:600}
+td[data-label]:before{content:attr(data-label);display:block;font-size:12px;color:#08735d;font-weight:600}
+}
+</style></head>
+<body>
+<header><div><a class="brand" href="#map"><i></i>mem-news <small>Agent Memory 技术洞察</small></a><nav><a href="#map">技术全景图</a><a href="#topic">召回专题</a><a href="#openviking">项目实现</a><a href="#test">社区评测</a></nav></div></header>
+<main>
+<section id="map">
+<div class="kicker">技术全景图　/　记忆检索 × 记忆使用与控制</div>
+<h1>Agent <mark>记忆召回策略</mark></h1>
+<p>沿着两条路线看同一个问题。什么时候需要查记忆？查到的内容，哪些值得交给模型？</p>
+<div class="panel">
+<div class="row"><b>2026 年 8 月至 12 月　·　15 期周报</b><button id="expand">展开七条路线 ↗</button></div>
+<div class="scroll">@@roadmap@@</div>
+<div class="key"><span><b>路线名</b>　读专题</span><span><b>两条召回路线的项目文字</b>　读具体工作</span><span><b>● ◆</b>　读当期周报</span><span>◆ 关键转折　┄→ 趋势推断</span></div>
+</div>
+<div class="teaser"><div><div class="kicker">技术专题　/　社区工作与实验</div><h2>复用、补查，还是恢复上下文？</h2>
+<p>ReFind 第一次就找到了与朋友去博物馆的记录，为什么还要查第二次？从论文公开的搜索记录看起，再比较六个项目怎样做决定。</p>
+<a class="primary" href="#topic">阅读召回专题　→</a></div>
+<aside><a href="#同一消息重试">并发重试怎样共享一次检索？<b>↗</b></a><a href="#按预算扩展段落">文档命中后该给模型读多长？<b>↗</b></a><a href="#test">哪些评测能看出任务做对了？<b>↗</b></a></aside></div>
+</section>
+<section id="topic"><div class="kicker">技术专题　/　6 个项目　·　4 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead">@@intro@@</div>
+<div class="toc" aria-label="专题目录">@@chapterNav@@</div><article>@@topic@@</article></section>
+<section id="projects"><div class="reading"><div class="kicker">项目实现　/　源码、发行与接入文档</div><h1>项目如何把记忆交给模型？</h1><p>选择一个项目，再查看具体工作。也可以<a href="#六种集成放在一起看">横向比较六种集成 →</a></p><div class="pills">@@buttons@@</div></div>@@implementations@@</section>
+<section id="test"><div class="kicker">社区评测　/　4 个 benchmark　·　5 组实验</div><h1>记忆召回<mark>有效吗？</mark></h1>
+<p>先选基准，或直接打开一组实验。结果来自论文或项目方，本站未复跑。</p>@@evaluation@@</section>
+<footer class="row"><span>mem-news　/　Agent 记忆召回策略　·　2026.12.30</span><a href="https://github.com/Mchenr/mem-news" target="_blank" rel="noopener">GitHub ↗</a></footer>
+</main>
+<script>
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+for(const table of all('.study:first-child table,.chapter table')){
+ const headers=[...table.querySelectorAll('th')].map(e=>e.textContent)
+ for(const row of table.tBodies[0].rows){
+   for(const cell of [...row.cells].slice(1))cell.dataset.label=headers[cell.cellIndex]
+ }
+}
+let expanded=false
+function expand(){
+ one('#overview').setAttribute('viewBox',expanded?'0 0 2512 1663':'22 605 2470 395')
+ one('#overview').classList.toggle('full',expanded)
+ one('#expand').textContent=expanded?'聚焦召回路线 ↙':'展开七条路线 ↗'
+ one('#expand').setAttribute('aria-expanded',expanded)
+ one('#overview').parentNode.scrollLeft=0
+ all('#overview a').forEach(link=>{
+   const y=Number(link.querySelector('rect').getAttribute('y'))
+   link.setAttribute('tabindex',expanded||(y>=605&&y<=985)?'0':'-1')
+ })
+}
+one('#expand').onclick=()=>{expanded=!expanded;expand()}
+expand()
+function navigate(){
+ const id=decodeURIComponent(location.hash.slice(1)||'topic')
+ const section=document.getElementById(id)
+ const view=section?.closest('section')?.id||'map'
+ all('main>section').forEach(el=>el.hidden=el.id!==view)
+ const project=section?.closest('.project')||one('.project')
+ const work=section?.matches('.work')?section:project.querySelector('.work')
+ all('.project').forEach(el=>el.hidden=el!==project)
+ all('.work').forEach(el=>el.hidden=el!==work)
+ all('#projects .pills a').forEach(el=>{
+   const target=decodeURIComponent(el.hash).slice(1)
+   el.classList.toggle('active',target===project.id||target===work.id)
+ })
+ all('nav a').forEach((el,i)=>el.setAttribute('aria-current',['map','topic','projects','test'][i]===view))
+ if(section?.matches('.chapter'))section.scrollIntoView()
+ else window.scrollTo(0,0)
+ const study=section?.matches('.study')?section:one('.study')
+ all('.study').forEach(el=>el.hidden=el!==study)
+ all('.studies aside a').forEach(el=>el.setAttribute('aria-current',decodeURIComponent(el.hash)==='#'+study.id))
+}
+window.addEventListener('hashchange',navigate)
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(a&&a.getAttribute('href')?.startsWith('#')&&decodeURIComponent(a.getAttribute('href'))===decodeURIComponent(location.hash)){e.preventDefault();navigate()}
+})
+window.addEventListener('load',navigate)
+navigate()
+</script></body></html>

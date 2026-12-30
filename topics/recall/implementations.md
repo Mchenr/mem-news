@@ -1,83 +1,187 @@
-# 六种项目实现
+# 记忆召回的具体实现
 
-[专题首页](README.md) · [社区评测](evaluation.md) · [技术全景图](../../README.md#agent-memory-技术路线全景图)
+[召回专题](README.md) · [横向对比](README.md#六种集成放在一起看) · [社区评测](evaluation.md) · [全景图](../../README.md#agent-memory-技术路线全景图)
 
-**先选一个决策点。** 同轮重试看 [OpenViking](#openviking)，搜索范围和预算看 [Mem0](#mem0)，跨会话恢复看 [Hindsight](#hindsight)，多库路由看 [Cognee](#cognee)，常驻与按需加载看 [Letta](#letta) 和 [Deep Agents](#deep-agents)。
+[OpenViking](#openviking) · [Mem0](#mem0) · [Hindsight](#hindsight) · [Cognee](#cognee) · [Letta](#letta) · [Deep Agents](#deep-agents)
 
-截至 2026-12-30。下文按插件、SDK 或发行版分别说明。周报记录当时的发布状态，源码链接用于解释机制。周报导出案例用于解释机制。各节末尾的社区实验按问题关联，具体受测系统与版本见实验条件。
+各项工作按插件、接口和版本区分。周报日期表示收录时间。源码和 PR 解释行为，效果仅引用有对应条件的公开实验。
 
 ## OpenViking
 
-**同一条消息重试时，怎样避免重复检索？**
+### 网关按新消息检索
 
-10 月的 Gateway Beta 在模型请求经过网关时检索并注入记忆。这里进一步看 OpenClaw 插件的实现，复用逻辑发生在宿主构建提示词的阶段。两条接入路径有各自的生命周期。[10 月 12 日周报](../../reports/2026-10-12.md#1-openviking)
+**v0.5.0 · Gateway Beta**　客户端只需改变请求入口，网关夹在模型客户端和上游之间。会话开始时提供用户画像、记忆与技能目录。每当用户发来新消息，网关检索相关内容并追加到请求。
 
-1. 宿主允许访问会话及修改提示词后，插件注册 `before_prompt_build`。共享流程先准备输入，标记跳过时直接返回。
-2. 插件以会话标识、peer 和当前用户消息 ID 拼接键。第一次调用先缓存正在执行的 Promise，并发重试可以等待同一结果。缺少会话或消息 ID 时不会建立这个键。
-3. 成功后通过 `prependContext` 返回文本。缓存超过 64 项会淘汰最早插入的键。失败时删除该键，本次不注入，后续可重试。默认 sender 模式的自动召回范围包括共享用户记忆和当前发送者记忆。
+**为什么要保留旧内容？** 网关逐字节重用之前的注入内容，避免破坏上游提示缓存及 Claude 的签名。临近窗口上限时，由模型生成有界摘要替换较早的历史。开启 `show_recall` 可在回复开头观察本轮注入摘要，默认关闭，展示内容不会再交给模型。
 
-**落到案例。** 同轮重建提示词时可复用 M1。工具输出变化不在上述键中，不能指望仅靠重复执行该 Hook 找到 M2。补查需要显式的新查询入口。检查并发重试时应分别记录 Hook 次数、共享流程执行次数和后端搜索次数。
+这解释了网关为什么区分新消息和既有历史。[OpenClaw 插件](implementations.md#同一消息重试)在宿主内部另有实现，不能从网关行为推出插件的调用次数。
 
-[固定提交的 Hook](https://github.com/volcengine/OpenViking/blob/1e2ce5d4a61745ae33d3aa025f2528ceace1378d/examples/openclaw-plugin/plugin/openviking-prompt-recall-hook.ts#L6-L38) · [身份与 Profile 规则](https://github.com/volcengine/OpenViking/blob/1e2ce5d4a61745ae33d3aa025f2528ceace1378d/examples/openclaw-plugin/docs/openviking-plugin-reference.md) · [相关实验 · 补查与会话去重](evaluation.md#主动补查)
+[设计与实现 #5625](https://github.com/volcengine/OpenViking/pull/5625) · [v0.5.0 发布说明](https://github.com/volcengine/OpenViking/releases/tag/v0.5.0) · [10 月 12 日周报](../../reports/2026-10-12.md#1-openviking)
+
+### 同一消息重试
+
+**OpenClaw · 固定提交 1e2ce5d**　同一用户消息可能多次触发 `before_prompt_build`。如果只在检索结束后保存结果，并发重试仍会各自发起请求。插件把进行中的 Promise 也存入映射表。
+
+1. **识别同一轮。** 优先取 `sessionId`，否则用 `sessionKey`。加上 `peer` 和 `currentUserMessageId` 构成键。缺少会话或消息 ID 就跳过这层缓存。
+2. **共享执行。** 未命中时调用 `flow.run` 并立即缓存 Promise。命中时直接等待同一个 Promise。有上下文才用 `prependContext` 返回。
+3. **控制失效。** 表超过 64 项时删除最早插入项。执行失败删除对应键，当次不注入，后续可以重新发起。
+
+> **复用的单位是用户消息。** 工具输出不在键里。同轮出现新信息时，再次构建提示词可能仍拿到旧结果。要使用新证据，需要另有查询入口。
+
+**证据边界**　Hook 的执行次数、共享流程次数、后端请求次数是三个计数。代码能解释前两者的关系，无法给出线上节省比例。ReFind 排除已读会话处理的是多轮搜索中的重复结果。
+
+[源码 · 缓存与失败处理](https://github.com/volcengine/OpenViking/blob/1e2ce5d4a61745ae33d3aa025f2528ceace1378d/examples/openclaw-plugin/plugin/openviking-prompt-recall-hook.ts#L6-L38) · [插件配置](https://github.com/volcengine/OpenViking/blob/1e2ce5d4a61745ae33d3aa025f2528ceace1378d/examples/openclaw-plugin/docs/openviking-plugin-reference.md)
 
 ## Mem0
 
-**自动检索会查几次，候选多了怎么取舍？**
+### 每轮自动注入
 
-8 月的 Strands MemoryStore 支持自动注入，9 月部分插件收紧了对主动搜索的提示。以下查看 OpenClaw 的 Skills 模式。显式工具使用和自动 Hook 可以同时存在。[8 月 31 日周报](../../reports/2026-08-31.md#6-mem0) · [9 月 28 日周报](../../reports/2026-09-28.md#6-mem0)
+**Strands · mem0-strands v0.1.0**　`MemoryManager` 每轮调用 `Mem0MemoryStore.search()`，将相关记录前置到提示词。应用接入存储接口即可执行这条路径，模型无需先判断是否使用记忆工具。
 
-| 策略 | 每次有效 Hook 的请求 | 适用的验证问题 |
-|---|---|---|
-| `smart`（此路径默认） | 查用户长期记忆 | 仅靠长期记录能找到 M1 吗？ |
-| `always` | 在取得会话标识时追加一次会话查询 | 会话结果能否带来新证据？ |
-| `manual` | 跳过这条自动查询路径 | 模型是否主动查找 M2？ |
+自动触发解决的是“模型没想到要查”。每轮检索仍有开销，发布说明没有给出所有轮次中有多少真正受益。其他宿主可采用不同策略。
 
-清洗提示词中的发送者元数据后，长期查询携带用户范围和得分阈值，候选上限为目标条数的两倍。会话结果按 ID 与长期结果去重。候选先按类别，再按重要性和检索分数排序，最后分配预算。这意味着检索分最高的条目也可能被排除。
+[Strands 发行说明](https://github.com/mem0ai/mem0/releases/tag/mem0-strands-v0.1.0) · [8 月 31 日周报](../../reports/2026-08-31.md#6-mem0)
 
-**落到案例。** 记录修复经验在原始候选和最终注入中的位置。该提交的模块默认目标为 15 条、阈值 0.4、估算预算 1,500 tokens。身份和配置类可优先保留，预算允许例外。中文场景应使用实际模型的 tokenizer 复核。
+### 主动搜索提示
 
-[策略分支](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/index.ts#L438-L541) · [排序与预算](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/recall.ts#L108-L167) · [查询和去重](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/recall.ts#L240-L311) · [相关实验 · 固定预算重排](evaluation.md#重排预算) · [Mem0 在 DolphinBench 上的表现](evaluation.md#任务执行)
+**9 月 28 日周报 · 插件提示变化**　周报记录 Pi、OpenCode、OpenClaw 和 DeepSeek 插件调整了搜索提示。遇到重复调查，或需要复用既有决定、修复、命令和结果时，再主动查历史。较早的提示更强调可能与历史相关的问题都要查，甚至并行搜索。
+
+**它影响哪一步？** 提示影响模型是否调用工具，宿主自动搜索有自己的配置。仅凭提示变化无法判断每轮总请求下降多少。本项按当期周报转述，未定位到当时每个插件的完整改动，不能当作所有版本的默认值。
+
+[9 月 28 日周报](../../reports/2026-09-28.md#6-mem0) · [对照 OpenClaw 自动路径](implementations.md#从候选到注入)
+
+### 从候选到注入
+
+**OpenClaw Skills · 固定提交 01e7109**　已启用 recall 时，`strategy` 先决定自动路径。下表统计一次有效 Hook 内尝试的查询，不包含模型主动调用工具的次数。
+
+| 模式 | 用户长期记录 | 会话记录 | 自动查询 |
+|---|---|---|---|
+| smart（默认） | 查询 | 跳过 | 1 次 |
+| always | 查询 | 有会话 ID 才查询 | 1 或 2 次 |
+| manual | 跳过 | 跳过 | 0 次 |
+
+**为什么排在前面的搜索结果还会消失？**
+
+1. 清理发送者等前缀，按用户范围搜索。默认目标 15 条，长期候选上限取两倍，阈值 0.4。会话查询按 `run_id` 另取最多 5 条。
+2. 去掉与长期结果 ID 重复的会话项。合并后先按类别，再按重要性，最后才比较搜索相关性。只看向量得分无法复原最终顺序。
+3. 顺序选择至条数上限。普通记录放不进剩余预算就跳过，后面的短记录仍可入选。默认允许身份和配置绕过预算检查，但它们也累加已用量。选完再格式化。
+
+> **1,500 token 是默认估算预算。** 条数上限、预算豁免和格式化都会影响最终长度。把这个数直接当作模型实际收到的 token 数会误判成本。
+
+[自动分支](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/index.ts#L438-L486) · [排序与预算](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/recall.ts#L99-L157) · [查询与合并](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/integrations/openclaw/recall.ts#L224-L289)
+
+**相关证据**　[512 token 研究](evaluation.md#重排预算) 比较了其他重排算法。[DolphinBench](evaluation.md#任务执行) 测的是 Hermes 集成。两者均没有测这三个 OpenClaw 模式的优劣。
 
 ## Hindsight
 
-**一次任务很长，压缩上下文后如何恢复？**
+### 按预算扩展段落
 
-Coding Agents 0.9.0 的 `sessionContext` 可以固定加载知识页或 mental model。压缩后下一次提示会重新执行会话开始时的加载。长会话可配置 `autoInjectEveryTurns`，每隔 N 轮用最新提示检索。共享 bank 可用 `recallTags` 缩小到当前仓库。写入时带分支标签与查询时按分支过滤是两个配置动作。[官方集成说明](https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090) · [12 月 7 日周报](../../reports/2026-12-07.md#5-hindsight)
+**Knowledge Banks · v1.2.2 · PR #6537**　固定条数无法保证返回文本的长度。这个文档检索接口移除了 `top_k` 和 `neighbors`，把“花多少工作找候选”和“交付多少内容”分开。该能力发布时受功能开关控制。
 
-**不同集成有不同触发点。** oh-my-pi 的示例在首轮拼接最近几条用户输入并限制字符数，执行中允许模型调用 `recall`。OpenClaw 还允许单独决定子任务是否使用记忆。Microsoft Agent Framework 0.2.0 集成可以根据运行时状态选择 bank。[oh-my-pi 实现解析](https://hindsight.ai/oss/blog/2026/06/08/oh-my-pi-hindsight-memory) · [11 月 9 日](../../reports/2026-11-09.md#5-hindsight) · [12 月 28 日](../../reports/2026-12-28.md#5-hindsight)
+1. **候选规模。** `budget` 的 low、mid、high 分别对 50、200、500 个候选做排序。它控制参与排序的规模。
+2. **交付规模。** `max_tokens` 默认 4096。还有预算时，从命中的文本段落向相邻段落扩展，将补全的窗口放进返回项的 `text`。
+3. **重叠与媒体。** 两个窗口相遇时合并到排名更高的一项，避免重复交付。媒体命中按固定 64 token 加文本开销计算。
 
-**落到案例。** 把长期固定的版式约定放入启动页，F07 交给定向查询。人为在初稿之后触发压缩，检查 M1 能否恢复。再给另一个仓库加入冲突模板，检查召回范围。
+> **扩大候选池和增加返回预算解决不同问题。** 目标文档没有进入候选时，扩大上下文窗口帮不上忙。目标已经命中但缺少前后文时，扩展窗口才直接相关。
 
-**检索后端也在演进。** 8 月按库关闭全文检索的能力已合并，9 月进入 v0.10.0，同期知识页可通过 MCP 管理。11 月 v1.2.2 为 Knowledge Banks 增加带 token 预算的检索，使用时需确认开关。[8 月 28 日](../../reports/2026-08-28.md#5-hindsight) · [9 月 21 日](../../reports/2026-09-21.md#5-hindsight) · [11 月 23 日](../../reports/2026-11-23.md#5-hindsight) · [相关实验 · Hindsight 在 DolphinBench 上的表现](evaluation.md#任务执行)
+以上参数属于 Knowledge Banks 文档搜索。常规事实记忆的召回参数需单独核对。公开 PR 说明实现，未给出这次改动独立带来的任务成功率增益。
+
+[实现与参数 #6537](https://github.com/hindsightai/hindsight/pull/6537) · [v1.2.2](https://github.com/hindsightai/hindsight/releases/tag/v1.2.2) · [11 月 23 日周报](../../reports/2026-11-23.md#5-hindsight)
+
+### 压缩后恢复
+
+**Coding Agents 0.9.0**　项目方描述了一个具体失效过程。会话变长后宿主用摘要替换旧上下文，插件原先放入的记忆和页面列表也随之消失。后半段任务失去了一开始能看到的背景。
+
+- 压缩被视作新的会话开始，下一条提示到达时再次提供记忆和页面。
+- `sessionContext` 可固定放入指定页面或心智模型全文，避免稳定规则完全依赖当前问题的措辞。
+- `autoInjectEveryTurns` 可按轮次用最新提示重查。它处理长期会话里的新需要，与压缩后的恢复有不同触发条件。
+
+官方说明确认恢复入口，未给出跨宿主统一的恢复命中率。相关系统级任务分数也不能单独归给这次修复。
+
+[官方故障说明与配置](https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090) · [相关系统评测](evaluation.md#任务执行)
+
+### 仓库与分支过滤
+
+**Coding Agents 0.9.0 · 共享库**　单仓库独立建库时，库本身就缩小了项目范围。多个仓库共享一个库后，只在写入时配置 `retainTags` 仍可能查到其他项目。`recallTags` 将自动召回和 reflect 限制在匹配的标签内。
+
+官方配置同时对读写使用 `project:{gitProject}`。分支也会随记忆记录，可以用 `{branch}` 配置过滤。记录来源、按来源查询和授予访问权限是三件事。
+
+[配置与原始示例](https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090) · [12 月 7 日周报](../../reports/2026-12-07.md#5-hindsight)
+
+### 按会话动态选库
+
+**Microsoft Agent Framework 0.2.0**　以前用静态 `bank_id` 配置 Provider。现在可以传入函数，根据 `session` 和 `state` 返回一个库 ID。同一个 Provider 因而可以按用户或会话分库。静态字符串配置依然有效。
+
+这里由应用提供映射规则。它与 [Cognee 按查询选多个数据集](implementations.md#按问题选择数据集) 的区别在于使用什么信息做决定，以及是否允许一个请求命中多个库。
+
+[实现 #7822](https://github.com/hindsightai/hindsight/pull/7822) · [集成发布](https://github.com/hindsightai/hindsight/releases/tag/integrations/agent-framework/v0.2.0) · [12 月 28 日周报](../../reports/2026-12-28.md#5-hindsight)
+
+### 子任务选择加入
+
+**OpenClaw · v1.2.0**　此前定时任务、心跳和子 Agent 会话会在匹配会话规则前被跳过，既不读也不写。新开关 `skipOperationalSessions` 默认仍为 true。关闭后才会继续应用忽略和无状态规则。
+
+PR 中的配置让定时任务读写，心跳和子任务只读。只配置会话匹配规则而保留前置跳过逻辑，无法达到相同效果。
+
+[含配置的 PR #5963](https://github.com/hindsightai/hindsight/pull/5963) · [11 月 9 日周报](../../reports/2026-11-09.md#5-hindsight)
+
+### 关闭全文检索
+
+**8 月 28 日 · 合并记录**　稠密向量检索与 BM25 原来共享一条联合查询。概念类问题即使不需要词面匹配，也会经过关键词分支。PR #3819 增加按库控制的 `enable_text_search`。
+
+关闭后不再构造 BM25 查询分支，也跳过选词统计请求及对应参数。向量阈值和基于向量结果的图检索入口保持不变。代码路径减少了工作，实际延迟变化仍需实测。
+
+[PR #3819](https://github.com/hindsightai/hindsight/pull/3819) · [8 月 28 日周报](../../reports/2026-08-28.md#5-hindsight) · [进入发行版后的配置](implementations.md#纯向量配置)
+
+### 纯向量配置
+
+**9 月 21 日 · v0.10.0**　发行清单收录了 [此前合并的 #3819](implementations.md#关闭全文检索)。要观察纯向量召回，还须核对图和时间检索的开关，记录重排是否启用。单独关闭全文检索仍可能保留其他路径。
+
+这两个日期分别记录合并和发行确认，属于同一项实现。发行说明没有证明纯向量在所有数据上更准确。
+
+[v0.10.0 发布清单](https://github.com/hindsightai/hindsight/releases/tag/v0.10.0) · [9 月 21 日周报](../../reports/2026-09-21.md#5-hindsight)
+
+### 通过工具管理知识页
+
+**Knowledge Base · MCP**　Agent 可以先浏览树或搜索，再读相关页。七个工具还支持建目录、创建、更新和删除。整库导出没有暴露为 MCP 工具，避免一次交付整个知识库。
+
+官方在 8 月的文章中已经介绍该能力。全景图的 9 月 21 日是周报收录时间。这里的知识页工具和 11 月发布的 Knowledge Banks 文档搜索是不同接口。
+
+[官方工具清单](https://hindsight.ai/oss/blog/2026/08/26/knowledge-base-mcp-tools) · [9 月 21 日周报](../../reports/2026-09-21.md#5-hindsight)
 
 ## Cognee
 
-**多个数据集里都有“周报”，从哪里找？**
+### 按问题选择数据集
 
-v1.6.3 的时间搜索包含起止边界日期，并按时间窗口贴合程度重排。v1.6.13 进一步支持每次请求设置 `max_routed_datasets`，默认路由到三个数据集。路由预算限制搜索涉及的库，文档结果的 Top-K 限制最终候选数。扩大后者无法找回在路由阶段被排除的数据集。
+**Search · v1.6.13**　路由阶段可以默认选择三个最匹配的数据集，调用者通过 `max_routed_datasets` 逐次指定范围。路由决定“去哪些库找”，结果 Top-K 决定“从找到的候选里交付多少”。
 
-**落到案例。** 如果模板库、排障库和归档库按用途拆开，第一步记录模板库是否入选，F07 出现后重新检查排障库。先限定授权范围，再在其中路由。对照固定库、自动路由、全部已授权库三种配置，比较目标库命中、证据命中及开销。
+**如何判断证据丢在哪一步？** 先检查标注证据所在库是否入选，再检查库内召回与最终返回项。若第一步已漏选，增大文档返回数也无法补回。发行记录支持接口和默认值，未提供不同路由上限的命中率对照。
 
-[时间检索周报](../../reports/2026-10-12.md#7-cognee) · [数据集路由周报](../../reports/2026-12-16.md#7-cognee) · [v1.6.13 发布说明](https://github.com/topoteretes/cognee/releases/tag/v1.6.13) · [相关实验 · 证据覆盖与答案质量](evaluation.md#证据检索)
+[v1.6.13](https://github.com/topoteretes/cognee/releases/tag/v1.6.13) · [12 月 16 日周报](../../reports/2026-12-16.md#7-cognee) · [对比按会话选库](implementations.md#按会话动态选库)
+
+### 按时间窗口重排
+
+**Temporal Search · v1.6.3**　`since` 和 `until` 包含边界日期。时间锚点按与请求窗口的贴合程度重新排序。前者决定一条记录有没有资格进入结果，后者才影响它排在何处。
+
+[ReFind 轨迹](README.md#refind-的两次检索) 同样展示了时间约束的作用，但用的是独立研究系统，不能用其成绩衡量 Cognee 的改动。
+
+[v1.6.3](https://github.com/topoteretes/cognee/releases/tag/v1.6.3) · [10 月 12 日周报](../../reports/2026-10-12.md#7-cognee)
 
 ## Letta
 
-**哪些内容值得一直占用上下文？**
+### 常驻块与归档
 
-Letta 的 Memory Blocks 持续出现在上下文中，可配置只读。较大的历史资料可以留在归档记忆里，模型通过 `archival_memory_search` 输入查询。前者持续付出上下文成本，后者依赖模型意识到自己缺少信息。
+**8 月 28 日 · 项目基线**　Memory Blocks 保持在上下文中，可配置为只读。历史资料放入归档后，模型可以调用 `archival_memory_search` 做语义检索。常驻内容每轮占用空间，归档内容则依赖模型发现信息缺口并构造查询。
 
-**落到案例。** 适用于所有周报的双栏规则可放进 block。一次性的 F07 修复记录适合归档。给同一 Agent 一条与周报无关的请求，测常驻内容额外占用多少 token。再用报错任务检查它是否发起查询。全景图 8 月节点标记的是当时的项目基线。
+这里记录的是两种获取信息的方式。归档工具存在并不能说明在哪些问题上模型一定会主动使用它。要量化漏查，还需观察应当检索的任务和实际调用日志。
 
-[上下文层次](https://docs.letta.com/v1-sdk/memory/context-hierarchy) · [归档查询](https://docs.letta.com/v1-sdk/memory/archival-memory) · [首期记录](../../reports/2026-08-28.md#4-letta) · [相关实验 · 主动补查](evaluation.md#主动补查)
+[上下文层次](https://docs.letta.com/v1-sdk/memory/context-hierarchy) · [归档工具](https://docs.letta.com/v1-sdk/memory/archival-memory) · [首期周报](../../reports/2026-08-28.md#4-letta)
 
 ## Deep Agents
 
-**操作手册很长，什么时候加载全文？**
+### 启动文件与技能
 
-用 `memory=` 指定启动时需要的记忆文件。对于可复用流程，`skills=` 让 Agent 先看到技能描述，任务匹配后才读取完整文件。后端决定数据存放位置，部署方还需配置用户和共享范围。
+**文件式上下文 · 补充对照**　`memory=` 指定启动时加载的记忆文件。`skills=` 提供流程性知识，先让模型看到技能描述，匹配任务后再读详细正文。后端负责文件存放与访问范围。
 
-**落到案例。** 把短版式约定放进项目记忆，将“PDF 导出时出现字体缺失或 F07”写入技能描述，详细修复步骤留在正文。检查三件事：描述是否可见、报错后有没有读取技能、实际是否按步骤验证成品。只注入目录可节约上下文，但描述漏掉典型症状会降低可发现性。
+这里的选择发生在“是否打开完整文件”。描述缺乏可识别的任务信息时，模型可能根本不去读取。它与按向量相似度挑选历史对话、独立记忆模型决定何时提醒分别属于不同机制。
 
-[Deep Agents 记忆文档](https://docs.langchain.com/oss/python/deepagents/memory) · [相关实验 · 提醒时机](evaluation.md#注入时机)
-
-[回到专题](README.md) · [查看全部社区评测](evaluation.md)
+[官方记忆说明](https://docs.langchain.com/oss/python/deepagents/memory) · [技能发现与加载](https://docs.langchain.com/oss/python/deepagents/skills) · [对比 Letta](implementations.md#常驻块与归档)

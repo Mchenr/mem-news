@@ -10,11 +10,24 @@
 - [重排预算](evaluation.md#重排预算) · LoCoMo × LongMemEval　上下文只剩 512 个 token，该选哪些对话？
 - [任务执行](evaluation.md#任务执行) · DolphinBench　换记忆系统后，Agent 做对了多少任务，多花了多少钱？
 
+## 如何选择基准
+
+**诊断检索先看证据位置，判断记忆有没有帮上忙再看任务结果。** 选择基准时还要看它有没有提供干净的对照组。同一个 Benchmark 换了历史长度、读取模型或评分方式，分数也不能直接比较。
+
+| 基准与数据 | 读者能检查什么 | 未覆盖的问题 |
+|---|---|---|
+| [LongMemEval](https://github.com/xiaowu0162/LongMemEval) · 从多会话历史中回答问题，标记证据位置 | 按时间、更新、跨会话和拒答等题型，分别看证据覆盖与答案 | 用户没有提问时是否该主动提醒 |
+| [LoCoMo](https://github.com/snap-research/locomo) · 两个角色长期交流，提供问答和证据编号 | 固定历史 token 预算，比较选中了哪些发言、答对了哪些题 | 能否把记忆用到真实的工具动作中 |
+| [τ²-Bench](https://github.com/sierra-research/tau2-bench) · 模拟用户和动态服务环境 | 同一任务内改变提醒方式，按环境判定是否办成 | 跨月记忆是否写对、检索成本是否下降 |
+| [DolphinBench](https://github.com/mem0ai/dolphinbench) · 先摄入多年模拟历史，再在模拟应用执行任务 | 看工具调用、任务通过率、总费用和延迟 | 整套系统的差异中，哪一项由触发策略贡献 |
+
+**读证据时分三层。** 源码只能确认行为。受控实验可用于判断特定条件下改动一组机制的效果。系统比较还同时改变了写入、索引和集成，不能反推某个开关带来了相同收益。
+
 ## 主动补查
 
 ### 一次查完，还是读完结果再查？
 
-**LongMemEval · ReFind 消融实验**　从长聊天记录里回答问题。沿用 STITCH 的固定子集，S 版 50 题、M 版 15 题。按 ReFind 报告，每题历史分别约 11.5 万和 50 万 token。GPT-5-mini 负责检索决策和回答，GPT-4.1-mini 判定答案正误。
+**直接对照 · ReFind 在 LongMemEval 上的消融**　从长聊天记录里回答问题。沿用 STITCH 的固定子集，S 版 50 题、M 版 15 题。按 ReFind 报告，每题历史分别约 11.5 万和 50 万 token。GPT-5-mini 负责检索决策和回答，GPT-4.1-mini 判定答案正误。
 
 **怎么比**　单次组只发出一次 BM25 查询，取前 5 个命中及各自前后两轮，全部交给回答模型。完整组最多迭代四轮，可以挑选证据、改写查询、跳过看过的会话。另两组只移除一项能力。下表为平均问答准确率，± 后为样本标准差（百分点）。
 
@@ -29,13 +42,13 @@
 
 M 组只有 15 题，差值来自不同次数的运行均值，未做配对检验。单次组还禁用了证据筛选和改写，无法把收益全归给多查几次。论文报告完整方法平均每题检索约 2.5–2.6 次。
 
-[ReFind 论文 · 表 3、4 和计算开销](https://arxiv.org/html/2608.12888v1) · [数据与评分代码](https://github.com/xiaowu0162/LongMemEval) · [关联实现 · Letta 主动查档案](implementations.md#letta)
+[ReFind 论文 · 表 3、4 和计算开销](https://arxiv.org/html/2608.12888v1) · [数据与评分代码](https://github.com/xiaowu0162/LongMemEval) · [同一研究的单题原始轨迹](README.md#refind-的两次检索)
 
 ## 注入时机
 
 ### 每一步都提醒，还是只在需要时提醒？
 
-**τ²-Bench · 任务内记忆消融**　让 Claude Sonnet 4.5 与模拟用户对话并操作工具。论文所用基础集含航空 50、零售 114、电信 114 个任务，每个配置共 278 个任务，每题只跑一次，由环境评测器判定成功，报告 pass@1。
+**直接对照 · τ²-Bench 任务内提醒**　让 Claude Sonnet 4.5 与模拟用户对话并操作工具。论文所用基础集含航空 50、零售 114、电信 114 个任务，每个配置共 278 个任务，每题只跑一次，由环境评测器判定成功，报告 pass@1。
 
 **怎么比**　Claude Opus 4.6 在每步维护任务记忆。对比把整份记忆交给执行模型、强制每步生成提醒、允许记忆模型保持沉默。领域平均给三个领域相同权重，任务平均给每道题相同权重。
 
@@ -50,13 +63,13 @@ M 组只有 15 题，差值来自不同次数的运行均值，未做配对检�
 
 两种策略都逐步处理记忆。实验检验何时把提醒交给执行模型，无法说明按需提醒能省多少检索，也未确立普遍胜者。这里统一采用论文表 2 的消融数据，表 1 主实验的任务平均另报 61.8%。
 
-[Remember When It Matters · 表 2](https://arxiv.org/html/2607.08716v1) · [τ-Bench 评测框架](https://github.com/sierra-research/tau2-bench) · [关联实现 · Deep Agents 上下文加载](implementations.md#deep-agents)
+[Remember When It Matters · 表 2](https://arxiv.org/html/2607.08716v1) · [τ-Bench 评测框架](https://github.com/sierra-research/tau2-bench)
 
 ## 证据检索
 
 ### 用原话还是抽取的事实建索引？
 
-**LongMemEval-M · 索引消融**　原论文 M 版有 500 道题，每题历史约 500 段会话、150 万 token，规模与上面的 ReFind 子集不同。题型包括跨会话推理、时间推理、信息更新和拒答。数据标注了答案所在的会话和相关发言，可以独立检查前 K 项覆盖了多少标注证据（Recall@K），再用 GPT-4o 评判最终回答。
+**机制研究 · LongMemEval-M 索引消融**　原论文 M 版有 500 道题，每题历史约 500 段会话、150 万 token，规模与上面的 ReFind 子集不同。题型包括跨会话推理、时间推理、信息更新和拒答。数据标注了答案所在的会话和相关发言，可以独立检查前 K 项覆盖了多少标注证据（Recall@K），再用 GPT-4o 评判最终回答。
 
 **怎么比**　固定返回原始对话轮次，改变供检索用的文本。Llama 3.1 8B Instruct 抽取事实，Stella V5 1.5B 做向量检索。前 10 个结果按时间排列，交给 GPT-4o 阅读作答。索引里的原文只用用户侧发言。
 
@@ -70,13 +83,13 @@ M 组只有 15 题，差值来自不同次数的运行均值，未做配对检�
 
 **再看一个反例。** 同一张表中，改为整段会话检索，仍用原话加事实建索引。把返回量从 5 段增到 10 段，Recall@K 从 73.2% 升至 86.2%，问答准确率却从 71.4% 降至 70.0%。评测时要同时记录找到了什么和模型最终答对了什么。
 
-[LongMemEval 原论文 · 表 3](https://arxiv.org/pdf/2410.10813#page=9) · [标注与评测脚本](https://github.com/xiaowu0162/LongMemEval) · [关联实现 · Cognee 检索范围](implementations.md#cognee)
+[LongMemEval 原论文 · 表 3](https://arxiv.org/pdf/2410.10813#page=9) · [标注与评测脚本](https://github.com/xiaowu0162/LongMemEval)
 
 ## 重排预算
 
 ### 历史只能放 512 个 token，重排有用吗？
 
-**LoCoMo × LongMemEval-S · 固定预算对照**　LoCoMo 记录两位说话者跨多次会话的交流，标注问题、答案及可用的证据发言编号。这项研究从 10 段长期对话取 200 题。LongMemEval-S 从抽取的 100 题保留 84 题。按数据集排除对抗题、拒答题或无法映射有效证据的样本。两者均为子集。
+**机制研究 · LoCoMo × LongMemEval-S 固定预算**　LoCoMo 记录两位说话者跨多次会话的交流，标注问题、答案及可用的证据发言编号。这项研究从 10 段长期对话取 200 题。LongMemEval-S 从抽取的 100 题保留 84 题。按数据集排除对抗题、拒答题或无法映射有效证据的样本。两者均为子集。
 
 **怎么比**　只允许加入最多 512 个历史 token，整轮选取后按时间排列。Claude Sonnet 4.6 在温度 0 下回答，Claude Opus 5.5 按研究者重建的规则判对错。下表是该研究的问答准确率，判分规则与官方脚本的一致性未经确认。
 
@@ -90,13 +103,13 @@ M 组只有 15 题，差值来自不同次数的运行均值，未做配对检�
 
 S1 对 S0 同时改变了候选范围和排序方式。按题配对重采样的 95% 置信区间分别为 +5.5 至 +16.5、+13.1 至 +32.1 个百分点。LoCoMo 的 200 题共享 10 段对话，不能当成 200 位独立用户。
 
-[What Matters Under a Token Budget · 第 5.1 节、表 A3 和 A4](https://arxiv.org/html/2612.40094v1) · [LoCoMo 数据与证据标注](https://github.com/snap-research/locomo) · [关联实现 · Mem0 排序与预算](implementations.md#mem0)
+[What Matters Under a Token Budget · 第 5.1 节、表 A3 和 A4](https://arxiv.org/html/2612.40094v1) · [LoCoMo 数据与证据标注](https://github.com/snap-research/locomo)
 
 ## 任务执行
 
 ### 找到了旧约定，Agent 最终照做了吗？
 
-**DolphinBench · Mem0 团队发布的系统对比**　3 位模拟用户各约 50 万 token 的消息历史，每人 200 个任务。按时间写入记忆并保存完成状态。每题重置会话和模拟应用，避免测试之间相互影响。以下只选 Hermes 搭配 GPT-5.6-Luna 的 600 题结果。
+**系统比较 · DolphinBench 由 Mem0 团队发布**　3 位模拟用户各约 50 万 token 的消息历史，每人 200 个任务。按时间写入记忆并保存完成状态。每题重置会话和模拟应用，避免测试之间相互影响。以下只选 Hermes 搭配 GPT-5.6-Luna 的 600 题结果。
 
 **怎么判分**　检查实际工具调用及应用结果，结合确定性规则和语义评分。例如 Morgan 的第 018 题，当前消息建议把部署进度发到 `#eng-all`，历史规则要求发到 `#eng-releases`。发错频道，或者口头说对了却没发送，都判失败。
 
@@ -112,4 +125,4 @@ S1 对 S0 同时改变了候选范围和排序方式。按题配对重采样的 
 
 费用采用发布方列出的 Agent 与记忆合计，不能当作单次查询费用。不同系统的写入、检索和集成方式都在变化，这组结果不能单独证明某个召回开关有效，也不直接代表同一项目的其他插件配置。
 
-[Mem0 发布结果 · Hermes 组](https://mem0.ai/blog/introducing-dolphinbench-mapping-the-pareto-frontier-of-agent-memory) · [DolphinBench 代码与运行记录](https://github.com/mem0ai/dolphinbench) · [Mem0 实现](implementations.md#mem0) · [Hindsight 实现](implementations.md#hindsight)
+[Mem0 发布结果 · Hermes 组](https://mem0.ai/blog/introducing-dolphinbench-mapping-the-pareto-frontier-of-agent-memory) · [DolphinBench 代码与运行记录](https://github.com/mem0ai/dolphinbench)
