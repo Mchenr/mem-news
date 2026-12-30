@@ -49,6 +49,7 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 #topic article{max-width:980px}
 #topic h1,.reading h1{margin-bottom:12px}
 .lead p{font-size:18px;line-height:1.75;text-wrap:balance}
+.lead ul+p{font-size:15px;line-height:1.75;text-wrap:pretty;color:#42556d}
 .lead h3{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:20px 0 12px;font-size:18px;line-height:1.55}
 .lead h3 em{font-style:normal;font-size:13px;letter-spacing:.04em;color:var(--green);white-space:nowrap}
 .lead ul{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0;list-style:none;margin:0 0 20px}
@@ -56,8 +57,8 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 .lead li:nth-child(2){--bg:#f0ecfa;--fg:#69439b}
 .lead li:nth-child(3){--bg:#e6f4ec;--fg:#0c6851}
 .lead li strong{color:var(--fg);display:block;font-size:18px;margin-bottom:6px}
-.lead a{display:block;color:var(--fg);font-size:14px;margin-top:auto;padding-top:10px;font-weight:600}
-.lead a:after{content:'　→'}.lead a:before{content:'';position:absolute;inset:0}
+.lead li a{display:block;color:var(--fg);font-size:14px;margin-top:auto;padding-top:10px;font-weight:600}
+.lead li a:after{content:'　→'}.lead li a:before{content:'';position:absolute;inset:0}
 .lead li:hover{box-shadow:0 0 0 1px var(--fg)}
 .toc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 28px;padding:11px 0;border-block:1px solid #deded7;font-size:14px;margin-bottom:24px}
 .toc a{color:#334d70}.toc a:hover{color:#214fa4}
@@ -76,7 +77,7 @@ blockquote{background:#e9f5ef;border-left:4px solid #208571;padding:13px 18px;ma
 .study:first-child table{min-width:620px}
 #test aside a{display:block}
 @media(max-width:1050px){.brand small{display:none}#test .studies{grid-template-columns:202px minmax(0,1fr);gap:3%}#test aside a{padding:10px}.lead li{padding:14px}.lead li strong{font-size:17px}#overview:not(.full){min-width:880px}}
-@media(max-width:800px){.lead h3{font-size:17px;text-wrap:balance}.lead ul{display:block}.lead li{margin:8px 0;display:block;padding:11px 15px}.lead a{display:block;padding-top:5px}.lead li strong{margin-bottom:3px}.lead p{font-size:16px}.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
+@media(max-width:800px){.lead h3{font-size:17px;text-wrap:balance}.lead ul{display:block}.lead li{margin:8px 0;display:block;padding:11px 15px}.lead li a{display:block;padding-top:5px}.lead li strong{margin-bottom:3px}.lead p{font-size:16px}.toc{gap:6px 16px;text-align:center}.chapter{font-size:15px}#projects .project:not([hidden]){display:block;padding-top:14px}.worknav{position:static;display:flex;gap:4px;margin-bottom:12px}.worknav a{padding:5px 7px;margin-bottom:0;font-size:13px}.work p:first-of-type{font-size:16px}.work table{min-width:420px}.studies aside a:last-child{grid-column:auto}#test .studies{display:block}#test aside a{padding:6px 9px}.art+p:before{content:"左右滑动查看全图　";color:#687589}}
 @media(max-width:770px){
 #test .study:first-child table,.chapter table{display:block;min-width:0;margin-bottom:5px}
 .study:first-child thead,.chapter thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
@@ -99,8 +100,8 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 <div class="scroll">@@roadmap@@</div>
 <div class="key"><span><b>路线名</b>　读专题</span><span><b>两条召回路线的项目文字</b>　读具体工作</span><span><b>● ◆</b>　读当期周报</span><span>◆ 关键转折　┄→ 趋势推断</span></div>
 </div>
-<div class="teaser"><div><div class="kicker">技术专题　/　社区工作与实验</div><h2>复用、补查，还是恢复上下文？</h2>
-<p>ReFind 第一次就找到了与朋友去博物馆的记录，为什么还要查第二次？从论文公开的搜索记录看起，再比较六个项目怎样做决定。</p>
+<div class="teaser"><div><div class="kicker">技术专题　/　社区工作与实验</div><h2>Agent 如何取用记忆？</h2>
+<p>先比较固定加载、自动检索和按需检索，再看项目怎样选库、筛选证据，以及一次任务里何时值得补查。</p>
 <a class="primary" href="#topic">阅读召回专题　→</a></div>
 <aside><a href="#同一消息重试">并发重试怎样共享一次检索？<b>↗</b></a><a href="#按预算扩展段落">文档命中后该给模型读多长？<b>↗</b></a><a href="#test">哪些评测能看出任务做对了？<b>↗</b></a></aside></div>
 </section>

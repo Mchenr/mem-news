@@ -35,7 +35,14 @@ function figure(_,file,alt){
 }
 const [lead,...chapters]=body('README.md').split(/^## /m)
 const intro=md(lead)
-const chapterNav=chapters.map((s,i)=>'<a href="#'+slug(s.split('\n')[0])+'">'+['执行日志','方案全景','项目对照','演进','实验结果','开放问题'][i]+'</a>').join('')
+const labels={
+ '召回方案全景':'方案全景','何时需要再次检索':'何时再查','ReFind 的两次检索':'执行日志',
+ '六种集成放在一起看':'项目对照','社区工作如何演进':'技术演进','实验能回答什么':'实验结果','还有哪些问题没有答案':'开放问题'
+}
+const chapterNav=chapters.map(s=>{
+ const title=s.split('\n')[0]
+ return '<a href="#'+slug(title)+'">'+(labels[title]||title)+'</a>'
+}).join('')
 const topic=chapters.map(s=>{
  const [heading,...lines]=s.split('\n')
  return '<div class="chapter" id="'+slug(heading)+'"><h2>'+heading+'</h2>'+md(lines.join('\n')).replace(/<p><img src="([^"]+.svg)" alt="([^"]+)"><\/p>/g,figure)+'</div>'
