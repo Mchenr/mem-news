@@ -51,6 +51,14 @@ const chapterNav=chapters.map((s,i)=>{
 const topic=chapters.map(s=>{
  const [heading,...lines]=s.split('\n')
  const n=modes.indexOf(heading)
+ if(n>=0){
+  // Case headings and the closing list of implementation links should name the same projects in order.
+  const cases=lines.filter(l=>l.startsWith('#### ')).map(l=>l.slice(5).split(' · ')[0])
+  const footer=lines.filter(l=>l.trim()).at(-1)
+  const refs=[...footer.matchAll(/\[([^\]]+)\]\(/g)].map(m=>m[1])
+  if(!cases.length || refs.length!==cases.length || cases.some((name,i)=>!refs[i].startsWith(name+' ')))
+   throw Error('Case headings and implementation links differ in '+heading)
+ }
  const prefix=n<0?'':'<span class="index">0'+(n+1)+'</span>'
  return '<div class="chapter'+(n<0?'':' mode')+'" id="'+slug(heading)+'"><h2>'+prefix+heading+'</h2>'+md(lines.join('\n')).replace(/<p><img src="([^"]+.svg)" alt="([^"]+)"><\/p>/g,figure)+'</div>'
 }).join('')

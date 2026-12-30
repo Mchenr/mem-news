@@ -2,7 +2,7 @@
 
 [召回专题](README.md) · [横向对比](README.md#项目实现对照) · [社区评测](evaluation.md) · [全景图](../../README.md#agent-memory-技术路线全景图)
 
-[OpenViking](#openviking) · [Mem0](#mem0) · [Hindsight](#hindsight) · [Cognee](#cognee) · [Letta](#letta) · [Deep Agents](#deep-agents) · [Google ADK](#google-adk) · [Zep](#zep)
+[OpenViking](#openviking) · [Mem0](#mem0) · [Hindsight](#hindsight) · [Cognee](#cognee) · [Letta](#letta) · [Claude Code](#claude-code) · [Deep Agents](#deep-agents) · [Google ADK](#google-adk) · [Zep](#zep)
 
 各项工作按插件、接口和版本区分。周报日期表示收录时间。源码和 PR 解释行为，效果仅引用有对应条件的公开实验。
 
@@ -175,6 +175,16 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 这里记录的是两种获取信息的方式。归档工具存在并不能说明在哪些问题上模型一定会主动使用它。要量化漏查，还需观察应当检索的任务和实际调用日志。
 
 [上下文层次](https://docs.letta.com/v1-sdk/memory/context-hierarchy) · [归档工具](https://docs.letta.com/v1-sdk/memory/archival-memory) · [首期周报](../../reports/2026-08-28.md#4-letta)
+
+## Claude Code
+
+### 索引与主题文件
+
+**会话启动时**　启用自动记忆后，Claude Code 会读取记忆目录中的 `MEMORY.md`。启动时最多加载前 200 行或 25 KB，达到任一上限就停止。这个限制适用于索引，主题文件可以单独保存更详细的内容。
+
+**任务进行中**　官方文档的目录示例里，`MEMORY.md` 与 `user_role.md`、`feedback_testing.md` 并列。启动时 Claude 能看到索引里的简述，需要核对细节时才用文件工具读取相应的主题文件。
+
+[官方文档 · 自动记忆的加载方式](https://code.claude.com/docs/en/memory#how-it-works) · [对照 Letta 的记忆块](implementations.md#常驻块与归档) · [返回固定加载](README.md#固定加载)
 
 ## Deep Agents
 
