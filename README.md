@@ -8,7 +8,7 @@
 
 **技术专题 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载离线阅读版（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
-先看固定加载、框架自动检索和模型按需检索如何组合，了解[分类依据与边界](topics/recall/README.md#分类依据与边界)，再比较 [六种项目集成](topics/recall/README.md#六种集成放在一起看)。从 [ReFind 的执行日志](topics/recall/README.md#refind-的两次检索) 了解何时补查，用 [五个基准上的六组实验](topics/recall/evaluation.md) 判断效果。
+固定加载、框架自动检索和模型按需检索可以怎样组合？从 [OpenViking 和 Google ADK 的触发时机](topics/recall/README.md#框架自动检索) 看一条消息会触发几次查询，沿着 [ReFind 的执行日志](topics/recall/README.md#refind-的两次检索) 看模型如何补查，再用 [五个基准上的六组实验](topics/recall/evaluation.md) 判断效果。
 
 [![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](topics/recall/README.md)
 

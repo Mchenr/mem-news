@@ -130,11 +130,11 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 <a class="primary" href="#topic">阅读召回专题　→</a></div>
 <aside><a href="#同一消息重试">并发重试怎样共享一次检索？<b>↗</b></a><a href="#按预算扩展段落">文档命中后该给模型读多长？<b>↗</b></a><a href="#test">哪些评测能看出任务做对了？<b>↗</b></a></aside></div>
 </section>
-<section id="topic"><div class="kicker">技术专题　/　6 个项目　·　5 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead">@@intro@@</div>
+<section id="topic"><div class="kicker">技术专题　/　5 个评测基准　·　2026.12</div><h1>Agent <mark>记忆召回策略</mark></h1><div class="lead">@@intro@@</div>
 <div class="read-layout"><button class="mobile-index" aria-controls="outline" aria-expanded="false">专题目录</button><aside class="toc" id="outline" aria-label="专题目录">@@chapterNav@@</aside><article>@@topic@@</article></div></section>
-<section id="projects"><div class="reading"><div class="kicker">项目实现　/　源码、发行与接入文档</div><h1>项目如何把记忆交给模型？</h1><p>选择一个项目，再查看具体工作。也可以<a href="#六种集成放在一起看">横向比较六种集成 →</a></p><div class="pills">@@buttons@@</div></div>@@implementations@@</section>
+<section id="projects"><div class="reading"><div class="kicker">项目实现　/　源码、发行与接入文档</div><h1>项目如何把记忆交给模型？</h1><p>选择一个项目，再查看具体工作。也可以<a href="#项目实现对照">横向比较接入方式 →</a></p><div class="pills">@@buttons@@</div></div>@@implementations@@</section>
 <section id="test"><div class="kicker">社区评测　/　5 个 benchmark　·　6 组实验</div><h1>记忆召回<mark>有效吗？</mark></h1>
-<p>先选基准，或直接打开一组实验。结果来自论文或项目方，本站未复跑。</p>@@evaluation@@</section>
+<p>先选基准，或直接打开一组实验。各组列出论文或项目方报告的测试条件、结果和局限。</p>@@evaluation@@</section>
 <footer class="row"><span>mem-news　/　Agent 记忆召回策略　·　2026.12.30</span><a href="https://github.com/Mchenr/mem-news" target="_blank" rel="noopener">GitHub ↗</a></footer>
 </main>
 <script>
@@ -176,7 +176,9 @@ function markChapter(){
 window.addEventListener('scroll',markChapter,{passive:true})
 window.addEventListener('resize',markChapter)
 function navigate(){
- const id=decodeURIComponent(location.hash.slice(1)||'topic')
+ const hash=decodeURIComponent(location.hash.slice(1)||'topic')
+ const id=hash==='分类依据与边界'?'召回方案全景':hash==='六种集成放在一起看'?'项目实现对照':hash
+ if(id!==hash)history.replaceState(null,'','#'+id)
  const section=document.getElementById(id)
  const view=section?.closest('section')?.id||'map'
  all('main>section').forEach(el=>el.hidden=el.id!==view)

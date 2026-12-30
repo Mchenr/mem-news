@@ -1,8 +1,8 @@
 # 社区怎样评测 Agent 记忆召回策略
 
-[召回专题](README.md) · [六个项目的实现](implementations.md) · [技术全景图](../../README.md#agent-memory-技术路线全景图)
+[召回专题](README.md) · [项目实现](implementations.md) · [技术全景图](../../README.md#agent-memory-技术路线全景图)
 
-**先看实验改了什么，再看它给什么打分。** 选取 5 个 benchmark 上的 6 组公开实验。数据来自论文或项目方，本站未复跑。只在同一组条件下比较。
+**先看实验改了什么，再看它给什么打分。** 以下 6 组实验覆盖 5 个 benchmark，数据均来自论文或项目方。模型、题集和评分方式不同，分数只在同组条件下比较。
 
 - [固定上下文](evaluation.md#固定上下文) · CTXbench　启动时加入项目说明能改善任务结果吗？
 - [主动补查](evaluation.md#主动补查) · LongMemEval　允许追查后，长历史问答改善了多少？

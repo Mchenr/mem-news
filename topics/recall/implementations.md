@@ -1,8 +1,8 @@
 # 记忆召回的具体实现
 
-[召回专题](README.md) · [横向对比](README.md#六种集成放在一起看) · [社区评测](evaluation.md) · [全景图](../../README.md#agent-memory-技术路线全景图)
+[召回专题](README.md) · [横向对比](README.md#项目实现对照) · [社区评测](evaluation.md) · [全景图](../../README.md#agent-memory-技术路线全景图)
 
-[OpenViking](#openviking) · [Mem0](#mem0) · [Hindsight](#hindsight) · [Cognee](#cognee) · [Letta](#letta) · [Deep Agents](#deep-agents)
+[OpenViking](#openviking) · [Mem0](#mem0) · [Hindsight](#hindsight) · [Cognee](#cognee) · [Letta](#letta) · [Deep Agents](#deep-agents) · [Google ADK](#google-adk) · [Zep](#zep)
 
 各项工作按插件、接口和版本区分。周报日期表示收录时间。源码和 PR 解释行为，效果仅引用有对应条件的公开实验。
 
@@ -185,3 +185,35 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 这里的选择发生在“是否打开完整文件”。描述缺乏可识别的任务信息时，模型可能根本不去读取。它与按向量相似度挑选历史对话、独立记忆模型决定何时提醒分别属于不同机制。
 
 [官方记忆说明](https://docs.langchain.com/oss/python/deepagents/memory) · [技能发现与加载](https://docs.langchain.com/oss/python/deepagents/skills) · [对比 Letta](implementations.md#常驻块与归档)
+
+## Google ADK
+
+### 每次模型请求前搜索
+
+**Python · `PreloadMemoryTool`**　注册这个工具后，框架处理每次模型请求时都会运行它。它从 `tool_context.user_content` 提取用户文本，文本为空就跳过。搜索用的是这段用户文本，工具刚刚返回的结果不会自动拼进查询。
+
+调用 `search_memory` 后，工具提取命中记录里的文本、作者和时间，将可用内容放在 `PAST_CONVERSATIONS` 标签内，作为一条临时用户消息插入本次模型请求。搜索失败、没有命中或提取不到正文时，原请求继续执行。
+
+同一轮里再次调用模型，可能再次提交相同查询。底层服务是否能复用结果，取决于它自己的实现。
+
+[预加载源码 · 触发和注入](https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/preload_memory_tool.py#L36-L97) · [对比按新消息触发](implementations.md#网关按新消息检索) · [何时需要再次检索](README.md#何时需要再次检索)
+
+### 模型指定查询
+
+**Python · `LoadMemoryTool`**　框架向模型提供一个带有必填参数 `query` 的工具。模型决定调用时写出查询，工具把它传给 `search_memory`，再把命中的记忆作为工具结果返回。
+
+两种工具可以访问同一记忆服务。区别在于查询文本的来源。预加载沿用用户消息，模型调用工具时可以加入中途发现的人名、日期等条件。
+
+[工具声明与执行](https://github.com/google/adk-python/blob/d7a90997ee2da2535046957b03f07327eec98002/src/google/adk/tools/load_memory_tool.py#L38-L104) · [对比预加载](implementations.md#每次模型请求前搜索) · [ReFind 如何补充日期条件](README.md#refind-的两次检索)
+
+## Zep
+
+### 最近四条消息与用户图谱
+
+**v4 · Context Block**　应用调用 `thread.get_context()` 时提供当前会话的 ID。Zep 从会话找到所属用户，再用最近四条消息构造查询，结合语义、全文和图搜索，从该用户的图谱中组装一段上下文。
+
+**四条消息限定了查询，历史记录仍可跨会话。** 命中的内容可以来自同一用户的其他会话，也可以来自已经写入图谱的业务数据。应用拿到组装好的文本后，再决定怎样放进模型请求。
+
+若只需改变排版，可以用自定义模板，查询仍取最近四条消息。需要同时改变查询和输出格式时，应用可以自行搜索、组装上下文。
+
+[Zep 检索文档](https://help.getzep.com/retrieving-context) · [对比当前用户消息](implementations.md#每次模型请求前搜索) · [返回方案全景](README.md#召回方案全景)

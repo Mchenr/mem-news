@@ -37,14 +37,13 @@ const [lead,...chapters]=body('README.md').split(/^## /m)
 const intro=md(lead)
 const modes=['固定加载','框架自动检索','模型按需检索']
 const labels={
- '分类依据与边界':'分类依据与边界',
  '召回方案全景':'方案全景','何时需要再次检索':'何时再查','ReFind 的两次检索':'执行日志',
- '六种集成放在一起看':'项目对照','社区工作如何演进':'技术演进','实验能回答什么':'实验结果','还有哪些问题没有答案':'开放问题'
+ '项目实现对照':'项目对照','社区工作如何演进':'技术演进','实验能回答什么':'实验结果','还有哪些问题没有答案':'开放问题'
 }
 const chapterNav=chapters.map((s,i)=>{
  const title=s.split('\n')[0]
  if(i<modes.length && title!==modes[i])throw Error('Unexpected mode '+title)
- const group=i===0?'记忆接入方式':i===3?'方案与实例':i===7?'对照与判断':''
+ const group=i===0?'记忆接入方式':title==='召回方案全景'?'方案与实例':title==='项目实现对照'?'对照与判断':''
  const caption=group?'<div class="toc-group">'+group+'</div>':''
  const number=i<3?'<span>0'+(i+1)+'</span>':''
  return caption+'<a href="#'+slug(title)+'">'+number+(labels[title]||title)+'</a>'
