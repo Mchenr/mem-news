@@ -1,22 +1,22 @@
 # mem-news
 
-**[打开 mem-news 网站](https://mchenr.github.io/mem-news/)**　·　[技术全景图](https://mchenr.github.io/mem-news/#map)　·　[召回专题](https://mchenr.github.io/mem-news/#topic)　·　[社区评测](https://mchenr.github.io/mem-news/#test)　·　[历期周报](https://mchenr.github.io/mem-news/#reports)　·　[项目选型](https://mchenr.github.io/mem-news/#guide)
+**[打开 mem-news 网站](https://mchenr.github.io/mem-news/)**　·　[技术全景图](https://mchenr.github.io/mem-news/#map)　·　[技术专题](https://mchenr.github.io/mem-news/#topics)　·　[每周资讯](https://mchenr.github.io/mem-news/#reports)　·　[项目选型](https://mchenr.github.io/mem-news/#guide)
 
 持续跟踪开源 Agent Memory / Context Engine 的技术路线、工程现状与社区变化。
 
-> 当前基线：2026-12-28 · [最新周报](reports/2026-12-28.md) · 数据来自项目仓库、Release、论文和可复现评测；厂商自报结果会单独标记，不把 GitHub Stars 等同于技术质量。本表 Stars 为 2026-09-07 GitHub 项目页快照。
+> 当前基线：2026-12-28 · [最新资讯](reports/2026-12-28.md) · 数据来自项目仓库、Release、论文和可复现评测；厂商自报结果会单独标记，不把 GitHub Stars 等同于技术质量。本表 Stars 为 2026-09-07 GitHub 项目页快照。
 
 ## Agent Memory 技术路线全景图
 
-**技术专题 · [Agent 记忆召回策略](topics/recall/README.md)**　[下载离线阅读版（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
+**记忆召回**　[Agent 接入策略](topics/recall/README.md) · [记忆检索与排序](topics/recall/retrieval.md) · [项目实现](topics/recall/implementations.md) · [社区评测](topics/recall/evaluation.md)　[下载离线阅读版（HTML）](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
 固定加载、框架自动检索和模型按需检索可以怎样组合？从 [OpenViking 和 Google ADK 的触发时机](topics/recall/README.md#框架自动检索) 看一条消息会触发几次查询，沿着 [ReFind 的执行日志](topics/recall/README.md#refind-的两次检索) 看模型如何补查，再用 [五个基准上的六组实验](topics/recall/evaluation.md) 判断效果。
 
-[![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期周报](roadmap.svg)](topics/recall/README.md)
+[![Agent Memory 七条技术演进路线，覆盖 2026 年 8 月 28 日至 12 月 28 日的 15 期资讯](roadmap.svg)](https://mchenr.github.io/mem-news/#map)
 
 [下载交互版 SVG](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.svg) · [下载 Excalidraw 源图](https://raw.githubusercontent.com/Mchenr/mem-news/main/roadmap.excalidraw)
 
-点击上图进入召回专题。下载 SVG 后用浏览器打开，点击「记忆检索」或「记忆使用与控制」进入专题，点这两条路线的项目文字读实现，点图形节点回看当期周报。其他路线的项目文字仍指向周报，日期链接到整期。
+点击上图打开交互版。图形节点链接到当期资讯。「记忆检索」和「记忆使用与控制」的路线名分别进入检索与排序、Agent 接入策略，项目文字链接到具体实现。
 
 **读图时沿着同一个问题看。** 例如，记忆检索从选择全文或向量召回，发展到按任务限定仓库、分支和数据集。记忆形成与学习则从自动生成步骤摘要，发展到从多条执行轨迹提炼经验。菱形标出关键转折，虚线指向趋势研判。更新与遗忘的跨期证据较少，暂列为早期方向。
 
@@ -214,11 +214,11 @@
 - 测试事实更新、删除、冲突、时间推理、拒答和租户隔离，不只测“能否找回一句话”；
 - 明确评测对象是 OSS、本地自托管、托管服务还是包含私有优化的平台版本。
 
-## 周报机制
+## 每周资讯更新机制
 
 - 固定项目清单：[data/projects.json](data/projects.json)
 - 原始采集脚本：[scripts/collect.py](scripts/collect.py)
-- 周报目录：[reports/](reports/)
+- 资讯归档：[reports/](reports/)
 - 每周检查：Release、默认分支提交、关键 PR、README/文档、benchmark、License/部署边界；同时扫描最近 120 天创建且快速增长的新项目。
 - 只有合并、发布或官方文档已经出现的内容才记为“确认新增”；PR、Issue 和路线图分别标为“开发中”或“计划”。
 

@@ -1,6 +1,6 @@
-# Agent 记忆召回策略
+# Agent 如何接入记忆
 
-[在线阅读](https://mchenr.github.io/mem-news/#topic) · [技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
+[在线阅读](https://mchenr.github.io/mem-news/#topic) · [记忆检索与排序](retrieval.md) · [技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
 用户未必会在每次对话里重述自己的偏好和先前的决定。Agent 要延续这些约定，需要决定**哪些信息要一直保留在上下文里，哪些可以等用到时再找**。
 
@@ -88,7 +88,7 @@
 
 ![从触发、范围、证据筛选到注入的社区设计对照](choices.svg)
 
-[可编辑图](choices.excalidraw) · [逐项查看项目实现](implementations.md)
+[可编辑图](choices.excalidraw) · [记忆检索与排序](retrieval.md) · [逐项查看项目实现](implementations.md)
 
 ### 查询要带上几条消息？
 
@@ -152,7 +152,7 @@ ReFind 公开了第二个实例的执行日志，可以逐步看到模型为什�
 
 ## 社区工作如何演进
 
-以 2026 年 8 月 28 日至 12 月 28 日的 15 期周报为索引。日期代表周报记录时间，项目并行演进。
+以 2026 年 8 月 28 日至 12 月 28 日的 15 期资讯为索引。日期代表资讯记录时间，项目并行演进。
 
 - **8 至 9 月 · 谁发起召回**　[Strands 每轮自动搜索](implementations.md#每轮自动注入) 与 [插件收紧主动搜索提示](implementations.md#主动搜索提示) 并存。前者由框架执行，后者影响模型决策。另一个方向是让 [Agent 直接管理知识页](implementations.md#通过工具管理知识页)。
 - **10 至 11 月 · 谁控制检索开销**　[网关按新消息检索](implementations.md#网关按新消息检索) 把触发放到请求入口。[子任务默认跳过](implementations.md#子任务选择加入) 控制哪些会话有资格读写，[按预算扩展段落](implementations.md#按预算扩展段落) 控制单次返回量。

@@ -17,6 +17,7 @@ function destination(url){
  const [base,hash]=url.replace(remote+'topics/recall/','').split('#')
  if(base==='implementations.md')return '#'+(hash||'openviking')
  if(base==='evaluation.md')return hash?'#test-'+hash:'#test'
+ if(base==='retrieval.md')return '#retrieval'+(hash?'-'+hash:'')
  if(base==='README.md')return '#'+(hash||'topic')
  if(base==='../../README.md')return '#map'
  if(base.endsWith('.excalidraw'))return remote+'topics/recall/'+base
@@ -47,10 +48,10 @@ const range=dates.at(-1)+' — '+latest
 const issues=dates.map(date=>'<a href="#report-'+date+'">'+date+'</a>').join('')
 const reports=dates.map(date=>{
  const key='report-'+date, file='reports/'+date+'.md'
- return '<article class="issue" id="'+key+'">'+article(read(resolve(root,file),'utf8'),key)
+ return '<article class="issue" id="'+key+'">'+article(read(resolve(root,file),'utf8').replace(/^# Agent Memory 周报/m,'# Agent Memory 每周资讯'),key)
   +'<p><a href="#map">返回全景图</a>　·　<a href="'+remote+file+'">GitHub 原文 ↗</a></p></article>'
 }).join('')
-const guideSource=read(resolve(root,'README.md'),'utf8').match(/^## 项目架构与选型$[\s\S]*?(?=^## 周报机制$)/m)
+const guideSource=read(resolve(root,'README.md'),'utf8').match(/^## 项目架构与选型$[\s\S]*?(?=^## 每周资讯更新机制$)/m)
 if(!guideSource)throw Error('Missing project guide sections in README')
 const guide=article(guideSource[0],'guide')
 const guideNav=[...guide.matchAll(/<h2 id="([^"]+)">(.+?)<\/h2>/g)].map(([,id,label])=>'<a href="#'+id+'">'+label+'</a>').join('')
@@ -111,8 +112,43 @@ const evaluation='<div class="studies"><aside aria-label="按问题切换实验"
  if(id!==nav[i][2])throw Error(id)
  return '<article class="study" id="test-'+id+'">'+(i?'':'<h2>'+id+'</h2>')+md(lines.join('\n')).replace('<h3>','<h2>').replace('</h3>','</h2>')+'</article>'
 }).join('')+'</div></div>'
+// Topic families share a directory. Only the featured family's articles appear below the map.
+const retrieval=article(body('retrieval.md'),'retrieval')
+const families=[{
+ id:'recall', name:'记忆召回',
+ articles:[
+  {id:'topic',name:'Agent 接入策略',question:'谁决定何时查记忆？',description:'比较固定加载、框架自动检索和模型按需检索，看看一条消息为什么会触发多次查询。',links:[['框架自动检索','自动检索的时机'],['refind-的两次检索','ReFind 补查过程']]},
+  {id:'retrieval',name:'记忆检索与排序',question:'哪些记忆能进入模型的上下文？',description:'从选库、索引匹配到重排，追踪一条记忆如何入选，又可能在哪一步被过滤。',links:[['retrieval-索引与匹配','原话与事实索引'],['retrieval-返回内容与预算','返回长度与预算']]}
+ ],
+ references:[
+  {id:'projects',name:'项目实现',question:'对照 '+projects.length+' 个项目的代码、配置和版本'},
+  {id:'test',name:'社区评测',question:'查看 5 个基准上的 '+(studies.length-1)+' 组实验'}
+ ]
+}]
+function entry(a){
+ return `<a href="#${a.id}"><b>${a.name}</b><span>${a.question}</span></a>`
+}
+function directory(f){
+ const paths=f.articles.map(a=>{
+  const links=a.links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')
+  return `<div>${entry(a)}<p>${a.description}</p><div class="examples">${links}</div></div>`
+ }).join('')
+ const references=f.references.map(a=>`<a href="#${a.id}"><b>${a.name} →</b> ${a.question}</a>`).join('')
+ return `<div class="family" id="${f.id}"><h2>${f.name}</h2><div class="paths">${paths}</div><div class="references">${references}</div></div>`
+}
+function topicNavigation(f){
+ const links=[...f.articles,...f.references].map(a=>`<a href="#${a.id}">${a.name}</a>`).join('')
+ return `<div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　${f.name}</div><div class="sections">${links}</div></div>`
+}
+const featured=families[0]
+const feature=`<div class="row"><h2>${featured.name}</h2><a href="#topics">全部专题 →</a></div><div class="paths">${featured.articles.map(entry).join('')}</div>`
+const catalog=families.map(directory).join('')
+const topicBars=Object.fromEntries(families.map(f=>[f.id+'Bar',topicNavigation(f)]))
 let page=read(resolve(__dirname,'recall-template.html'),'utf8')
-for(const [k,v] of Object.entries({topic,implementations,evaluation,roadmap,issues,reports,latest,count,range,guide,guideNav,buttons:buttons.join(''),intro,chapterNav}))page=page.replaceAll('@@'+k+'@@',()=>v)
+for(const [k,v] of Object.entries({topic,retrieval,feature,catalog,...topicBars,implementations,evaluation,roadmap,issues,reports,latest,count,range,guide,guideNav,buttons:buttons.join(''),intro,chapterNav}))page=page.replaceAll('@@'+k+'@@',()=>v)
+for(const id of ['topic','retrieval']){
+ if(!roadmap.includes('href="#'+id+'"'))throw Error('Missing roadmap article link '+id)
+}
 if(/@@\w+@@/.test(page))throw Error('Unfilled slot')
 for(const [,id] of page.matchAll(/href="#([^"]+)"/g)){
  if(!page.includes('id="'+decodeURIComponent(id)+'"'))throw Error('Missing destination '+id)

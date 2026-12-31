@@ -1,6 +1,6 @@
-# 社区怎样评测 Agent 记忆召回策略
+# 社区怎样评测记忆召回
 
-[召回专题](README.md) · [项目实现](implementations.md) · [技术全景图](../../README.md#agent-memory-技术路线全景图)
+[Agent 接入策略](README.md) · [记忆检索与排序](retrieval.md) · [项目实现](implementations.md) · [技术全景图](../../README.md#agent-memory-技术路线全景图)
 
 **先看实验改了什么，再看它给什么打分。** 以下 6 组实验覆盖 5 个 benchmark，数据均来自论文或项目方。模型、题集和评分方式不同，分数只在同组条件下比较。
 

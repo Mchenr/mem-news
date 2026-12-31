@@ -1,10 +1,10 @@
 # 记忆召回的具体实现
 
-[召回专题](README.md) · [横向对比](README.md#项目实现对照) · [社区评测](evaluation.md) · [全景图](../../README.md#agent-memory-技术路线全景图)
+[Agent 接入策略](README.md) · [记忆检索与排序](retrieval.md) · [横向对比](README.md#项目实现对照) · [社区评测](evaluation.md) · [全景图](../../README.md#agent-memory-技术路线全景图)
 
 [OpenViking](#openviking) · [Mem0](#mem0) · [Hindsight](#hindsight) · [Cognee](#cognee) · [Letta](#letta) · [Claude Code](#claude-code) · [Deep Agents](#deep-agents) · [Google ADK](#google-adk) · [Zep](#zep)
 
-各项工作按插件、接口和版本区分。周报日期表示收录时间。源码和 PR 解释行为，效果仅引用有对应条件的公开实验。
+各项工作按插件、接口和版本区分。资讯日期表示收录时间。源码和 PR 解释行为，效果仅引用有对应条件的公开实验。
 
 ## OpenViking
 
@@ -16,7 +16,7 @@
 
 这解释了网关为什么区分新消息和既有历史。[OpenClaw 插件](implementations.md#同一消息重试)在宿主内部另有实现，不能从网关行为推出插件的调用次数。
 
-[设计与实现 #5625](https://github.com/volcengine/OpenViking/pull/5625) · [v0.5.0 发布说明](https://github.com/volcengine/OpenViking/releases/tag/v0.5.0) · [10 月 12 日周报](../../reports/2026-10-12.md#1-openviking)
+[设计与实现 #5625](https://github.com/volcengine/OpenViking/pull/5625) · [v0.5.0 发布说明](https://github.com/volcengine/OpenViking/releases/tag/v0.5.0) · [10 月 12 日资讯](../../reports/2026-10-12.md#1-openviking)
 
 ### 同一消息重试
 
@@ -40,15 +40,15 @@
 
 自动触发解决的是“模型没想到要查”。每轮检索仍有开销，发布说明没有给出所有轮次中有多少真正受益。其他宿主可采用不同策略。
 
-[Strands 发行说明](https://github.com/mem0ai/mem0/releases/tag/mem0-strands-v0.1.0) · [8 月 31 日周报](../../reports/2026-08-31.md#6-mem0)
+[Strands 发行说明](https://github.com/mem0ai/mem0/releases/tag/mem0-strands-v0.1.0) · [8 月 31 日资讯](../../reports/2026-08-31.md#6-mem0)
 
 ### 主动搜索提示
 
-**9 月 28 日周报 · 插件提示变化**　周报记录 Pi、OpenCode、OpenClaw 和 DeepSeek 插件调整了搜索提示。遇到重复调查，或需要复用既有决定、修复、命令和结果时，再主动查历史。较早的提示更强调可能与历史相关的问题都要查，甚至并行搜索。
+**9 月 28 日资讯 · 插件提示变化**　资讯记录 Pi、OpenCode、OpenClaw 和 DeepSeek 插件调整了搜索提示。遇到重复调查，或需要复用既有决定、修复、命令和结果时，再主动查历史。较早的提示更强调可能与历史相关的问题都要查，甚至并行搜索。
 
-**它影响哪一步？** 提示影响模型是否调用工具，宿主自动搜索有自己的配置。仅凭提示变化无法判断每轮总请求下降多少。本项按当期周报转述，未定位到当时每个插件的完整改动，不能当作所有版本的默认值。
+**它影响哪一步？** 提示影响模型是否调用工具，宿主自动搜索有自己的配置。仅凭提示变化无法判断每轮总请求下降多少。本项按当期资讯转述，未定位到当时每个插件的完整改动，不能当作所有版本的默认值。
 
-[9 月 28 日周报](../../reports/2026-09-28.md#6-mem0) · [对照 OpenClaw 自动路径](implementations.md#从候选到注入)
+[9 月 28 日资讯](../../reports/2026-09-28.md#6-mem0) · [对照 OpenClaw 自动路径](implementations.md#从候选到注入)
 
 ### 从候选到注入
 
@@ -86,7 +86,7 @@
 
 以上参数属于 Knowledge Banks 文档搜索。常规事实记忆的召回参数需单独核对。公开 PR 说明实现，未给出这次改动独立带来的任务成功率增益。
 
-[实现与参数 #6537](https://github.com/hindsightai/hindsight/pull/6537) · [v1.2.2](https://github.com/hindsightai/hindsight/releases/tag/v1.2.2) · [11 月 23 日周报](../../reports/2026-11-23.md#5-hindsight)
+[实现与参数 #6537](https://github.com/hindsightai/hindsight/pull/6537) · [v1.2.2](https://github.com/hindsightai/hindsight/releases/tag/v1.2.2) · [11 月 23 日资讯](../../reports/2026-11-23.md#5-hindsight)
 
 ### 按用户消息间隔检索
 
@@ -121,7 +121,7 @@
 
 官方配置同时对读写使用 `project:{gitProject}`。分支也会随记忆记录，可以用 `{branch}` 配置过滤。记录来源、按来源查询和授予访问权限是三件事。
 
-[配置与原始示例](https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090) · [12 月 7 日周报](../../reports/2026-12-07.md#5-hindsight)
+[配置与原始示例](https://hindsight.ai/oss/blog/2026/11/30/coding-agents-090) · [12 月 7 日资讯](../../reports/2026-12-07.md#5-hindsight)
 
 ### 按会话动态选库
 
@@ -129,7 +129,7 @@
 
 这里由应用提供映射规则。它与 [Cognee 按查询选多个数据集](implementations.md#按问题选择数据集) 的区别在于使用什么信息做决定，以及是否允许一个请求命中多个库。
 
-[实现 #7822](https://github.com/hindsightai/hindsight/pull/7822) · [集成发布](https://github.com/hindsightai/hindsight/releases/tag/integrations/agent-framework/v0.2.0) · [12 月 28 日周报](../../reports/2026-12-28.md#5-hindsight)
+[实现 #7822](https://github.com/hindsightai/hindsight/pull/7822) · [集成发布](https://github.com/hindsightai/hindsight/releases/tag/integrations/agent-framework/v0.2.0) · [12 月 28 日资讯](../../reports/2026-12-28.md#5-hindsight)
 
 ### 子任务选择加入
 
@@ -137,7 +137,7 @@
 
 PR 中的配置让定时任务读写，心跳和子任务只读。只配置会话匹配规则而保留前置跳过逻辑，无法达到相同效果。
 
-[含配置的 PR #5963](https://github.com/hindsightai/hindsight/pull/5963) · [11 月 9 日周报](../../reports/2026-11-09.md#5-hindsight)
+[含配置的 PR #5963](https://github.com/hindsightai/hindsight/pull/5963) · [11 月 9 日资讯](../../reports/2026-11-09.md#5-hindsight)
 
 ### 关闭全文检索
 
@@ -145,7 +145,7 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 
 关闭后不再构造 BM25 查询分支，也跳过选词统计请求及对应参数。向量阈值和基于向量结果的图检索入口保持不变。代码路径减少了工作，实际延迟变化仍需实测。
 
-[PR #3819](https://github.com/hindsightai/hindsight/pull/3819) · [8 月 28 日周报](../../reports/2026-08-28.md#5-hindsight) · [进入发行版后的配置](implementations.md#纯向量配置)
+[PR #3819](https://github.com/hindsightai/hindsight/pull/3819) · [8 月 28 日资讯](../../reports/2026-08-28.md#5-hindsight) · [进入发行版后的配置](implementations.md#纯向量配置)
 
 ### 纯向量配置
 
@@ -153,15 +153,15 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 
 这两个日期分别记录合并和发行确认，属于同一项实现。发行说明没有证明纯向量在所有数据上更准确。
 
-[v0.10.0 发布清单](https://github.com/hindsightai/hindsight/releases/tag/v0.10.0) · [9 月 21 日周报](../../reports/2026-09-21.md#5-hindsight)
+[v0.10.0 发布清单](https://github.com/hindsightai/hindsight/releases/tag/v0.10.0) · [9 月 21 日资讯](../../reports/2026-09-21.md#5-hindsight)
 
 ### 通过工具管理知识页
 
 **Knowledge Base · MCP**　Agent 可以先浏览树或搜索，再读相关页。七个工具还支持建目录、创建、更新和删除。整库导出没有暴露为 MCP 工具，避免一次交付整个知识库。
 
-官方在 8 月的文章中已经介绍该能力。全景图的 9 月 21 日是周报收录时间。这里的知识页工具和 11 月发布的 Knowledge Banks 文档搜索是不同接口。
+官方在 8 月的文章中已经介绍该能力。全景图的 9 月 21 日是资讯收录时间。这里的知识页工具和 11 月发布的 Knowledge Banks 文档搜索是不同接口。
 
-[官方工具清单](https://hindsight.ai/oss/blog/2026/08/26/knowledge-base-mcp-tools) · [9 月 21 日周报](../../reports/2026-09-21.md#5-hindsight)
+[官方工具清单](https://hindsight.ai/oss/blog/2026/08/26/knowledge-base-mcp-tools) · [9 月 21 日资讯](../../reports/2026-09-21.md#5-hindsight)
 
 ## Cognee
 
@@ -171,7 +171,7 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 
 **如何判断证据丢在哪一步？** 先检查标注证据所在库是否入选，再检查库内召回与最终返回项。若第一步已漏选，增大文档返回数也无法补回。发行记录支持接口和默认值，未提供不同路由上限的命中率对照。
 
-[v1.6.13](https://github.com/topoteretes/cognee/releases/tag/v1.6.13) · [12 月 16 日周报](../../reports/2026-12-16.md#7-cognee) · [对比按会话选库](implementations.md#按会话动态选库)
+[v1.6.13](https://github.com/topoteretes/cognee/releases/tag/v1.6.13) · [12 月 16 日资讯](../../reports/2026-12-16.md#7-cognee) · [对比按会话选库](implementations.md#按会话动态选库)
 
 ### 按时间窗口重排
 
@@ -179,7 +179,7 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 
 [ReFind 轨迹](README.md#refind-的两次检索) 同样展示了时间约束的作用，但用的是独立研究系统，不能用其成绩衡量 Cognee 的改动。
 
-[v1.6.3](https://github.com/topoteretes/cognee/releases/tag/v1.6.3) · [10 月 12 日周报](../../reports/2026-10-12.md#7-cognee)
+[v1.6.3](https://github.com/topoteretes/cognee/releases/tag/v1.6.3) · [10 月 12 日资讯](../../reports/2026-10-12.md#7-cognee)
 
 ## Letta
 
@@ -189,7 +189,7 @@ PR 中的配置让定时任务读写，心跳和子任务只读。只配置会�
 
 这里记录的是两种获取信息的方式。归档工具存在并不能说明在哪些问题上模型一定会主动使用它。要量化漏查，还需观察应当检索的任务和实际调用日志。
 
-[上下文层次](https://docs.letta.com/v1-sdk/memory/context-hierarchy) · [归档工具](https://docs.letta.com/v1-sdk/memory/archival-memory) · [首期周报](../../reports/2026-08-28.md#4-letta)
+[上下文层次](https://docs.letta.com/v1-sdk/memory/context-hierarchy) · [归档工具](https://docs.letta.com/v1-sdk/memory/archival-memory) · [首期资讯](../../reports/2026-08-28.md#4-letta)
 
 ## Claude Code
 
