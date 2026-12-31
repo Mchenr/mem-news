@@ -121,8 +121,8 @@ const families=[{
   {id:'retrieval',name:'记忆检索与排序',question:'哪些记忆能进入模型的上下文？'}
  ],
  references:[
-  {id:'projects',name:'项目实现',label:projects.length+' 个项目的实现细节'},
-  {id:'test',name:'社区评测',label:(studies.length-1)+' 组社区评测'}
+  {id:'projects',label:projects.length+' 个项目的实现细节'},
+  {id:'test',label:(studies.length-1)+' 组社区评测'}
  ]
 }]
 function entry(a){
@@ -134,16 +134,15 @@ function directory(f){
  const resources=references?`<div class="references">本专题共用资料<div>${references}</div></div>`:''
  return `<div class="family" id="${f.id}"><h2>${f.name}</h2><div class="paths">${paths}</div>${resources}</div>`
 }
-function topicNavigation(f){
- const links=[...f.articles,...f.references].map(a=>`<a href="#${a.id}">${a.name}</a>`).join('')
- return `<div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　${f.name}</div><div class="sections">${links}</div></div>`
+function topicPath(f){
+ return `<a href="#topics">技术专题</a>　/　<a href="#${f.id}">${f.name}</a>`
 }
 const featured=families[0]
 const feature=`<div class="row"><h2>${featured.name}</h2><a href="#topics">全部专题 →</a></div><div class="paths">${featured.articles.map(entry).join('')}</div>`
 const catalog=families.map(directory).join('')
-const topicBars=Object.fromEntries(families.map(f=>[f.id+'Bar',topicNavigation(f)]))
+const topicPaths=Object.fromEntries(families.map(f=>[f.id+'Path',topicPath(f)]))
 let page=read(resolve(__dirname,'recall-template.html'),'utf8')
-for(const [k,v] of Object.entries({topic,retrieval,feature,catalog,...topicBars,implementations,evaluation,roadmap,issues,reports,latest,count,range,guide,guideNav,buttons:buttons.join(''),intro,chapterNav}))page=page.replaceAll('@@'+k+'@@',()=>v)
+for(const [k,v] of Object.entries({topic,retrieval,feature,catalog,...topicPaths,implementations,evaluation,roadmap,issues,reports,latest,count,range,guide,guideNav,buttons:buttons.join(''),intro,chapterNav}))page=page.replaceAll('@@'+k+'@@',()=>v)
 for(const id of ['topic','retrieval']){
  if(!roadmap.includes('href="#'+id+'"'))throw Error('Missing roadmap article link '+id)
 }

@@ -154,16 +154,13 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 .references a{font-weight:600}.references span{color:#85919e}
 #topics,#retrieval{max-width:1120px;margin:auto}
 .family{padding-top:22px;border-top:1px solid var(--line)}
-.topic-bar,.sections{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
-.topic-bar{justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:24px;padding-bottom:10px}
-.topic-bar .kicker{margin:0}.topic-bar .kicker a{color:inherit}
-.sections a{font-size:14px;color:#475770}.sections a[aria-current=page]{color:var(--blue);font-weight:bold;text-decoration:underline;text-underline-offset:6px}
+.topic-bar{margin-bottom:18px}
+.topic-bar a{color:inherit}
 #retrieval article{max-width:860px}#retrieval h2{color:var(--green);font-size:23px;margin:28px 0 10px}
 #retrieval blockquote p{margin:0;font-size:15px}
 @media(max-width:800px){
  .paths{grid-template-columns:1fr;gap:10px}.paths>a{padding:15px 18px}
- .paths b{font-size:18px}.paths span{font-size:15px}.topic-bar{display:block;margin-bottom:18px}
- .sections{justify-content:space-between;gap:4px;margin-top:8px}.sections a{font-size:clamp(11px,3.4vw,14px)}
+ .paths b{font-size:18px}.paths span{font-size:15px}
  .panel .row span{font-size:13px}.map-actions{width:100%;justify-content:flex-end}.map-actions a{margin-right:auto;font-size:13px}
  #retrieval article{font-size:15px}
 }
@@ -181,12 +178,12 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 <div class="feature"><div class="kicker">技术专题</div>@@feature@@</div>
 </section>
 <section id="topics" hidden><h1>技术<mark>专题</mark></h1>@@catalog@@</section>
-<section id="retrieval" hidden>@@recallBar@@<article><h1>记忆<mark>检索与排序</mark></h1>@@retrieval@@</article></section>
-<section id="topic" hidden>@@recallBar@@<h1>Agent <mark>如何接入记忆</mark></h1><div class="lead">@@intro@@</div>
+<section id="retrieval" hidden><div class="kicker topic-bar">@@recallPath@@</div><article><h1>记忆<mark>检索与排序</mark></h1>@@retrieval@@</article></section>
+<section id="topic" hidden><div class="kicker topic-bar">@@recallPath@@</div><h1>Agent <mark>如何接入记忆</mark></h1><div class="lead">@@intro@@</div>
 <div class="read-layout"><button class="mobile-index" aria-controls="outline" aria-expanded="false">专题目录</button><aside class="toc" id="outline" aria-label="专题目录">@@chapterNav@@</aside><article>@@topic@@</article></div></section>
-<section id="projects" hidden>@@recallBar@@<div class="reading"><h1>项目如何把记忆交给模型？</h1><p>选择一个项目，再查看具体工作。也可以<a href="#项目实现对照">横向比较接入方式 →</a></p><div class="pills">@@buttons@@</div></div>@@implementations@@</section>
-<section id="test" hidden>@@recallBar@@<h1>记忆召回<mark>有效吗？</mark></h1>
-<p>先选基准，或直接打开一组实验。各组列出论文或项目方报告的测试条件、结果和局限。</p>@@evaluation@@</section>
+<section id="projects" hidden><div class="kicker topic-bar">@@recallPath@@　/　共用资料</div><div class="reading"><h1>项目实现</h1><p>按项目查看检索的触发条件、查询范围和返回内容。　<a href="#项目实现对照">横向比较接入方式 →</a></p><div class="pills">@@buttons@@</div></div>@@implementations@@</section>
+<section id="test" hidden><div class="kicker topic-bar">@@recallPath@@　/　共用资料</div><h1>社区评测</h1>
+<p>找回证据、答对问题、完成任务，分别用什么基准衡量？各组实验列出测试条件、结果和局限。</p>@@evaluation@@</section>
 <section id="reports" class="library" hidden>
 <div class="kicker">每周资讯　/　@@count@@ 期</div>
 <div class="shelf"><aside aria-label="选择资讯日期">@@issues@@</aside><div>@@reports@@</div></div>
@@ -265,7 +262,6 @@ function navigate(){
  })
  const category=one('#'+view+' .topic-bar')?'topics':view
  all('nav a').forEach(el=>el.setAttribute('aria-current',el.hash==='#'+category))
- all('.sections a').forEach(el=>el.setAttribute('aria-current',el.hash==='#'+view?'page':'false'))
  if(view==='reports'||view==='guide'){
   const issue=section.closest('.issue')||one('.issue')
   all('.issue').forEach(el=>el.hidden=el!==issue)

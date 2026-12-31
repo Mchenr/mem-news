@@ -154,16 +154,13 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 .references a{font-weight:600}.references span{color:#85919e}
 #topics,#retrieval{max-width:1120px;margin:auto}
 .family{padding-top:22px;border-top:1px solid var(--line)}
-.topic-bar,.sections{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
-.topic-bar{justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:24px;padding-bottom:10px}
-.topic-bar .kicker{margin:0}.topic-bar .kicker a{color:inherit}
-.sections a{font-size:14px;color:#475770}.sections a[aria-current=page]{color:var(--blue);font-weight:bold;text-decoration:underline;text-underline-offset:6px}
+.topic-bar{margin-bottom:18px}
+.topic-bar a{color:inherit}
 #retrieval article{max-width:860px}#retrieval h2{color:var(--green);font-size:23px;margin:28px 0 10px}
 #retrieval blockquote p{margin:0;font-size:15px}
 @media(max-width:800px){
  .paths{grid-template-columns:1fr;gap:10px}.paths>a{padding:15px 18px}
- .paths b{font-size:18px}.paths span{font-size:15px}.topic-bar{display:block;margin-bottom:18px}
- .sections{justify-content:space-between;gap:4px;margin-top:8px}.sections a{font-size:clamp(11px,3.4vw,14px)}
+ .paths b{font-size:18px}.paths span{font-size:15px}
  .panel .row span{font-size:13px}.map-actions{width:100%;justify-content:flex-end}.map-actions a{margin-right:auto;font-size:13px}
  #retrieval article{font-size:15px}
 }
@@ -261,7 +258,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <div class="feature"><div class="kicker">技术专题</div><div class="row"><h2>记忆召回</h2><a href="#topics">全部专题 →</a></div><div class="paths"><a href="#topic"><b>Agent 接入策略</b><span>谁决定何时查记忆？</span></a><a href="#retrieval"><b>记忆检索与排序</b><span>哪些记忆能进入模型的上下文？</span></a></div></div>
 </section>
 <section id="topics" hidden><h1>技术<mark>专题</mark></h1><div class="family" id="recall"><h2>记忆召回</h2><div class="paths"><a href="#topic"><b>Agent 接入策略</b><span>谁决定何时查记忆？</span></a><a href="#retrieval"><b>记忆检索与排序</b><span>哪些记忆能进入模型的上下文？</span></a></div><div class="references">本专题共用资料<div><a href="#projects">9 个项目的实现细节</a><span aria-hidden="true">·</span><a href="#test">6 组社区评测</a></div></div></div></section>
-<section id="retrieval" hidden><div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　记忆召回</div><div class="sections"><a href="#topic">Agent 接入策略</a><a href="#retrieval">记忆检索与排序</a><a href="#projects">项目实现</a><a href="#test">社区评测</a></div></div><article><h1>记忆<mark>检索与排序</mark></h1><p>Agent 发出查询后，一条记忆要经过哪些步骤才能出现在模型面前？先看它所在的库有没有被选中，再看检索能否命中它，最后看它能否排进有限的上下文。</p>
+<section id="retrieval" hidden><div class="kicker topic-bar"><a href="#topics">技术专题</a>　/　<a href="#recall">记忆召回</a></div><article><h1>记忆<mark>检索与排序</mark></h1><p>Agent 发出查询后，一条记忆要经过哪些步骤才能出现在模型面前？先看它所在的库有没有被选中，再看检索能否命中它，最后看它能否排进有限的上下文。</p>
 <h2 id="retrieval-搜索范围">搜索范围</h2>
 <p><strong>目标记忆在哪个库里？</strong> <a href="#%E6%8C%89%E9%97%AE%E9%A2%98%E9%80%89%E6%8B%A9%E6%95%B0%E6%8D%AE%E9%9B%86">Cognee</a> 可以根据问题选择最相关的数据集，默认选三个。<a href="#%E4%BB%93%E5%BA%93%E4%B8%8E%E5%88%86%E6%94%AF%E8%BF%87%E6%BB%A4">Hindsight 的编码插件</a> 则可以在共享库里按仓库和分支标签筛选记录。前者决定搜哪些库，后者限定库里的哪些记录可以参与检索。</p>
 <p>如果目标记忆所在的数据集在第一步就被排除，增加每个库的返回条数也找不回来。此时要核对选库结果和过滤条件。</p>
@@ -279,7 +276,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <p>目标段落没进候选集时，先检查选库和匹配方式，再考虑扩大候选范围。段落已经命中却缺少上下文时，可以给相邻段落留出更多空间。要判断选择是否有效，可以看<a href="#test-%E9%87%8D%E6%8E%92%E9%A2%84%E7%AE%97">固定 512 个 token 时的重排实验</a>，再对照<a href="#test-%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C">Agent 最终有没有遵循旧约定</a>。</p>
 <p>如果现有查询缺少关键条件，Agent 还可以改写问题再查一次。<a href="#refind-%E7%9A%84%E4%B8%A4%E6%AC%A1%E6%A3%80%E7%B4%A2">查看 ReFind 如何用月份限定第二次检索</a>。</p>
 </article></section>
-<section id="topic" hidden><div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　记忆召回</div><div class="sections"><a href="#topic">Agent 接入策略</a><a href="#retrieval">记忆检索与排序</a><a href="#projects">项目实现</a><a href="#test">社区评测</a></div></div><h1>Agent <mark>如何接入记忆</mark></h1><div class="lead"><p>用户未必会在每次对话里重述自己的偏好和先前的决定。Agent 要延续这些约定，需要决定<strong>哪些信息要一直保留在上下文里，哪些可以等用到时再找</strong>。</p>
+<section id="topic" hidden><div class="kicker topic-bar"><a href="#topics">技术专题</a>　/　<a href="#recall">记忆召回</a></div><h1>Agent <mark>如何接入记忆</mark></h1><div class="lead"><p>用户未必会在每次对话里重述自己的偏好和先前的决定。Agent 要延续这些约定，需要决定<strong>哪些信息要一直保留在上下文里，哪些可以等用到时再找</strong>。</p>
 <p>长期适用的规则可以<a href="#%E5%9B%BA%E5%AE%9A%E5%8A%A0%E8%BD%BD">固定加载</a>。散落在历史对话里的细节，可以由<a href="#%E6%A1%86%E6%9E%B6%E8%87%AA%E5%8A%A8%E6%A3%80%E7%B4%A2">框架自动检索</a>，也可以由<a href="#%E6%A8%A1%E5%9E%8B%E6%8C%89%E9%9C%80%E6%A3%80%E7%B4%A2">模型按需检索</a>。同一个 Agent 可以同时用上这几种方式。</p>
 </div>
 <div class="read-layout"><button class="mobile-index" aria-controls="outline" aria-expanded="false">专题目录</button><aside class="toc" id="outline" aria-label="专题目录"><div class="toc-group">记忆接入方式</div><a href="#固定加载"><span>01</span>固定加载</a><a href="#框架自动检索"><span>02</span>框架自动检索</a><a href="#模型按需检索"><span>03</span>模型按需检索</a><div class="toc-group">方案与实例</div><a href="#召回方案全景">方案全景</a><a href="#何时需要再次检索">何时再查</a><a href="#refind-的两次检索">执行日志</a><div class="toc-group">对照与判断</div><a href="#项目实现对照">项目对照</a><a href="#社区工作如何演进">技术演进</a><a href="#实验能回答什么">实验结果</a><a href="#还有哪些问题没有答案">开放问题</a></aside><article><div class="chapter mode" id="固定加载"><h2><span class="index">01</span>固定加载</h2><p>有些信息几乎每次对话都会用到。把它们直接放进上下文，模型一开始就能读到，用户也不用反复交代。</p>
@@ -443,7 +440,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <p><strong>下次看到新版本时，先辨认它改了什么。</strong> 放宽范围要看找回的证据是否抵得过新增干扰。改变触发要看漏查和重复查询是否一起下降。调整注入要看最终任务是否完成。单个系统的排行榜名次无法替代这些对照。</p>
 <p><a href="#map">返回全景图</a> · <a href="#openviking">查看项目实现</a> · <a href="#test">查看评测证据</a></p>
 </div></article></div></section>
-<section id="projects" hidden><div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　记忆召回</div><div class="sections"><a href="#topic">Agent 接入策略</a><a href="#retrieval">记忆检索与排序</a><a href="#projects">项目实现</a><a href="#test">社区评测</a></div></div><div class="reading"><h1>项目如何把记忆交给模型？</h1><p>选择一个项目，再查看具体工作。也可以<a href="#项目实现对照">横向比较接入方式 →</a></p><div class="pills"><a href="#openviking">OpenViking</a><a href="#mem0">Mem0</a><a href="#hindsight">Hindsight</a><a href="#cognee">Cognee</a><a href="#letta">Letta</a><a href="#claude-code">Claude Code</a><a href="#deep-agents">Deep Agents</a><a href="#google-adk">Google ADK</a><a href="#zep">Zep</a></div></div><article class="project" id="openviking"><div class="pills worknav"><a href="#网关按新消息检索">网关按新消息检索</a><a href="#同一消息重试">同一消息重试</a></div><div class="work" id="网关按新消息检索"><h2>网关按新消息检索</h2><p><strong>v0.5.0 · Gateway Beta</strong>　客户端只需改变请求入口，网关夹在模型客户端和上游之间。会话开始时提供用户画像、记忆与技能目录。每当用户发来新消息，网关检索相关内容并追加到请求。</p>
+<section id="projects" hidden><div class="kicker topic-bar"><a href="#topics">技术专题</a>　/　<a href="#recall">记忆召回</a>　/　共用资料</div><div class="reading"><h1>项目实现</h1><p>按项目查看检索的触发条件、查询范围和返回内容。　<a href="#项目实现对照">横向比较接入方式 →</a></p><div class="pills"><a href="#openviking">OpenViking</a><a href="#mem0">Mem0</a><a href="#hindsight">Hindsight</a><a href="#cognee">Cognee</a><a href="#letta">Letta</a><a href="#claude-code">Claude Code</a><a href="#deep-agents">Deep Agents</a><a href="#google-adk">Google ADK</a><a href="#zep">Zep</a></div></div><article class="project" id="openviking"><div class="pills worknav"><a href="#网关按新消息检索">网关按新消息检索</a><a href="#同一消息重试">同一消息重试</a></div><div class="work" id="网关按新消息检索"><h2>网关按新消息检索</h2><p><strong>v0.5.0 · Gateway Beta</strong>　客户端只需改变请求入口，网关夹在模型客户端和上游之间。会话开始时提供用户画像、记忆与技能目录。每当用户发来新消息，网关检索相关内容并追加到请求。</p>
 <p><strong>为什么要保留旧内容？</strong> 网关逐字节重用之前的注入内容，避免破坏上游提示缓存及 Claude 的签名。临近窗口上限时，由模型生成有界摘要替换较早的历史。开启 <code>show_recall</code> 可在回复开头观察本轮注入摘要，默认关闭，展示内容不会再交给模型。</p>
 <p>这解释了网关为什么区分新消息和既有历史。<a href="#%E5%90%8C%E4%B8%80%E6%B6%88%E6%81%AF%E9%87%8D%E8%AF%95">OpenClaw 插件</a>在宿主内部另有实现，不能从网关行为推出插件的调用次数。</p>
 <p><a href="https://github.com/volcengine/OpenViking/pull/5625" target="_blank" rel="noopener">设计与实现 #5625</a> · <a href="https://github.com/volcengine/OpenViking/releases/tag/v0.5.0" target="_blank" rel="noopener">v0.5.0 发布说明</a> · <a href="#report-2026-10-12-1-openviking">10 月 12 日资讯</a></p>
@@ -577,8 +574,8 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 <p>若只需改变排版，可以用自定义模板，查询仍取最近四条消息。需要同时改变查询和输出格式时，应用可以自行搜索、组装上下文。</p>
 <p><a href="https://help.getzep.com/retrieving-context" target="_blank" rel="noopener">Zep 检索文档</a> · <a href="#%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E6%90%9C%E7%B4%A2">对比当前用户消息</a> · <a href="#%E5%8F%AC%E5%9B%9E%E6%96%B9%E6%A1%88%E5%85%A8%E6%99%AF">返回方案全景</a></p>
 </div></article></section>
-<section id="test" hidden><div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　记忆召回</div><div class="sections"><a href="#topic">Agent 接入策略</a><a href="#retrieval">记忆检索与排序</a><a href="#projects">项目实现</a><a href="#test">社区评测</a></div></div><h1>记忆召回<mark>有效吗？</mark></h1>
-<p>先选基准，或直接打开一组实验。各组列出论文或项目方报告的测试条件、结果和局限。</p><div class="studies"><aside aria-label="按问题切换实验"><a href="#test-如何选择基准" title="对照范围与证据边界"><b>00　如何选择基准</b><span>5 个 benchmark</span></a><a href="#test-固定上下文" title="启动时加入项目说明能改善任务结果吗？"><b>01　固定上下文</b><span>CTXbench</span></a><a href="#test-主动补查" title="允许追查后，长历史问答改善了多少？"><b>02　主动补查</b><span>LongMemEval</span></a><a href="#test-注入时机" title="执行模型每一步都需要记忆提示吗？"><b>03　注入时机</b><span>τ²-Bench</span></a><a href="#test-证据检索" title="搜到更多相关对话，回答就更准吗？"><b>04　证据检索</b><span>LongMemEval</span></a><a href="#test-重排预算" title="上下文只剩 512 个 token，该选哪些对话？"><b>05　重排预算</b><span>LoCoMo × LongMemEval</span></a><a href="#test-任务执行" title="换记忆系统后，Agent 做对了多少任务，多花了多少钱？"><b>06　任务执行</b><span>DolphinBench</span></a></aside><div class="paper"><article class="study" id="test-如何选择基准"><h2>如何选择基准</h2><p><strong>诊断检索先看证据位置，判断记忆有没有帮上忙再看任务结果。</strong> 选择基准时还要看它有没有提供干净的对照组。同一个 Benchmark 换了历史长度、读取模型或评分方式，分数也不能直接比较。</p>
+<section id="test" hidden><div class="kicker topic-bar"><a href="#topics">技术专题</a>　/　<a href="#recall">记忆召回</a>　/　共用资料</div><h1>社区评测</h1>
+<p>找回证据、答对问题、完成任务，分别用什么基准衡量？各组实验列出测试条件、结果和局限。</p><div class="studies"><aside aria-label="按问题切换实验"><a href="#test-如何选择基准" title="对照范围与证据边界"><b>00　如何选择基准</b><span>5 个 benchmark</span></a><a href="#test-固定上下文" title="启动时加入项目说明能改善任务结果吗？"><b>01　固定上下文</b><span>CTXbench</span></a><a href="#test-主动补查" title="允许追查后，长历史问答改善了多少？"><b>02　主动补查</b><span>LongMemEval</span></a><a href="#test-注入时机" title="执行模型每一步都需要记忆提示吗？"><b>03　注入时机</b><span>τ²-Bench</span></a><a href="#test-证据检索" title="搜到更多相关对话，回答就更准吗？"><b>04　证据检索</b><span>LongMemEval</span></a><a href="#test-重排预算" title="上下文只剩 512 个 token，该选哪些对话？"><b>05　重排预算</b><span>LoCoMo × LongMemEval</span></a><a href="#test-任务执行" title="换记忆系统后，Agent 做对了多少任务，多花了多少钱？"><b>06　任务执行</b><span>DolphinBench</span></a></aside><div class="paper"><article class="study" id="test-如何选择基准"><h2>如何选择基准</h2><p><strong>诊断检索先看证据位置，判断记忆有没有帮上忙再看任务结果。</strong> 选择基准时还要看它有没有提供干净的对照组。同一个 Benchmark 换了历史长度、读取模型或评分方式，分数也不能直接比较。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2605,7 +2602,6 @@ function navigate(){
  })
  const category=one('#'+view+' .topic-bar')?'topics':view
  all('nav a').forEach(el=>el.setAttribute('aria-current',el.hash==='#'+category))
- all('.sections a').forEach(el=>el.setAttribute('aria-current',el.hash==='#'+view?'page':'false'))
  if(view==='reports'||view==='guide'){
   const issue=section.closest('.issue')||one('.issue')
   all('.issue').forEach(el=>el.hidden=el!==issue)
