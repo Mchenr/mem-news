@@ -1,6 +1,6 @@
 # Agent 记忆召回策略
 
-[技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
+[在线阅读](https://mchenr.github.io/mem-news/#topic) · [技术全景图](../../README.md#agent-memory-技术路线全景图) · [项目实现](implementations.md) · [评测方法与结果](evaluation.md) · [下载交互版](https://raw.githubusercontent.com/Mchenr/mem-news/refs/heads/main/topics/recall/preview.html)
 
 用户未必会在每次对话里重述自己的偏好和先前的决定。Agent 要延续这些约定，需要决定**哪些信息要一直保留在上下文里，哪些可以等用到时再找**。
 

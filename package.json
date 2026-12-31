@@ -1,0 +1,11 @@
+{
+  "name": "mem-news",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-recall.cjs --pages",
+    "preview": "node scripts/build-recall.cjs"
+  },
+  "dependencies": {
+    "marked": "15.0.12"
+  }
+}

@@ -1,5 +1,7 @@
 # mem-news
 
+**[打开 mem-news 网站](https://mchenr.github.io/mem-news/)**　·　[技术全景图](https://mchenr.github.io/mem-news/#map)　·　[召回专题](https://mchenr.github.io/mem-news/#topic)　·　[社区评测](https://mchenr.github.io/mem-news/#test)　·　[历期周报](https://mchenr.github.io/mem-news/#reports)　·　[项目选型](https://mchenr.github.io/mem-news/#guide)
+
 持续跟踪开源 Agent Memory / Context Engine 的技术路线、工程现状与社区变化。
 
 > 当前基线：2026-12-28 · [最新周报](reports/2026-12-28.md) · 数据来自项目仓库、Release、论文和可复现评测；厂商自报结果会单独标记，不把 GitHub Stars 等同于技术质量。本表 Stars 为 2026-09-07 GitHub 项目页快照。
@@ -233,6 +235,12 @@ python3 scripts/collect.py \
 # 低请求量 smoke test
 python3 scripts/collect.py --project OpenViking --skip-emerging
 ```
+
+## 网站发布
+
+站点和离线版共用同一套 Markdown、交互式 SVG 与 [页面模板](scripts/recall-template.html)。推送到 `main` 后，[GitHub Actions](https://github.com/Mchenr/mem-news/actions/workflows/pages.yml) 自动校验、构建并发布到 GitHub Pages。网页底部可以下载离线版。
+
+本地使用 Node.js 22，执行 `npm ci` 和 `npm run build`，打开 `dist/index.html` 预览。执行 `npm run preview` 可同步仓库中的离线快照 `topics/recall/preview.html`。直接修改生成文件的内容会在下次构建时被覆盖。
 
 ## 免责声明
 

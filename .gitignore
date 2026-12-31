@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 .env
 snapshots/*.json
+
+node_modules/
+dist/

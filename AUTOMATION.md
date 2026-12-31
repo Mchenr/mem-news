@@ -20,8 +20,9 @@ The Codex weekly task attached to this repository must:
    - Group changes by the technical problem each solves. The current seven tracks are a starting point. Add, split, merge, rename or retire tracks when evidence across issues or a clear technical turning point warrants it. Explain changes in that week's report with links to the evidence. Label tentative signals as early observations.
    - Preserve historical milestones, their status at the time and their links when reorganizing tracks. Keep each marker linked to the relevant report heading or radar section. Preserve topic links on route titles and implementation links on project labels in both the source and interactive export. Distinguish releases, unverified publication after merge, prereleases, development and proposals. Use diamonds for turning points and dashed arrows for forecasts.
    - Verify dates and node destinations in both files against the reports. Inspect the rendered labels for overlap and test click-through navigation. Update other README baseline content only for material changes.
-8. Validate Markdown links and run `python3 -m py_compile scripts/collect.py` plus the repository validation workflow before committing.
-9. Commit the report, Excalidraw source, SVG and README together. Push to `main`, verify the remote commit and summarize roadmap changes in the run result. If collection, validation or push fails, preserve the evidence and report the failure.
+8. Build the shared reader with `npm ci --ignore-scripts && npm run build && npm run preview`. Check the latest issue, full roadmap and deep links in `dist/index.html`. Include the generated `topics/recall/preview.html` offline snapshot in the commit. GitHub Pages builds from the same sources on pushes to main.
+9. Validate Markdown links and run `python3 -m py_compile scripts/collect.py` plus the repository validation workflow before committing.
+10. Commit the report, Excalidraw source, SVG and README together. Push to `main`, verify the remote commit and the Pages deployment at https://mchenr.github.io/mem-news/ (check the latest issue and at least one updated roadmap link), and summarize roadmap changes in the run result. If collection, validation or push fails, preserve the evidence and report the failure.
 
 Evidence rules:
 
