@@ -141,17 +141,17 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 .map-actions{align-items:center;white-space:nowrap}.map-actions a{margin-right:8px}
 .feature,.family{margin-top:26px}
 .feature h2,.family h2{margin:0;font-size:24px}
-.feature .row{align-items:center}.feature .row>a,.examples a{font-size:14px;font-weight:600}
-.paths,.references{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:15px}
-.paths>*,.references a{padding:20px 24px;border-radius:14px;background:#e9f1ff;--accent:#214fa4}
+.feature .row{align-items:center}.feature .row>a{font-size:14px;font-weight:600}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:15px}
+.paths>a{padding:20px 24px;border-radius:14px;background:#e9f1ff;--accent:#214fa4}
 .paths>:nth-child(even){background:#e2f4ed;--accent:#08654f}
 .paths a{display:block;color:var(--accent)}
 .paths b,.paths span{display:block}.paths b{font-size:20px}.paths b:after{content:"→";float:right}
-.paths span{color:var(--ink);margin-top:4px}.paths p{color:#42556b;font-size:15px;margin:10px 0 20px}
-.paths a:hover{text-decoration:none}.paths a:hover b,.examples a:hover{text-decoration:underline;text-underline-offset:4px}
-.examples{display:flex;gap:6px 18px;flex-wrap:wrap;border-top:1px solid #23344b22;padding-top:12px}
-.references a{background:#fffefa;border:1px solid var(--line);font-size:14px;color:#536478;padding:14px 22px}
-.references b{display:block;color:var(--blue);font-size:16px}
+.paths span{color:var(--ink);margin-top:4px}
+.paths a:hover{text-decoration:none}.paths a:hover b{text-decoration:underline;text-underline-offset:4px}
+.references,.references div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.references{margin-top:16px;font-size:14px;color:#536478;column-gap:20px}
+.references a{font-weight:600}.references span{color:#85919e}
 #topics,#retrieval{max-width:1120px;margin:auto}
 .family{padding-top:22px;border-top:1px solid var(--line)}
 .topic-bar,.sections{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
@@ -161,7 +161,7 @@ td[data-label]:before{content:attr(data-label);display:block;font-size:12px;colo
 #retrieval article{max-width:860px}#retrieval h2{color:var(--green);font-size:23px;margin:28px 0 10px}
 #retrieval blockquote p{margin:0;font-size:15px}
 @media(max-width:800px){
- .paths,.references{grid-template-columns:1fr;gap:10px}.paths>*,.references a{padding:15px 18px}
+ .paths{grid-template-columns:1fr;gap:10px}.paths>a{padding:15px 18px}
  .paths b{font-size:18px}.paths span{font-size:15px}.topic-bar{display:block;margin-bottom:18px}
  .sections{justify-content:space-between;gap:4px;margin-top:8px}.sections a{font-size:clamp(11px,3.4vw,14px)}
  .panel .row span{font-size:13px}.map-actions{width:100%;justify-content:flex-end}.map-actions a{margin-right:auto;font-size:13px}
@@ -260,7 +260,7 @@ a:hover rect,a:focus rect{fill-opacity:.09}
 </div>
 <div class="feature"><div class="kicker">技术专题</div><div class="row"><h2>记忆召回</h2><a href="#topics">全部专题 →</a></div><div class="paths"><a href="#topic"><b>Agent 接入策略</b><span>谁决定何时查记忆？</span></a><a href="#retrieval"><b>记忆检索与排序</b><span>哪些记忆能进入模型的上下文？</span></a></div></div>
 </section>
-<section id="topics" hidden><h1>技术<mark>专题</mark></h1><div class="family" id="recall"><h2>记忆召回</h2><div class="paths"><div><a href="#topic"><b>Agent 接入策略</b><span>谁决定何时查记忆？</span></a><p>比较固定加载、框架自动检索和模型按需检索，看看一条消息为什么会触发多次查询。</p><div class="examples"><a href="#框架自动检索">自动检索的时机</a><a href="#refind-的两次检索">ReFind 补查过程</a></div></div><div><a href="#retrieval"><b>记忆检索与排序</b><span>哪些记忆能进入模型的上下文？</span></a><p>从选库、索引匹配到重排，追踪一条记忆如何入选，又可能在哪一步被过滤。</p><div class="examples"><a href="#retrieval-索引与匹配">原话与事实索引</a><a href="#retrieval-返回内容与预算">返回长度与预算</a></div></div></div><div class="references"><a href="#projects"><b>项目实现 →</b> 对照 9 个项目的代码、配置和版本</a><a href="#test"><b>社区评测 →</b> 查看 5 个基准上的 6 组实验</a></div></div></section>
+<section id="topics" hidden><h1>技术<mark>专题</mark></h1><div class="family" id="recall"><h2>记忆召回</h2><div class="paths"><a href="#topic"><b>Agent 接入策略</b><span>谁决定何时查记忆？</span></a><a href="#retrieval"><b>记忆检索与排序</b><span>哪些记忆能进入模型的上下文？</span></a></div><div class="references">本专题共用资料<div><a href="#projects">9 个项目的实现细节</a><span aria-hidden="true">·</span><a href="#test">6 组社区评测</a></div></div></div></section>
 <section id="retrieval" hidden><div class="topic-bar"><div class="kicker"><a href="#topics">技术专题</a>　/　记忆召回</div><div class="sections"><a href="#topic">Agent 接入策略</a><a href="#retrieval">记忆检索与排序</a><a href="#projects">项目实现</a><a href="#test">社区评测</a></div></div><article><h1>记忆<mark>检索与排序</mark></h1><p>Agent 发出查询后，一条记忆要经过哪些步骤才能出现在模型面前？先看它所在的库有没有被选中，再看检索能否命中它，最后看它能否排进有限的上下文。</p>
 <h2 id="retrieval-搜索范围">搜索范围</h2>
 <p><strong>目标记忆在哪个库里？</strong> <a href="#%E6%8C%89%E9%97%AE%E9%A2%98%E9%80%89%E6%8B%A9%E6%95%B0%E6%8D%AE%E9%9B%86">Cognee</a> 可以根据问题选择最相关的数据集，默认选三个。<a href="#%E4%BB%93%E5%BA%93%E4%B8%8E%E5%88%86%E6%94%AF%E8%BF%87%E6%BB%A4">Hindsight 的编码插件</a> 则可以在共享库里按仓库和分支标签筛选记录。前者决定搜哪些库，后者限定库里的哪些记录可以参与检索。</p>

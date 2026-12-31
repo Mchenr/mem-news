@@ -117,24 +117,22 @@ const retrieval=article(body('retrieval.md'),'retrieval')
 const families=[{
  id:'recall', name:'记忆召回',
  articles:[
-  {id:'topic',name:'Agent 接入策略',question:'谁决定何时查记忆？',description:'比较固定加载、框架自动检索和模型按需检索，看看一条消息为什么会触发多次查询。',links:[['框架自动检索','自动检索的时机'],['refind-的两次检索','ReFind 补查过程']]},
-  {id:'retrieval',name:'记忆检索与排序',question:'哪些记忆能进入模型的上下文？',description:'从选库、索引匹配到重排，追踪一条记忆如何入选，又可能在哪一步被过滤。',links:[['retrieval-索引与匹配','原话与事实索引'],['retrieval-返回内容与预算','返回长度与预算']]}
+  {id:'topic',name:'Agent 接入策略',question:'谁决定何时查记忆？'},
+  {id:'retrieval',name:'记忆检索与排序',question:'哪些记忆能进入模型的上下文？'}
  ],
  references:[
-  {id:'projects',name:'项目实现',question:'对照 '+projects.length+' 个项目的代码、配置和版本'},
-  {id:'test',name:'社区评测',question:'查看 5 个基准上的 '+(studies.length-1)+' 组实验'}
+  {id:'projects',name:'项目实现',label:projects.length+' 个项目的实现细节'},
+  {id:'test',name:'社区评测',label:(studies.length-1)+' 组社区评测'}
  ]
 }]
 function entry(a){
  return `<a href="#${a.id}"><b>${a.name}</b><span>${a.question}</span></a>`
 }
 function directory(f){
- const paths=f.articles.map(a=>{
-  const links=a.links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')
-  return `<div>${entry(a)}<p>${a.description}</p><div class="examples">${links}</div></div>`
- }).join('')
- const references=f.references.map(a=>`<a href="#${a.id}"><b>${a.name} →</b> ${a.question}</a>`).join('')
- return `<div class="family" id="${f.id}"><h2>${f.name}</h2><div class="paths">${paths}</div><div class="references">${references}</div></div>`
+ const paths=f.articles.map(entry).join('')
+ const references=f.references.map(a=>`<a href="#${a.id}">${a.label}</a>`).join('<span aria-hidden="true">·</span>')
+ const resources=references?`<div class="references">本专题共用资料<div>${references}</div></div>`:''
+ return `<div class="family" id="${f.id}"><h2>${f.name}</h2><div class="paths">${paths}</div>${resources}</div>`
 }
 function topicNavigation(f){
  const links=[...f.articles,...f.references].map(a=>`<a href="#${a.id}">${a.name}</a>`).join('')
